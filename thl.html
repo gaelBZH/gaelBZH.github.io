@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THL expliqué pas à pas</title>
+<meta name="claude:search" content="Explication détaillée, pas à pas, de la Théorie des Langages (THL) : ce qu'est une grammaire, dérivations, arbres syntaxiques, classer dans la hiérarchie de Chomsky, ambiguïté, et calcul de Null, First, Follow et de la table LL(1) par point fixe. Avec un générateur de mots interactif et un simulateur d'analyseur LL(1) avec pile. Style cahier à carreaux, comme des notes de cours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study, patient teacher
+   IDEA class notes in a squared notebook, same family as the summary page
+   PICTURE a working LL(1) parser: stack, input and rule, step by step
+   COLOUR white grid paper, blue-black ink, red margin, green ok, blue highlight
+   TYPE Space Grotesk titles + Inter text + JetBrains Mono grammars
+   LAYOUT title, chapter row, chapters stacked; simulator full width; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10161f);--grid:light-dark(#e6edf5,#1a2330);--ink:light-dark(#14213d,#e6ecf5);--mute:light-dark(#55627a,#9aa8bd);--red:light-dark(#d7263d,#ff6b7d);--ok:light-dark(#127a46,#4fd38c);--blue:light-dark(#1f5fbf,#7fb0ff);--card:light-dark(#ffffff,#151d29);--line:light-dark(#cdd7e3,#2a3646);--soft:light-dark(#eef4fc,#1a2533);--hi:light-dark(#fff3c4,#3a3210)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,6vw,50px)}h2{font-size:clamp(24px,4vw,32px)}h3{font-size:19px;margin-top:1.4em}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px);border-left:3px solid var(--red)}
+.wrap{max-width:900px;margin:0 auto}
+p{max-width:70ch}
+pre,code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:.92em}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:15px;overflow-x:auto;margin:.6em 0}
+.scroll{overflow-x:auto}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+.key{border-left:4px solid var(--blue);background:var(--card);padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0}
+.warn{border-left:4px solid var(--red);background:var(--card);padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--red);font-weight:600}.e{color:var(--mute)}
+.tbl{border-collapse:collapse;font-size:15px;min-width:100%}
+.tbl th,.tbl td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--soft);font-weight:600}
+.tbl td.m{font-family:"JetBrains Mono",monospace;white-space:nowrap}
+.tbl td.new{background:var(--hi);font-weight:600}
+.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--blue)}.btn:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);border-left:3px solid var(--red);background:color-mix(in srgb,var(--bg) 88%,transparent)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;font-size:14px;font-weight:600}
+.nav a:hover,.nav a:focus-visible{border-color:var(--blue);color:var(--blue)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5;backdrop-filter:blur(6px)}}
+</style>
+<header class="band" style="padding-bottom:12px"><div class="wrap">
+<h1>THL expliqué pas à pas</h1>
+<p class="e" style="font-size:17px;margin:0">Le compagnon de la fiche de révision : le même contenu, raconté lentement, avec le pourquoi de chaque règle et des exemples résolus à la main. À lire dans l'ordre : chaque chapitre s'appuie sur le précédent.</p>
+</div></header>
+<nav class="nav" aria-label="Chapitres"><a href="#c1">1 · Grammaire</a><a href="#c2">2 · Arbres</a><a href="#c3">3 · Classer</a><a href="#c4">4 · Langages</a><a href="#c5">5 · Ambiguïté</a><a href="#c6">6 · Idée de LL(1)</a><a href="#c7">7 · Null</a><a href="#c8">8 · First</a><a href="#c9">9 · Follow</a><a href="#c10">10 · Table</a><a href="#c11">11 · Simulateur</a><a href="#c12">12 · Conflits</a></nav>
+
+<style>
+.maker{display:grid;gap:10px}
+.word{font:600 clamp(22px,5vw,34px) "JetBrains Mono",monospace;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;overflow-wrap:anywhere}
+.word b{color:var(--red)}
+.hist{font:14px "JetBrains Mono",monospace;color:var(--mute);overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<section class="band" id="c1"><div class="wrap">
+<h2>1 · Qu'est-ce qu'une grammaire</h2>
+<p>Une grammaire est une <b>machine à réécrire</b>. On part d'un symbole, l'<b>axiome</b> S, et on le remplace avec des règles jusqu'à ce qu'il ne reste que des lettres définitives.</p>
+<p>Dans le cours, on écrit <b>G = (Σ, N, Δ, S)</b> :</p>
+<ul>
+<li><b>Σ</b>, les <b>terminaux</b> : les vraies lettres (a, b, x, +, $…). On les appelle terminaux parce qu'une fois écrites, elles ne changent plus.</li>
+<li><b>N</b>, les <b>non-terminaux</b> : des majuscules provisoires (S, A, X…). Ce sont des « trous à remplir ».</li>
+<li><b>Δ</b>, les <b>règles</b> <code>gauche → droite</code> : là où tu vois la partie gauche, tu peux mettre la partie droite. La gauche n'est jamais vide ; la droite peut l'être (ε).</li>
+<li><b>S</b>, l'<b>axiome</b> : le point de départ.</li>
+</ul>
+<p>Une étape de réécriture est une <b>dérivation immédiate</b> (→). Une suite d'étapes est une <b>dérivation</b> (→*). Le <b>langage</b> L(G), ce sont tous les mots <i>formés uniquement de terminaux</i> que l'on peut atteindre depuis S.</p>
+<h3>Essaie : fabrique des mots avec S → aSb | ε</h3>
+<div class="maker">
+<div class="word" id="mw" aria-live="polite"></div>
+<div class="row"><button class="btn" id="m1">Appliquer S → aSb</button><button class="btn" id="m2">Appliquer S → ε</button><button class="btn" id="m0">Recommencer</button></div>
+<div class="hist" id="mh"></div>
+</div>
+<div class="key">Remarque : chaque fois que tu poses un <b>a</b>, la même règle pose un <b>b</b>. La grammaire « compte » pour toi : seul aⁿbⁿ peut sortir. C'est ce qu'un automate fini ne sait pas faire, et c'est la raison d'être des grammaires.</div>
+</div></section>
+
+<section class="band" id="c2"><div class="wrap">
+<h2>2 · Dérivations et arbres syntaxiques</h2>
+<p>Quand il y a plusieurs majuscules à la fois, tu peux choisir laquelle remplacer en premier. Avec la grammaire <code>S → S+S | n</code>, le mot <code>n+n</code> s'obtient de deux façons :</p>
+<pre>S ⇒ S+S ⇒ n+S ⇒ n+n      (toujours la plus à gauche)
+S ⇒ S+S ⇒ S+n ⇒ n+n      (toujours la plus à droite)</pre>
+<p>Les deux dérivations sont différentes, mais elles construisent <b>le même arbre</b> : S en haut, avec trois fils S, +, S, et chaque S avec un fils n. L'arbre dit seulement <i>quelle règle a été appliquée à chaque symbole</i>, pas dans quel ordre.</p>
+<div class="box">
+<b>Dérivation gauche (leftmost) :</b> on remplace toujours la majuscule la plus à gauche. C'est celle que produit LL(1), et celle qu'on te demande à l'examen comme « dérivation LL ». Si tu parcours l'arbre en <b>ordre préfixe</b> (racine, puis fils de gauche à droite), tu lis exactement cette dérivation.
+</div>
+</div></section>
+
+<style>
+.chk{border-collapse:collapse;width:100%;font-size:15px}
+.chk td{border-bottom:1px solid var(--line);padding:8px 8px;vertical-align:top}
+.chk td:first-child{width:2.2em;font-weight:700;text-align:center}
+.chk tr.stop td{background:light-dark(#e2f4ea,#16301f)}
+</style>
+<section class="band" id="c3"><div class="wrap">
+<h2>3 · Classer une grammaire sans deviner</h2>
+<p>Les classes se distinguent uniquement par <b>la forme que peuvent avoir les règles</b>. Plus il y a de contraintes, plus la grammaire est haut dans la liste et plus elle est « simple ». L'examen demande la <b>plus restrictive</b> : la première de cette liste qui est vérifiée.</p>
+<ol>
+<li><b>Choix fini (4) :</b> uniquement des règles <code>S → mot</code>, le mot sans majuscule.</li>
+<li><b>Linéaire à droite (3) :</b> chaque règle est <code>X → aY</code> ou <code>X → a</code> (<b>une</b> lettre, et au plus <b>une</b> majuscule, <b>à la fin</b>). <code>S → ε</code> est autorisé.</li>
+<li><b>Hors-contexte (2) :</b> à gauche, toujours <b>une seule majuscule</b>, seule. À droite, n'importe quoi.</li>
+<li><b>Sensible au contexte (1) :</b> chaque règle change <b>une</b> majuscule et laisse intact ce qui l'entoure : <code>αXβ → αγβ</code>.</li>
+<li><b>Monotone (1) :</b> aucune règle ne raccourcit le mot : |gauche| ≤ |droite|.</li>
+<li><b>Générale (0) :</b> tout le reste.</li>
+</ol>
+<div class="key">Il suffit d'<b>une seule règle</b> qui ne respecte pas une condition pour que toute la grammaire descende d'un niveau.</div>
+
+<h3>Exemple A (2026 Q1) : S → aS, S → bX, X → c</h3>
+<table class="chk"><tbody>
+<tr><td class="bad">✗</td><td>Choix fini ? Non : S → aS a une majuscule à droite.</td></tr>
+<tr class="stop"><td class="ok">✓</td><td>Linéaire à droite ? aS = lettre + majuscule ; bX = lettre + majuscule ; c = une lettre. Tout colle. <b>Rationnelle (type 3).</b></td></tr>
+</tbody></table>
+
+<h3>Exemple B (2026 Q2) : S → aS | Sb | c</h3>
+<table class="chk"><tbody>
+<tr><td class="bad">✗</td><td>Choix fini ? Non.</td></tr>
+<tr><td class="bad">✗</td><td>Linéaire à droite ? <code>Sb</code> a la majuscule <i>avant</i> la lettre. Échec.</td></tr>
+<tr class="stop"><td class="ok">✓</td><td>Une seule majuscule à gauche partout ? Oui, toujours S. <b>Hors-contexte (type 2).</b></td></tr>
+</tbody></table>
+<p class="e">Que le langage a*cb* soit rationnel ne change rien : la question porte sur <i>cette</i> grammaire.</p>
+
+<h3>Exemple C (2027 Q2) : S → abc | aSQ, bQc → bbcc, cQ → cQc</h3>
+<table class="chk"><tbody>
+<tr><td class="bad">✗</td><td>Hors-contexte ? Non : <code>bQc</code> et <code>cQ</code> ont plus d'un symbole à gauche.</td></tr>
+<tr class="stop"><td class="ok">✓</td><td>Sensible au contexte ? Regarde règle par règle ce qui change :
+<br><code>bQc → bbcc</code> : b…c reste, et Q devient bc. ✓
+<br><code>cQ → cQc</code> : c… reste, et Q devient Qc. ✓
+<br>Les règles de S sont déjà hors-contexte (contexte vide). ✓ <b>Sensible au contexte.</b></td></tr>
+</tbody></table>
+
+<h3>Exemple D (2027 Q1) : A → aABC | abC, CB → BC, bB → bb, bC → bc, cC → cc</h3>
+<table class="chk"><tbody>
+<tr><td class="bad">✗</td><td>Sensible au contexte ? <code>bB → bb</code> oui (B devient b après b). Mais <code>CB → BC</code> : qu'est-ce qui reste fixe ? Si on fixe C à gauche, la droite devrait commencer par C, or elle commence par B. Si on fixe B à droite, elle devrait finir par B, or elle finit par C. Aucune forme ne colle : c'est un <b>échange</b>.</td></tr>
+<tr class="stop"><td class="ok">✓</td><td>Monotone ? CB → BC : 2 ≤ 2. Les autres grandissent ou gardent la même longueur. <b>Monotone.</b></td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band" id="c4"><div class="wrap">
+<h2>4 · Classer un langage : combien faut-il retenir ?</h2>
+<p>Ici, la question porte sur l'<b>ensemble des mots</b>, pas sur une grammaire précise. Demande-toi de quelle mémoire a besoin une machine qui lit le mot de gauche à droite.</p>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Mémoire</th><th>Machine</th><th>Langage</th><th>Exemples</th></tr></thead>
+<tbody>
+<tr><td>Aucune (la liste tient dans un tableau)</td><td>Ensemble fini</td><td>Fini (4)</td><td class="m">{ab, ba}</td></tr>
+<tr><td>Un nombre fixe d'états</td><td>Automate fini</td><td>Rationnel (3)</td><td class="m">aⁿ, aⁿbᵐ, nb pair de a</td></tr>
+<tr><td>Un compteur sans limite (une pile)</td><td>Automate à pile</td><td>Hors-contexte (2)</td><td class="m">aⁿbⁿ, palindromes</td></tr>
+<tr><td>Plusieurs compteurs à la fois</td><td>Automate linéairement borné</td><td>Sensible au contexte (1)</td><td class="m">aⁿbⁿcⁿ</td></tr>
+</tbody></table></div>
+<p><b>aⁿbᵐ</b> est rationnel car n et m ne sont pas comparés : « quelques a, puis quelques b » = a*b*. En revanche, dans <b>aⁿbⁿ</b> il faut se souvenir du nombre de a pour vérifier les b, et ça ne tient pas dans un nombre fixe d'états. Avec une pile, si : on empile une marque par a et on dépile une marque par b.</p>
+<p>Dans <b>aⁿbⁿcⁿ</b>, en comparant les b on a déjà vidé la pile, et il ne reste rien pour vérifier les c. C'est pour ça qu'il n'est pas hors-contexte.</p>
+<div class="box"><b>Automate à pile (PDA) :</b> un automate fini avec une pile. Chaque transition regarde l'état, la lettre et le sommet de pile, et peut empiler ou dépiler. Il accepte avec la pile vide à la fin. Il est <b>déterministe</b> (DPDA) s'il n'y a jamais deux transitions possibles. Les palindromes demandent un PDA <i>non</i> déterministe : il faut « deviner » où se trouve le milieu.</div>
+</div></section>
+
+<section class="band" id="c5"><div class="wrap">
+<h2>5 · Ambiguïté : pourquoi l'arbre compte</h2>
+<p>Une grammaire est <b>ambiguë</b> si un mot a <b>deux arbres différents</b>. Avec <code>S → S+S | n</code>, le mot n+n+n peut se lire (n+n)+n ou n+(n+n). Pour l'addition, peu importe, mais avec la soustraction, 3−2−1 donne 0 ou 2. L'arbre <b>est</b> le sens.</p>
+<p>On corrige en cassant la symétrie avec la <b>récursivité</b> :</p>
+<pre>S → S+n | n     récursif à gauche : (n+n)+n  → associatif à gauche
+S → n+S | n     récursif à droite : n+(n+n)  → associatif à droite</pre>
+<p>Et pour que ∗ soit prioritaire sur +, on écrit l'expression comme une « somme de produits » : le ∗ se retrouve plus bas dans l'arbre, donc il est calculé avant.</p>
+<pre>S → S+P | P
+P → P∗n | n</pre>
+</div></section>
+
+<section class="band" id="c6"><div class="wrap">
+<h2>6 · L'idée de LL(1) : deviner sans se tromper</h2>
+<p>L'analyseur construit l'arbre <b>par le haut</b>, en partant de Z. À chaque instant, il a la majuscule la plus à gauche, X, pas encore développée, et il regarde <b>un seul</b> symbole de l'entrée, a. Avec ça, il doit choisir quelle règle de X appliquer, sans jamais revenir en arrière.</p>
+<p>Pour bien choisir, il doit savoir, pour chaque règle de X : « cette règle peut-elle finir par produire quelque chose qui commence par a ? ». D'où les trois ensembles :</p>
+<div class="box">
+<p><b>First(X)</b> : par quelles lettres peut <i>commencer</i> ce qui sort de X. Sert à choisir la règle qui <b>produit</b> a.</p>
+<p><b>Null</b> : quelles majuscules peuvent <i>disparaître</i> (donner ε). Si X peut disparaître, le a est peut-être produit par ce qui vient <i>après</i> X.</p>
+<p><b>Follow(X)</b> : quelles lettres peuvent venir <i>juste après</i> X. Sert à décider quand X doit <b>disparaître</b> : seulement si a ∈ Follow(X).</p>
+</div>
+<p>C'est pourquoi l'ordre est toujours <b>Null → First → Follow → table</b> : chacun utilise les précédents. Et on ajoute <code>Z → S$</code> pour avoir un symbole $ qui marque la fin, de sorte que Follow(S) ne soit jamais vide.</p>
+<div class="key"><b>Point fixe :</b> les trois se calculent de la même façon. Tu écris ce qu'on voit directement dans les règles (Step 0). Puis tu propages (« si A contient quelque chose, B le contient aussi ») colonne par colonne, jusqu'à ce qu'une colonne soit identique à la précédente. À partir de là, plus rien ne changera.</div>
+<p>Faisons-le en entier avec la grammaire de l'examen 2027 :</p>
+<pre>0  Z → S$       3  U → −S       6    | xV
+1  S → TU       4    | ε        7  V → ∗T
+2  U → +S       5  T → −T       8    | ε</pre>
+</div></section>
+
+<section class="band" id="c7"><div class="wrap">
+<h2>7 · Null, à la main</h2>
+<p><b>Base :</b> X est annulable s'il a une règle X → ε. <b>Propagation :</b> X est annulable s'il a une règle X → U₁…Uₙ avec <b>tous</b> les Uᵢ annulables. Une lettre (terminal) n'est jamais annulable.</p>
+<div class="scroll"><table class="tbl"><thead><tr><th>Ligne</th><th>Null</th><th>Pourquoi</th></tr></thead><tbody>
+<tr><td>0</td><td class="m new">U V</td><td>U → ε (règle 4), V → ε (règle 8)</td></tr>
+<tr><td>1</td><td class="m">U V</td><td>S → TU : T n'est pas annulable. T → −T et T → xV commencent par une lettre. Z → S$ contient $. Rien de nouveau : <b>fin</b>.</td></tr>
+</tbody></table></div>
+<p>Résultat : <b>Null = {U, V}</b>. À l'examen : <code>UV</code>.</p>
+</div></section>
+
+<section class="band" id="c8"><div class="wrap">
+<h2>8 · First, à la main</h2>
+<p><b>Base :</b> dans X → u a w avec u annulable ou vide, la lettre a va dans First(X). Autrement dit : la première lettre qui apparaît après avoir sauté les majuscules qui peuvent disparaître.
+<br><b>Propagation :</b> dans X → u Y w avec u annulable ou vide, First(Y) ⊆ First(X).</p>
+<p>Règle par règle : Z → S$ (commence par S, S n'est pas annulable, donc on ne fait que propager) · S → TU (propage First(T) ; T n'est pas annulable, donc U ne compte pas) · U → +S donne + · U → −S donne − · T → −T donne − · T → xV donne x · V → ∗T donne ∗.</p>
+<div class="scroll"><table class="tbl"><thead><tr><th>First</th><th>Step 0</th><th>Step 1</th><th>Step 2</th><th>Step 3</th></tr></thead><tbody>
+<tr><th>Z</th><td class="m"></td><td class="m"></td><td class="m new">x−</td><td class="m">x−</td></tr>
+<tr><th>S</th><td class="m"></td><td class="m new">x−</td><td class="m">x−</td><td class="m">x−</td></tr>
+<tr><th>T</th><td class="m">x−</td><td class="m">x−</td><td class="m">x−</td><td class="m">x−</td></tr>
+<tr><th>U</th><td class="m">+−</td><td class="m">+−</td><td class="m">+−</td><td class="m">+−</td></tr>
+<tr><th>V</th><td class="m">∗</td><td class="m">∗</td><td class="m">∗</td><td class="m">∗</td></tr>
+</tbody></table></div>
+<p class="e">Step 1 : S recopie ce que T avait au step 0. Step 2 : Z recopie ce que S avait au step 1. Step 3 = Step 2 : fin. En jaune, ce qui apparaît de nouveau dans chaque colonne.</p>
+<div class="warn"><b>Attention aux annulables :</b> à l'examen 2026, T → UV avec U et V annulables, donc First(T) reçoit First(U) <b>et</b> First(V). Et S → T−T avec T annulable : First(S) = First(T) ∪ {−}. Continue à sauter tant que ce qui est devant peut disparaître.</div>
+</div></section>
+
+<section class="band" id="c9"><div class="wrap">
+<h2>9 · Follow, à la main : là où on se trompe le plus</h2>
+<p>Parcours <b>chaque occurrence de chaque majuscule dans les parties droites</b> des règles et regarde ce qu'elle a à sa droite :</p>
+<ul>
+<li><b>Quelque chose derrière (après avoir sauté les annulables) :</b> le First de ce qui suit va dans Follow(X). C'est la base (step 0).</li>
+<li><b>Rien derrière, ou seulement des annulables :</b> X est « en fin » de la règle Y → …X. Ce qui suit Y suit aussi X : Follow(Y) ⊆ Follow(X). C'est la propagation.</li>
+</ul>
+<div class="scroll"><table class="tbl"><thead><tr><th>Règle</th><th>Occurrence</th><th>Derrière</th><th>Conclusion</th></tr></thead><tbody>
+<tr><td class="m">Z → S$</td><td>S</td><td>$</td><td>$ ∈ Follow(S)</td></tr>
+<tr><td class="m">S → TU</td><td>T</td><td>U (annulable)</td><td>First(U) = {+,−} ⊆ Follow(T) <b>et</b>, comme U peut disparaître, Follow(S) ⊆ Follow(T)</td></tr>
+<tr><td class="m">S → TU</td><td>U</td><td>rien</td><td>Follow(S) ⊆ Follow(U)</td></tr>
+<tr><td class="m">U → +S, U → −S</td><td>S</td><td>rien</td><td>Follow(U) ⊆ Follow(S)</td></tr>
+<tr><td class="m">T → −T</td><td>T</td><td>rien</td><td>Follow(T) ⊆ Follow(T) (n'apporte rien)</td></tr>
+<tr><td class="m">T → xV</td><td>V</td><td>rien</td><td>Follow(T) ⊆ Follow(V)</td></tr>
+<tr><td class="m">V → ∗T</td><td>T</td><td>rien</td><td>Follow(V) ⊆ Follow(T)</td></tr>
+</tbody></table></div>
+<div class="scroll"><table class="tbl" style="margin-top:12px"><thead><tr><th>Follow</th><th>Step 0</th><th>Step 1</th><th>Step 2</th><th>Step 3</th></tr></thead><tbody>
+<tr><th>S</th><td class="m">$</td><td class="m">$</td><td class="m">$</td><td class="m">$</td></tr>
+<tr><th>T</th><td class="m">+−</td><td class="m new">$+−</td><td class="m">$+−</td><td class="m">$+−</td></tr>
+<tr><th>U</th><td class="m"></td><td class="m new">$</td><td class="m">$</td><td class="m">$</td></tr>
+<tr><th>V</th><td class="m"></td><td class="m new">+−</td><td class="m new">$+−</td><td class="m">$+−</td></tr>
+</tbody></table></div>
+<div class="warn"><b>L'erreur du PDF de 2027 :</b> l'étudiant a mis ∗ dans Follow(T). Mais dans V → ∗T, le ∗ est <b>devant</b> T, pas derrière. Follow ne regarde que <b>vers la droite</b>. Follow(T) = <code>$+-</code>.</div>
+</div></section>
+
+<section class="band" id="c10"><div class="wrap">
+<h2>10 · La table LL(1)</h2>
+<p>Lignes = non-terminaux, colonnes = terminaux. Pour chaque règle <code>X → α</code> :</p>
+<ol>
+<li>Mets le numéro de la règle dans (X, a) pour chaque a ∈ <b>First(α)</b> (en sautant les annulables au début de α, comme avant).</li>
+<li>Si <b>α tout entier peut disparaître</b> (α = ε, ou seulement des annulables), mets aussi la règle dans (X, a) pour chaque a ∈ <b>Follow(X)</b>.</li>
+</ol>
+<div class="scroll"><table class="tbl"><thead><tr><th>Règle</th><th>First(α)</th><th>α annulable ?</th><th>Cases</th></tr></thead><tbody>
+<tr><td class="m">0 Z → S$</td><td class="m">x −</td><td>non</td><td class="m">(Z,x) (Z,−)</td></tr>
+<tr><td class="m">1 S → TU</td><td class="m">x −</td><td>non</td><td class="m">(S,x) (S,−)</td></tr>
+<tr><td class="m">2 U → +S</td><td class="m">+</td><td>non</td><td class="m">(U,+)</td></tr>
+<tr><td class="m">3 U → −S</td><td class="m">−</td><td>non</td><td class="m">(U,−)</td></tr>
+<tr><td class="m">4 U → ε</td><td></td><td>oui → Follow(U) = {$}</td><td class="m">(U,$)</td></tr>
+<tr><td class="m">5 T → −T</td><td class="m">−</td><td>non</td><td class="m">(T,−)</td></tr>
+<tr><td class="m">6 T → xV</td><td class="m">x</td><td>non</td><td class="m">(T,x)</td></tr>
+<tr><td class="m">7 V → ∗T</td><td class="m">∗</td><td>non</td><td class="m">(V,∗)</td></tr>
+<tr><td class="m">8 V → ε</td><td></td><td>oui → Follow(V) = {$,+,−}</td><td class="m">(V,$) (V,+) (V,−)</td></tr>
+</tbody></table></div>
+<p>Compte les cases de la dernière colonne : 2+2+1+1+1+1+1+1+3 = <b>13</b>. C'est la méthode la plus sûre pour répondre à « combien de cases non vides ? » : une ligne par règle, puis on additionne.</p>
+</div></section>
+
+<style>
+.sim{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.simbar input{font:16px "JetBrains Mono",monospace;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);flex:1 1 10em;min-height:44px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:14px 0}
+@media(max-width:560px){.stage{grid-template-columns:minmax(0,1fr)}}
+.pane{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.pane .lb{font-size:13px;color:var(--mute);font-weight:600}
+.toks{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;min-height:40px}
+.tk{font:600 18px "JetBrains Mono",monospace;padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:var(--card)}
+.tk.top{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tk.nt{color:var(--blue)}.tk.top.nt{color:var(--bg)}
+.tk.done{opacity:.35;text-decoration:line-through}
+.act{font-size:17px;font-weight:600;margin:4px 0 10px;min-height:1.6em}
+.der2{font:15px "JetBrains Mono",monospace;overflow-wrap:anywhere}
+</style>
+<section class="band" id="c11"><div class="wrap">
+<h2>11 · L'analyseur en action</h2>
+<p>Voici comment l'analyseur utilise la table. La <b>pile</b> contient ce qu'il reste à produire (le sommet est à gauche, en foncé). À chaque étape :</p>
+<ul><li>Si le sommet est une <b>lettre</b> et qu'elle correspond à l'entrée, on la <b>consomme</b>. Sinon : erreur (<i>terminal mismatch</i>).</li>
+<li>Si le sommet est une <b>majuscule</b> X, on regarde la case (X, lettre courante) et on remplace X par la partie droite de cette règle. Case vide : erreur (<i>lack of viable alternative</i>).</li></ul>
+<div class="sim">
+<div class="simbar"><button class="btn" id="g27" aria-pressed="true">Grammaire 2027</button><button class="btn" id="g26" aria-pressed="false">Grammaire 2026</button></div>
+<pre id="sg" style="margin:10px 0"></pre>
+<div class="simbar"><label for="win" class="e" style="flex:none">Mot :</label><input id="win" autocomplete="off" spellcheck="false" autocapitalize="off"><button class="btn" id="go">Charger</button></div>
+<div class="stage">
+<div class="pane"><div class="lb">Pile</div><div class="toks" id="pst"></div></div>
+<div class="pane"><div class="lb">Entrée</div><div class="toks" id="pin"></div></div>
+</div>
+<div class="act" id="pact" aria-live="polite"></div>
+<div class="simbar"><button class="btn" id="bk">← Retour</button><button class="btn" id="nx">Étape suivante →</button><button class="btn" id="al">Jusqu'à la fin</button><span class="e" id="pc"></span></div>
+<p style="margin:12px 0 0"><b>Dérivation (règles dans l'ordre) :</b> <span class="der2" id="pder"></span></p>
+</div>
+<p class="e">Essaie aussi des mots incorrects : <code>x*</code> avec la grammaire 2027 (case vide) ou <code>xy</code> avec celle de 2026 (on attend − et c'est y qui arrive).</p>
+</div></section>
+
+<section class="band" id="c12"><div class="wrap">
+<h2>12 · Quand la table a des conflits</h2>
+<p>Si une case reçoit <b>deux règles</b>, l'analyseur ne sait pas laquelle choisir : la grammaire <b>n'est pas LL(1)</b>. Il y a trois causes typiques :</p>
+<h3>Récursivité à gauche</h3>
+<pre>S → S+n | n</pre>
+<p>Les deux règles commencent par produire n, donc elles vont toutes les deux dans (S, n). Le + qui permettrait de décider arrive trop tard. Solution : <code>X → Xw₂ | w₁</code> devient <code>X → w₁Y</code>, <code>Y → w₂Y | ε</code>. Ici : S → nX, X → +nX | ε.</p>
+<h3>Préfixe commun</h3>
+<pre>S → if B then S fi | if B then S else S fi</pre>
+<p>Les deux commencent par « if », donc le conflit est dans (S, if). Solution : factoriser la partie commune et retarder la décision avec une nouvelle majuscule : S → if B then S E, E → fi | else S fi.</p>
+<h3>Ambiguïté</h3>
+<p>Une grammaire ambiguë n'est <b>jamais</b> LL(1) : si un mot a deux arbres, à un moment donné il y a deux règles valides pour le même symbole. Mais attention, la réciproque est fausse : il existe des grammaires non ambiguës qui ne sont pas LL(1) non plus, comme les deux précédentes.</p>
+<div class="key">Pour aller plus loin : LL(k) regarde k symboles. Mais certains langages ne sont reconnus par aucune grammaire LL(k), comme {aⁿbⁿ} ∪ {aⁿcⁿ} : pour choisir entre la « branche b » et la « branche c », il faudrait voir le premier b ou c, qui peut être aussi loin qu'on veut.</div>
+</div></section>
+
+<script>
+{
+const mw=document.getElementById("mw"),mh=document.getElementById("mh");
+let w="S",h=["S"];
+const mr=()=>{mw.innerHTML=w.replace(/[&<>]/g,"").replace("S","<b>S</b>")||"ε";mh.textContent=h.join(" ⇒ ")+(w.includes("S")?"":`   ✓ mot terminé : ${w||"ε"}`)};
+document.getElementById("m1").addEventListener("click",()=>{if(!w.includes("S"))return;w=w.replace("S","aSb");h.push(w);mr()});
+document.getElementById("m2").addEventListener("click",()=>{if(!w.includes("S"))return;w=w.replace("S","");h.push(w||"ε");mr()});
+document.getElementById("m0").addEventListener("click",()=>{w="S";h=["S"];mr()});
+mr();
+
+const G={
+"27":{txt:"0 Z → S$    3 U → −S    6   | xV\n1 S → TU    4   | ε     7 V → *T\n2 U → +S    5 T → −T    8   | ε",def:"x---x",
+R:[["Z",["S","$"]],["S",["T","U"]],["U",["+","S"]],["U",["-","S"]],["U",[]],["T",["-","T"]],["T",["x","V"]],["V",["*","T"]],["V",[]]],
+T:{Z:{x:0,"-":0},S:{x:1,"-":1},U:{"+":2,"-":3,"$":4},T:{"-":5,x:6},V:{"*":7,"$":8,"+":8,"-":8}}},
+"26":{txt:"0 Z → S$    3   | x     6 U → y\n1 S → T−T   4 V → +S    7   | ε\n2 T → UV    5   | ε",def:"x-y",
+R:[["Z",["S","$"]],["S",["T","-","T"]],["T",["U","V"]],["T",["x"]],["V",["+","S"]],["V",[]],["U",["y"]],["U",[]]],
+T:{Z:{x:0,y:0,"+":0,"-":0},S:{x:1,y:1,"+":1,"-":1},T:{"$":2,x:3,y:2,"+":2,"-":2},U:{"$":7,y:6,"+":7,"-":7},V:{"$":5,"+":4,"-":5}}}
+};
+const isNT=s=>/^[A-Z]$/.test(s);
+const shown=s=>s==="-"?"−":s;
+let gk="27",S=[],k=0;
+const run=(g,word)=>{
+ let toks=[...word.replace(/\s+/g,"").replace(/−/g,"-").replace(/∗/g,"*")];
+ if(toks[toks.length-1]!=="$")toks.push("$");
+ let st=["Z"],p=0,der=[];const out=[{st:[...st],p,msg:"Départ : la pile contient l'axiome Z.",der:[]}];
+ for(let n=0;n<300;n++){
+  if(!st.length){out.push({st:[],p,msg:p>=toks.length?"✓ Accepté : pile vide et entrée consommée.":"✗ Erreur : symboles en trop (trailing tokens).",der:[...der],end:1});break}
+  const top=st[0],a=toks[p]??"$";
+  if(!isNT(top)){
+   if(top===a){st=st.slice(1);p++;out.push({st:[...st],p,msg:`Sommet « ${shown(top)} » = entrée « ${shown(a)} » : on consomme.`,der:[...der]})}
+   else{out.push({st:[...st],p,msg:`✗ Erreur : on attendait « ${shown(top)} » et c'est « ${shown(a)} » qui arrive (terminal mismatch).`,der:[...der],end:1});break}
+  }else{
+   const r=(g.T[top]||{})[a];
+   if(r===undefined){out.push({st:[...st],p,msg:`✗ Erreur : la case (${top}, ${shown(a)}) est vide (lack of viable alternative).`,der:[...der],end:1});break}
+   const rhs=g.R[r][1];st=[...rhs,...st.slice(1)];der.push(r);
+   out.push({st:[...st],p,msg:`Case (${top}, ${shown(a)}) = règle ${r} : ${top} → ${rhs.length?rhs.map(shown).join(""):"ε"}`,der:[...der]});
+  }
+ }
+ return {out,toks};
+};
+let toks=[];
+const pst=document.getElementById("pst"),pin=document.getElementById("pin"),pact=document.getElementById("pact"),pder=document.getElementById("pder"),pc=document.getElementById("pc"),win=document.getElementById("win");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const draw=()=>{const s=S[k];
+ pst.innerHTML=s.st.map((x,i)=>`<span class="tk${i===0?" top":""}${isNT(x)?" nt":""}">${esc(shown(x))}</span>`).join("")||'<span class="e">vide</span>';
+ pin.innerHTML=toks.map((x,i)=>`<span class="tk${i<s.p?" done":""}${i===s.p?" top":""}">${esc(shown(x))}</span>`).join("");
+ pact.textContent=s.msg;pder.textContent=s.der.join("")||"—";pc.textContent=`étape ${k} sur ${S.length-1}`;};
+const load=()=>{const r=run(G[gk],win.value||G[gk].def);S=r.out;toks=r.toks;k=0;draw()};
+const setG=x=>{gk=x;document.getElementById("g27").setAttribute("aria-pressed",String(x==="27"));document.getElementById("g26").setAttribute("aria-pressed",String(x==="26"));document.getElementById("sg").textContent=G[x].txt;win.value=G[x].def;load()};
+document.getElementById("g27").addEventListener("click",()=>setG("27"));
+document.getElementById("g26").addEventListener("click",()=>setG("26"));
+document.getElementById("go").addEventListener("click",load);
+win.addEventListener("keydown",e=>{if(e.key==="Enter")load()});
+document.getElementById("nx").addEventListener("click",()=>{if(k<S.length-1){k++;draw()}});
+document.getElementById("bk").addEventListener("click",()=>{if(k>0){k--;draw()}});
+document.getElementById("al").addEventListener("click",()=>{k=S.length-1;draw()});
+setG("27");
+}
+</script>
+</body>
+</html>
