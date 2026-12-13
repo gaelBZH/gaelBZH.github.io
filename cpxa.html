@@ -1,0 +1,2263 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CPXA — Complexité & Algorithmique • Quiz & Révision (38 Questions)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- KaTeX CDN pour le rendu net des formules mathématiques LaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            cpxabg: '#060d1f',
+            cpxasurface: '#0c1730',
+            cpxacard: '#112142',
+            cpxaborder: '#1e3a6d',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Styles personnalisés pour le thème bleuté CPXA et l'ergonomie */
+    body {
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    code, pre, .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* CORRECTIF CRITIQUE : fond noir et texte blanc garantis sur le sélecteur de langue */
+    #lang-select, #lang-select option {
+      background-color: #000000 !important;
+      color: #ffffff !important;
+    }
+    /* Barre de défilement discrète bleutée */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(6, 13, 31, 0.45);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(59, 130, 246, 0.45);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(96, 165, 250, 0.7);
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-feedback {
+      animation: fadeSlideIn 0.22s ease-out forwards;
+    }
+    .katex {
+      font-size: 1.03em;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-sky-50 text-slate-900 dark:bg-cpxabg dark:text-slate-100 transition-colors duration-200 selection:bg-blue-500/30 selection:text-sky-200">
+
+  <!-- Barre supérieure fixe -->
+  <header class="sticky top-0 z-40 border-b border-blue-200/80 dark:border-cpxaborder bg-white/90 dark:bg-cpxasurface/95 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Identité du module -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-10 rounded-xl bg-gradient-to-br from-blue-500/25 to-indigo-500/25 border border-blue-400/50 flex items-center justify-center shrink-0 shadow-xs">
+          <span class="font-mono text-xs font-extrabold tracking-tight text-blue-700 dark:text-sky-400">CPXA</span>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">
+              CPXA — Complexité & Algorithmique
+            </h1>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-mono font-medium bg-blue-500/10 text-blue-700 dark:text-sky-300 border border-blue-500/30">
+              EPITA S5 • 5 Annales
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-sky-300/75 truncate">
+            Intégralité des 38 questions d'annales (2026 & 2027) • Théorème Général & Lâcher d'œufs
+          </p>
+        </div>
+      </div>
+
+      <!-- Navigation principale & Actions -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- Sélecteur de langue (FOND NOIR & TEXTE BLANC forcés) -->
+        <label class="inline-flex items-center gap-1.5 rounded-xl bg-black text-white px-2.5 py-1.5 border border-blue-500/50 text-xs shadow-xs">
+          <span id="lang-label" class="font-mono text-sky-300 hidden sm:inline">Langue</span>
+          <select
+            id="lang-select"
+            aria-label="Language selector"
+            onchange="setLanguage(this.value)"
+            class="bg-black text-white font-semibold focus:outline-none cursor-pointer"
+          >
+            <option value="fr">Français (FR)</option>
+            <option value="en">English (EN)</option>
+            <option value="es">Español (ES)</option>
+            <option value="br">Brezhoneg (BR)</option>
+            <option value="zh">中文 (ZH)</option>
+            <option value="la">Latina (LA)</option>
+          </select>
+        </label>
+
+        <!-- Bouton mode bilingue (FR + EN) -->
+        <button
+          id="btn-bilingual"
+          type="button"
+          aria-pressed="true"
+          onclick="toggleBilingualMode()"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all border"
+          title="Afficher FR + EN côte à côte"
+        >
+          <span id="bilingual-dot" class="w-2 h-2 rounded-full"></span>
+          <span id="bilingual-label">Bilingue</span>
+        </button>
+
+        <!-- Onglets Quiz / Fiches & Mémo -->
+        <nav class="inline-flex rounded-xl bg-blue-50/80 dark:bg-cpxacard p-1 border border-blue-200 dark:border-cpxaborder" aria-label="Navigation principale">
+          <button
+            id="tab-quiz"
+            type="button"
+            onclick="switchView('quiz')"
+            class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-blue-600/25 text-blue-900 dark:text-sky-300 shadow-sm dark:border dark:border-blue-400/40"
+          >
+            Quiz (38)
+          </button>
+          <button
+            id="tab-memo"
+            type="button"
+            onclick="switchView('memo')"
+            class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all"
+          >
+            Fiches & Mémo
+          </button>
+        </nav>
+
+        <!-- Bouton tiroir Mémo rapide -->
+        <button
+          id="btn-open-drawer"
+          type="button"
+          onclick="toggleMemoDrawer(true)"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-blue-600/15 hover:bg-blue-600/25 text-blue-700 dark:text-sky-300 border border-blue-500/35 transition-colors"
+          title="Ouvrir le Théorème Général, les codes Python et le tableau DP"
+        >
+          <span>Mémo rapide</span>
+        </button>
+
+        <!-- Bouton thème clair / sombre -->
+        <button
+          id="btn-theme"
+          type="button"
+          onclick="toggleTheme()"
+          class="p-2 rounded-xl bg-blue-50 hover:bg-blue-100 dark:bg-cpxacard dark:hover:bg-blue-900/60 border border-blue-200 dark:border-cpxaborder text-blue-800 dark:text-sky-200 transition-colors"
+          aria-label="Basculer entre thème clair et thème sombre"
+          title="Thème clair / sombre"
+        >
+          <span id="theme-icon" class="text-sm font-mono">☀</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Bandeau de notification non bloquant -->
+  <div id="toast-banner" class="hidden fixed bottom-4 right-4 z-50 max-w-md w-[calc(100%-2rem)] rounded-2xl border border-blue-400/50 bg-cpxasurface/95 text-slate-100 shadow-2xl p-4 backdrop-blur-md animate-feedback">
+    <div class="flex items-start justify-between gap-3">
+      <div id="toast-content" class="text-xs sm:text-sm leading-relaxed"></div>
+      <button type="button" onclick="hideToast()" class="text-sky-300 hover:text-white font-mono text-xs px-1.5 py-0.5 rounded">✕</button>
+    </div>
+  </div>
+
+  <!-- Conteneur principal -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-6">
+
+    <!-- ==================== VUE 1 : QUIZ INTERACTIF ==================== -->
+    <section id="view-quiz" class="space-y-6">
+
+      <!-- Tableau de bord de progression & contrôles -->
+      <div class="rounded-2xl bg-white dark:bg-cpxasurface border border-blue-200 dark:border-cpxaborder p-4 sm:p-6 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-5 border-b border-blue-200/80 dark:border-cpxaborder">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="cli-line" class="font-mono text-xs uppercase tracking-wider text-blue-600 dark:text-sky-400 font-semibold">
+                $ ./cpxa_tracker --annales-s5
+              </span>
+              <span id="status-badge" class="text-xs px-2.5 py-0.5 rounded-full font-medium bg-blue-50 dark:bg-cpxacard text-blue-800 dark:text-sky-300 border border-blue-200 dark:border-cpxaborder">
+                En cours
+              </span>
+            </div>
+            <h2 id="hero-title" class="text-lg sm:text-xl font-bold mt-1">
+              Entraînement complet sur les 5 annales CPXA (2026 & 2027)
+            </h2>
+            <p id="hero-subtitle" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+              Rendu LaTeX KaTeX, correction détaillée, mode bilingue FR/EN et Mémo rapide accessible à tout moment.
+            </p>
+          </div>
+
+          <!-- Actions globales -->
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+            <button
+              id="btn-check-all-top"
+              type="button"
+              onclick="checkAllQuestions()"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white shadow-sm transition-all active:scale-[0.99]"
+            >
+              Corriger tout le quiz
+            </button>
+            <button
+              id="btn-reset-confirm"
+              type="button"
+              onclick="handleResetClick()"
+              class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-blue-50 hover:bg-rose-500/15 text-slate-700 dark:bg-cpxacard dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-300 border border-blue-200 dark:border-cpxaborder hover:border-rose-500/40 transition-all"
+            >
+              Réinitialiser
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Cartes de statistiques -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-5">
+          <div class="rounded-xl bg-blue-50/60 dark:bg-cpxacard p-3.5 border border-blue-200/80 dark:border-cpxaborder">
+            <div id="lbl-score" class="text-xs text-slate-500 dark:text-slate-400 font-medium">Score corrigé</div>
+            <div id="stat-score" class="text-xl sm:text-2xl font-bold font-mono text-blue-600 dark:text-sky-400 mt-1">
+              0.0 / 38
+            </div>
+            <div id="stat-percent" class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">
+              0% de réussite
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-blue-50/60 dark:bg-cpxacard p-3.5 border border-blue-200/80 dark:border-cpxaborder">
+            <div id="lbl-answered" class="text-xs text-slate-500 dark:text-slate-400 font-medium">Questions répondues</div>
+            <div id="stat-answered" class="text-xl sm:text-2xl font-bold font-mono text-sky-600 dark:text-blue-400 mt-1">
+              0 / 38
+            </div>
+            <div id="stat-checked" class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">
+              0 / 38 corrigées
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-blue-50/60 dark:bg-cpxacard p-3.5 border border-blue-200/80 dark:border-cpxaborder">
+            <div id="lbl-correct" class="text-xs text-slate-500 dark:text-slate-400 font-medium">Réponses exactes</div>
+            <div id="stat-correct" class="text-xl sm:text-2xl font-bold font-mono text-indigo-600 dark:text-indigo-400 mt-1">
+              0
+            </div>
+            <div id="stat-partial" class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">
+              0 partielles • 0 fausses
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-blue-50/60 dark:bg-cpxacard p-3.5 border border-blue-200/80 dark:border-cpxaborder">
+            <div id="lbl-review" class="text-xs text-slate-500 dark:text-slate-400 font-medium">À revoir / Restantes</div>
+            <div id="stat-review" class="text-xl sm:text-2xl font-bold font-mono text-amber-600 dark:text-amber-400 mt-1">
+              38
+            </div>
+            <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">
+              erreurs & restants
+            </div>
+          </div>
+        </div>
+
+        <!-- Barre de progression globale -->
+        <div class="mt-4">
+          <div class="flex justify-between text-xs font-mono text-slate-500 dark:text-slate-400 mb-1.5">
+            <span id="lbl-progress">Progression de complétion</span>
+            <span id="progress-label">0%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-blue-100 dark:bg-cpxacard overflow-hidden">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-blue-600 via-sky-500 to-indigo-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Filtres par thème et par état -->
+        <div class="mt-5 pt-4 border-t border-blue-200/80 dark:border-cpxaborder flex flex-col gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="lbl-filter-theme" class="text-xs font-mono text-slate-500 dark:text-slate-400 mr-1">Thème :</span>
+            <button data-part="all" onclick="setFilterPart('all')" class="filter-part-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-blue-600 text-white">
+              Toutes les parties (38)
+            </button>
+            <button data-part="1" onclick="setFilterPart('1')" class="filter-part-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-blue-50 dark:bg-cpxacard text-slate-700 dark:text-slate-300 border border-blue-200 dark:border-cpxaborder">
+              Partie 1 : Boucles, Sommes & Arbres (Q1–Q14)
+            </button>
+            <button data-part="2" onclick="setFilterPart('2')" class="filter-part-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-blue-50 dark:bg-cpxacard text-slate-700 dark:text-slate-300 border border-blue-200 dark:border-cpxaborder">
+              Partie 2 : Récurrences & Master Theorem (Q15–Q22)
+            </button>
+            <button data-part="3" onclick="setFilterPart('3')" class="filter-part-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-blue-50 dark:bg-cpxacard text-slate-700 dark:text-slate-300 border border-blue-200 dark:border-cpxaborder">
+              Partie 3 : Algos, Tas & Backtracking (Q23–Q32)
+            </button>
+            <button data-part="4" onclick="setFilterPart('4')" class="filter-part-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-blue-50 dark:bg-cpxacard text-slate-700 dark:text-slate-300 border border-blue-200 dark:border-cpxaborder">
+              Partie 4 : Lâcher d'Œufs & DP (Q33–Q38)
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="lbl-filter-status" class="text-xs font-mono text-slate-500 dark:text-slate-400 mr-1">État :</span>
+              <button data-status="all" onclick="setFilterStatus('all')" class="filter-status-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-sky-600 text-white">
+                Toutes
+              </button>
+              <button data-status="unanswered" onclick="setFilterStatus('unanswered')" class="filter-status-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-blue-50 dark:bg-cpxacard text-slate-700 dark:text-slate-300 border border-blue-200 dark:border-cpxaborder">
+                Non répondues
+              </button>
+              <button data-status="review" onclick="setFilterStatus('review')" class="filter-status-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-blue-50 dark:bg-cpxacard text-slate-700 dark:text-slate-300 border border-blue-200 dark:border-cpxaborder">
+                Ratées / partielles
+              </button>
+              <button data-status="correct" onclick="setFilterStatus('correct')" class="filter-status-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-blue-50 dark:bg-cpxacard text-slate-700 dark:text-slate-300 border border-blue-200 dark:border-cpxaborder">
+                Validées (1.0 pt)
+              </button>
+            </div>
+
+            <div id="visible-count" class="text-xs font-mono text-slate-500 dark:text-slate-400">
+              38 / 38
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Liste des questions -->
+      <div id="questions-container" class="space-y-6"></div>
+
+      <!-- Validation globale en bas de page -->
+      <div class="rounded-2xl bg-white dark:bg-cpxasurface border border-blue-200 dark:border-cpxaborder p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="text-center sm:text-left">
+          <div class="text-sm font-bold">Prêt à vérifier l'ensemble de tes réponses CPXA ?</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">
+            Tu peux ouvrir le « Mémo rapide » à tout moment pour consulter le Théorème Général, les codes Python et le tableau DP.
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            onclick="toggleMemoDrawer(true)"
+            class="sm:hidden px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-blue-500/15 text-blue-700 dark:text-sky-300 border border-blue-500/35"
+          >
+            Mémo rapide
+          </button>
+          <button
+            id="btn-check-all-bottom"
+            type="button"
+            onclick="checkAllQuestions()"
+            class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white shadow-sm transition-all"
+          >
+            Corriger tout le quiz
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VUE 2 : FICHES & MÉMO ==================== -->
+    <section id="view-memo" class="hidden space-y-6">
+      <div class="rounded-2xl bg-white dark:bg-cpxasurface border border-blue-200 dark:border-cpxaborder p-5 sm:p-6">
+        <span class="font-mono text-xs text-blue-600 dark:text-sky-400 uppercase font-semibold">
+          $ cat /usr/share/doc/cpxa/cheatsheet.md
+        </span>
+        <h2 class="text-xl sm:text-2xl font-bold mt-1">
+          Fiches de Révision & Annexes d'Annales CPXA
+        </h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+          Théorème Général (Master Theorem), énoncé complet du Lâcher d'œufs, codes Python des annales et rappels mathématiques essentiels.
+        </p>
+      </div>
+
+      <!-- 1. Théorème Général / Master Theorem -->
+      <div class="rounded-2xl bg-gradient-to-br from-blue-500/10 via-white to-indigo-500/10 dark:from-blue-950/50 dark:via-cpxasurface dark:to-indigo-950/40 border border-blue-400/35 p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-blue-800 dark:text-sky-300">
+            1. Théorème Général / Master Theorem (Annales CPXA)
+          </h3>
+          <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-blue-500/15 text-blue-800 dark:text-sky-200 border border-blue-400/35">
+            $T(n) = aT(n/b \pm O(1)) + f(n)$
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="rounded-xl bg-white/85 dark:bg-cpxacard/90 border border-blue-200 dark:border-cpxaborder p-4 space-y-2">
+            <div class="font-mono text-xs font-bold text-blue-600 dark:text-sky-400">VERSION FRANÇAISE (Annale)</div>
+            <p>Pour $T(n) = aT(n/b \pm O(1)) + f(n)$ avec $a \ge 1,\; b > 1$ :</p>
+            <ul class="list-disc pl-4 space-y-1.5">
+              <li><strong>Cas 1 :</strong> si $f(n) = O(n^{\log_b a - \epsilon})$ pour un $\epsilon > 0$, alors $T(n) = \Theta(n^{\log_b a})$.</li>
+              <li><strong>Cas 2 :</strong> si $f(n) = \Theta(n^{\log_b a})$, alors $T(n) = \Theta(n^{\log_b a} \log n)$.</li>
+              <li><strong>Cas 3 :</strong> si $f(n) = \Omega(n^{\log_b a + \epsilon})$ pour un $\epsilon > 0$ <strong>et</strong> $a f(n/b) \le c f(n)$ pour un $c < 1$ et $n$ assez grand, alors $T(n) = \Theta(f(n))$.</li>
+            </ul>
+          </div>
+          <div class="rounded-xl bg-white/85 dark:bg-cpxacard/90 border border-blue-200 dark:border-cpxaborder p-4 space-y-2">
+            <div class="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-300">ENGLISH VERSION & EDGE CASES</div>
+            <p>For $T(n) = aT(n/b \pm O(1)) + f(n)$ with $a \ge 1,\; b > 1$:</p>
+            <ul class="list-disc pl-4 space-y-1.5">
+              <li><strong>Cas hors Master Theorem :</strong> $X(n) = 2X(n/2) + \Theta(n \log n) \implies \Theta(n \log^2 n)$.</li>
+              <li><strong>Double récursion :</strong> $T(n) = T(\lfloor n/2 \rfloor) + T(\lfloor n/4 \rfloor) + n \implies \Theta(n)$ (par récurrence forte $T(n) \le 4n$).</li>
+              <li><strong>Valeurs utiles :</strong> $\log_3(2) \approx 0.63$, $\log_2(3) \approx 1.58$, $\log_2(7) \approx 2.807$.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Problème du Lâcher d'œufs & DP -->
+      <div class="rounded-2xl bg-white dark:bg-cpxasurface border border-blue-200 dark:border-cpxaborder p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="font-mono text-xs text-blue-600 dark:text-sky-400 font-semibold">ANNALE • PROGRAMMATION DYNAMIQUE</div>
+            <h3 class="text-lg font-bold">2. Problème du Lâcher d'Œufs ($N$ œufs, $H$ étages)</h3>
+          </div>
+          <button
+            type="button"
+            onclick="toggleDpValues()"
+            class="btn-toggle-dp px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-600/15 hover:bg-blue-600/25 text-blue-700 dark:text-sky-300 border border-blue-500/35 transition-colors"
+          >
+            Afficher valeurs DP (n=2, 3)
+          </button>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          Immeuble de $H$ niveaux ($1 \dots H$), $N$ œufs identiques. On cherche à minimiser le <strong>nombre de lâchers</strong> dans le pire cas (pas le nombre d'œufs cassés). L'étage critique vaut $0$ si l'œuf casse dès l'étage 1, et $H$ s'il survit à l'étage $H$.
+        </p>
+        <div class="p-3.5 rounded-xl bg-blue-50/70 dark:bg-cpxacard border border-blue-200/80 dark:border-cpxaborder text-xs sm:text-sm space-y-1">
+          <div>$W(n, 0) = 0$</div>
+          <div>$\forall h > 0,\quad W(0, h) = +\infty$</div>
+          <div>$\forall n > 0,\; \forall h > 0,\quad W(n, h) = 1 + \min_{1 \le x \le h} \max\big(W(n-1, x-1),\; W(n, h-x)\big)$</div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full font-mono text-xs text-center border-collapse">
+            <thead>
+              <tr class="border-b border-blue-300 dark:border-cpxaborder text-slate-500 dark:text-sky-300">
+                <th class="py-2 px-2 text-left">$n \backslash h$</th>
+                <th class="py-2 px-2">0</th><th class="py-2 px-2">1</th><th class="py-2 px-2">2</th><th class="py-2 px-2">3</th><th class="py-2 px-2">4</th><th class="py-2 px-2">5</th><th class="py-2 px-2">6</th><th class="py-2 px-2">7</th><th class="py-2 px-2">8</th><th class="py-2 px-2">9</th><th class="py-2 px-2">10</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-blue-200/60 dark:divide-cpxaborder/60">
+              <tr>
+                <td class="py-2 px-2 text-left font-bold">n = 0</td>
+                <td>0</td><td>$\infty$</td><td>$\infty$</td><td>$\infty$</td><td>$\infty$</td><td>$\infty$</td><td>$\infty$</td><td>$\infty$</td><td>$\infty$</td><td>$\infty$</td><td>$\infty$</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2 text-left font-bold">n = 1</td>
+                <td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2 text-left font-bold">n = 2</td>
+                <td>0</td>
+                <td class="dp-cell" data-val="1">?</td><td class="dp-cell" data-val="2">?</td><td class="dp-cell" data-val="2">?</td><td class="dp-cell" data-val="3">?</td><td class="dp-cell" data-val="3">?</td><td class="dp-cell" data-val="3">?</td><td class="dp-cell" data-val="4">?</td><td class="dp-cell" data-val="4">?</td><td class="dp-cell" data-val="4">?</td><td class="dp-cell" data-val="4">?</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2 text-left font-bold">n = 3</td>
+                <td>0</td>
+                <td class="dp-cell" data-val="1">?</td><td class="dp-cell" data-val="2">?</td><td class="dp-cell" data-val="2">?</td><td class="dp-cell" data-val="3">?</td><td class="dp-cell" data-val="3">?</td><td class="dp-cell" data-val="3">?</td><td class="dp-cell" data-val="3">?</td><td class="dp-cell" data-val="4">?</td><td class="dp-cell" data-val="4">?</td><td class="dp-cell font-bold text-sky-400" data-val="4">?</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3. Codes de référence Python -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <article class="rounded-2xl bg-white dark:bg-cpxasurface border border-blue-200 dark:border-cpxaborder p-5 space-y-2.5">
+          <div class="font-mono text-xs text-blue-600 dark:text-sky-400 font-semibold">CODE ANNALE • Q24 & Q23</div>
+          <h3 class="text-base font-bold">Tours de Hanoï & Bubble Sort</h3>
+          <pre class="p-3.5 rounded-xl bg-slate-950 text-sky-100 text-xs overflow-x-auto border border-blue-900/70"><code>def hanoi(n, source, target, auxiliary):
+    if n == 1:
+        print("Move disk 1 from", source, "to", target)
+        return
+    hanoi(n - 1, source, auxiliary, target)
+    print("Move disk", n, "from", source, "to", target)
+    hanoi(n - 1, auxiliary, target, source)
+
+def bubble_sort(arr):
+    n = len(arr)
+    for m in range(n - 1, 0, -1):
+        for i in range(m):
+            if arr[i] &gt; arr[i + 1]:
+                arr[i], arr[i + 1] = arr[i + 1], arr[i]</code></pre>
+        </article>
+
+        <article class="rounded-2xl bg-white dark:bg-cpxasurface border border-blue-200 dark:border-cpxaborder p-5 space-y-2.5">
+          <div class="font-mono text-xs text-blue-600 dark:text-sky-400 font-semibold">CODE ANNALE • Q25 & Q26</div>
+          <h3 class="text-base font-bold">Problème des $n$ Reines (Backtracking)</h3>
+          <pre class="p-3.5 rounded-xl bg-slate-950 text-sky-100 text-xs overflow-x-auto border border-blue-900/70"><code>def is_safe(board, row, col, n):
+    for i in range(row):
+        if board[i][col] == 1:
+            return False
+    for i, j in zip(range(row, -1, -1), range(col, -1, -1)):
+        if board[i][j] == 1:
+            return False
+    for i, j in zip(range(row, -1, -1), range(col, n)):
+        if board[i][j] == 1:
+            return False
+    return True
+
+def solve_n_queens_util(board, row, n):
+    if row == n:
+        return True
+    for col in range(n):
+        if is_safe(board, row, col, n):
+            board[row][col] = 1
+            if solve_n_queens_util(board, row + 1, n):
+                return True
+            board[row][col] = 0
+    return False</code></pre>
+        </article>
+
+        <article class="rounded-2xl bg-white dark:bg-cpxasurface border border-blue-200 dark:border-cpxaborder p-5 space-y-2.5 lg:col-span-2">
+          <div class="font-mono text-xs text-blue-600 dark:text-sky-400 font-semibold">CODE ANNALE • Q28, Q29 & Q30</div>
+          <h3 class="text-base font-bold">Multiplication Matricielle — Algorithme de Strassen</h3>
+          <pre class="p-3.5 rounded-xl bg-slate-950 text-sky-100 text-xs overflow-x-auto border border-blue-900/70"><code>def Mult(A, B):
+    if len(A) == 1:
+        return [[A[0][0] * B[0][0]]]
+    n = len(A)
+    # Découpage en 4 blocs n/2 x n/2 : A11, A12, A21, A22 et B11, B12, B21, B22
+    P1 = Mult(A11, subtract_matrices(B12, B22))
+    P2 = Mult(add_matrices(A11, A12), B22)
+    P3 = Mult(add_matrices(A21, A22), B11)
+    P4 = Mult(A22, subtract_matrices(B21, B11))
+    P5 = Mult(add_matrices(A11, A22), add_matrices(B11, B22))
+    P6 = Mult(subtract_matrices(A12, A22), add_matrices(B21, B22))
+    P7 = Mult(subtract_matrices(A11, A21), add_matrices(B11, B12))
+    C11 = add_matrices(subtract_matrices(add_matrices(P5, P4), P2), P6)
+    C12 = add_matrices(P1, P2)
+    C21 = add_matrices(P3, P4)
+    C22 = subtract_matrices(subtract_matrices(P5, P3), subtract_matrices(P7, P1))
+    # 7 appels récursifs, 10 appels à add_matrices, 8 appels à subtract_matrices
+    return combine(C11, C12, C21, C22)</code></pre>
+        </article>
+      </div>
+
+      <!-- 4. Rappels Mathématiques, Tas & Récurrences -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <article class="rounded-2xl bg-white dark:bg-cpxasurface border border-blue-200 dark:border-cpxaborder p-5 space-y-2">
+          <div class="font-mono text-xs text-indigo-600 dark:text-indigo-300 font-semibold">RAPPELS MATHÉMATIQUES</div>
+          <h3 class="text-base font-bold">Sommes, Parties Entières & Asymptotique</h3>
+          <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5 list-disc pl-4">
+            <li>$\sum_{k=1}^{n} k = \frac{n(n+1)}{2}$, $\quad \sum_{k=0}^{n} r^k = \frac{r^{n+1}-1}{r-1}$, $\quad \sum_{k=0}^{n} k^p = \Theta(n^{p+1})$.</li>
+            <li>$\lfloor x \rfloor \le x \le \lceil x \rceil$, et pour $n \in \mathbb{Z},\; x \in \mathbb{R}$ : $n < \lceil x \rceil \iff n < x$.</li>
+            <li>Inclusions : $f = \Theta(g) \implies f = O(g)$ et $f = \Omega(g)$ ; si $g = O(h)$ alors $O(g) \subseteq O(h)$.</li>
+            <li>Récurrence linéaire $T(n) = c_1 T(n-1) + c_2 T(n-2) + \Theta(1)$ : résoudre $r^2 - c_1 r - c_2 = 0$, alors $T(n) = \Theta(r_{\max}^n)$.</li>
+          </ul>
+        </article>
+
+        <article class="rounded-2xl bg-white dark:bg-cpxasurface border border-blue-200 dark:border-cpxaborder p-5 space-y-2">
+          <div class="font-mono text-xs text-sky-600 dark:text-sky-400 font-semibold">STRUCTURES & ALGORITHMES</div>
+          <h3 class="text-base font-bold">Tas-Max (Max-Heap) & Quickselect</h3>
+          <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5 list-disc pl-4">
+            <li><strong>Tas-Max (indexé à 1) :</strong> parent $\lfloor i/2 \rfloor$, fils gauche $2i$, fils droit $2i+1$.</li>
+            <li><strong>Extract-Max :</strong> remplacer la racine par le dernier élément, puis tamiser vers le bas (<em>sift-down</em>) en échangeant avec le plus grand des deux fils.</li>
+            <li><strong>Quickselect (rang $k$) :</strong> place l'élément de rang $k$ exactement en $A[k]$, avec $A[1..k-1] \le A[k] \le A[k+1..n]$, sans trier complètement $A$.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Tiroir latéral "Mémo rapide" (consultable pendant le quiz) -->
+  <div id="memo-drawer-backdrop" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs flex justify-end" onclick="handleBackdropClick(event)">
+    <aside class="w-full max-w-xl bg-white dark:bg-cpxasurface border-l border-blue-200 dark:border-cpxaborder h-full overflow-y-auto p-5 sm:p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-blue-200 dark:border-cpxaborder pb-3">
+        <div>
+          <span class="font-mono text-xs text-blue-600 dark:text-sky-400 font-semibold">AIDE-MÉMOIRE CPXA</span>
+          <h3 class="text-lg font-bold">Théorème Général, DP & Codes</h3>
+        </div>
+        <button type="button" onclick="toggleMemoDrawer(false)" class="px-3 py-1.5 rounded-xl text-xs font-mono bg-blue-50 dark:bg-cpxacard hover:bg-blue-100 dark:hover:bg-blue-900/60 border border-blue-200 dark:border-cpxaborder">
+          Fermer ✕
+        </button>
+      </div>
+
+      <!-- Master Theorem compact -->
+      <div class="rounded-xl bg-blue-500/10 border border-blue-400/30 p-3.5 text-xs space-y-1.5">
+        <div class="font-bold text-blue-800 dark:text-sky-300">Théorème Général : $T(n) = aT(n/b \pm O(1)) + f(n)$</div>
+        <p>• <strong>Cas 1 :</strong> $f(n) = O(n^{\log_b a - \epsilon}) \implies T(n) = \Theta(n^{\log_b a})$</p>
+        <p>• <strong>Cas 2 :</strong> $f(n) = \Theta(n^{\log_b a}) \implies T(n) = \Theta(n^{\log_b a}\log n)$</p>
+        <p>• <strong>Cas 3 :</strong> $f(n) = \Omega(n^{\log_b a + \epsilon})$ et $af(n/b) \le cf(n)$ ($c<1$) $\implies T(n) = \Theta(f(n))$</p>
+        <p class="text-[11px] text-slate-600 dark:text-sky-200/80 pt-1">
+          $\log_3 2 \approx 0.63$ • $\log_2 3 \approx 1.58$ • $\log_2 7 \approx 2.807$
+        </p>
+      </div>
+
+      <!-- Lâcher d'œufs compact -->
+      <div class="rounded-xl bg-blue-50/70 dark:bg-cpxacard border border-blue-200 dark:border-cpxaborder p-3.5 text-xs space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-bold text-slate-900 dark:text-white">Lâcher d'œufs — Récurrence DP</span>
+          <button type="button" onclick="toggleDpValues()" class="btn-toggle-dp text-[11px] font-mono text-blue-600 dark:text-sky-400 underline">
+            Afficher valeurs DP
+          </button>
+        </div>
+        <p>$W(n,h) = 1 + \min_{1\le x\le h} \max(W(n-1,x-1), W(n,h-x))$</p>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400">
+          $W(n,0)=0,\; W(0,h)=\infty,\; W(1,h)=h$. Avec 3 œufs et $d$ lâchers : max $\binom{d}{1}+\binom{d}{2}+\binom{d}{3}$ étages.
+        </p>
+      </div>
+
+      <!-- Strassen & N-Queens compact -->
+      <div class="rounded-xl bg-blue-50/70 dark:bg-cpxacard border border-blue-200 dark:border-cpxaborder p-3.5 text-xs space-y-1.5">
+        <div class="font-bold text-slate-900 dark:text-white">Strassen (Q28–Q30) & N-Reines (Q25–Q26)</div>
+        <p>• <strong>Strassen :</strong> 7 appels récursifs ($n/2$), 10 `add_matrices`, 8 `subtract_matrices`, $T(n) = 7T(n/2)+\Theta(n^2) = \Theta(n^{\log_2 7})$.</p>
+        <p>• <strong>N-Reines :</strong> `is_safe` parcourt colonne + 2 diagonales ($\Theta(n)$) ; `solve_n_queens_util` borné par $O(n!) \subseteq O(n^n)$.</p>
+      </div>
+
+      <!-- Formules rapides -->
+      <div class="rounded-xl bg-blue-50/70 dark:bg-cpxacard border border-blue-200 dark:border-cpxaborder p-3.5 text-xs space-y-1.5">
+        <div class="font-bold text-slate-900 dark:text-white">Sommes, Récurrences & Tas</div>
+        <p>• $\sum_{k=1}^n k = \frac{n(n+1)}{2}$, $\sum_{k=0}^n r^k = \frac{r^{n+1}-1}{r-1}$.</p>
+        <p>• $T(n) = c_1 T(n-1) + c_2 T(n-2) + \Theta(1) \implies r^2 - c_1 r - c_2 = 0$.</p>
+        <p>• Tas-max (1-indexé) : fils de $i$ en $2i$ et $2i+1$ ; suppression = remplacer racine par dernier élément puis tamiser vers le bas.</p>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // =========================================================================
+    // TRADUCTIONS INTERFACE (6 LANGUES : FR, EN, ES, BR, ZH, LA)
+    // =========================================================================
+    const UI_I18N = {
+      fr: {
+        langLabel: 'Langue',
+        bilingual: 'Bilingue',
+        bilingualEnActive: 'Bilingue (FR/EN)',
+        tabQuiz: 'Quiz (38)',
+        tabMemo: 'Fiches & Mémo',
+        openMemo: 'Mémo rapide',
+        cliLine: '$ ./cpxa_tracker --annales-s5',
+        statusRunning: 'En cours',
+        statusChecked: 'Correction active',
+        statusSolid: 'Niveau solide',
+        heroTitle: 'Entraînement complet sur les 5 annales CPXA (2026 & 2027)',
+        heroSubtitle: 'Rendu LaTeX KaTeX, correction détaillée, mode bilingue FR/EN et Mémo rapide accessible à tout moment.',
+        btnCheckAll: 'Corriger tout le quiz',
+        btnReset: 'Réinitialiser',
+        btnResetConfirm: 'Cliquer encore pour confirmer',
+        lblScore: 'Score corrigé',
+        lblAnswered: 'Questions répondues',
+        lblCorrect: 'Réponses exactes',
+        lblReview: 'À revoir / Restantes',
+        lblProgress: 'Progression de complétion',
+        filterTheme: 'Thème :',
+        filterAllParts: 'Toutes les parties (38)',
+        filterPart1: 'Partie 1 : Boucles, Sommes & Arbres (Q1–Q14)',
+        filterPart2: 'Partie 2 : Récurrences & Master Theorem (Q15–Q22)',
+        filterPart3: 'Partie 3 : Algos, Tas & Backtracking (Q23–Q32)',
+        filterPart4: "Partie 4 : Lâcher d'Œufs & DP (Q33–Q38)",
+        filterStatus: 'État :',
+        filterStatusAll: 'Toutes',
+        filterStatusUnanswered: 'Non répondues',
+        filterStatusReview: 'Ratées / partielles',
+        filterStatusCorrect: 'Validées (1.0 pt)',
+        btnCheckOne: 'Corriger',
+        multiHint: '[Choix multiples — coche toutes les réponses exactes]',
+        expectedPrefix: 'Réponse attendue :',
+        expectedMultiPrefix: 'Réponses attendues :',
+        feedbackCorrect: 'Correct (1.0 pt)',
+        feedbackPartial: 'Partiellement correct (0.5 pt)',
+        feedbackIncorrect: 'À revoir (0.0 pt)',
+        toastAllCheckedTitle: 'Correction globale terminée !',
+        toastAllCheckedBody: 'Score :',
+        toastResetHint: 'Clique une seconde fois sur <strong>Réinitialiser</strong> pour effacer tes réponses.',
+        toastResetDone: 'Toutes les réponses et scores CPXA ont été réinitialisés.',
+        bilingualOnToast: 'Mode bilingue activé : Français + Anglais.',
+        bilingualOffToast: 'Mode monolingue activé.'
+      },
+      en: {
+        langLabel: 'Language',
+        bilingual: 'Bilingual',
+        bilingualEnActive: 'Bilingual (FR/EN)',
+        tabQuiz: 'Quiz (38)',
+        tabMemo: 'Notes & Cheatsheet',
+        openMemo: 'Quick Notes',
+        cliLine: '$ ./cpxa_tracker --exams-s5',
+        statusRunning: 'In progress',
+        statusChecked: 'Graded',
+        statusSolid: 'Strong mastery',
+        heroTitle: 'Complete Practice on all 5 CPXA Exams (2026 & 2027)',
+        heroSubtitle: 'KaTeX math rendering, detailed explanations, bilingual mode and Quick Notes drawer.',
+        btnCheckAll: 'Grade entire quiz',
+        btnReset: 'Reset',
+        btnResetConfirm: 'Click again to confirm',
+        lblScore: 'Graded score',
+        lblAnswered: 'Answered',
+        lblCorrect: 'Full marks',
+        lblReview: 'To review / Left',
+        lblProgress: 'Completion progress',
+        filterTheme: 'Topic:',
+        filterAllParts: 'All topics (38)',
+        filterPart1: 'Part 1: Loops, Sums & Trees (Q1–Q14)',
+        filterPart2: 'Part 2: Recurrences & Master Theorem (Q15–Q22)',
+        filterPart3: 'Part 3: Algos, Heaps & Backtracking (Q23–Q32)',
+        filterPart4: 'Part 4: Egg Dropping & DP (Q33–Q38)',
+        filterStatus: 'Status:',
+        filterStatusAll: 'All',
+        filterStatusUnanswered: 'Unanswered',
+        filterStatusReview: 'Missed / partial',
+        filterStatusCorrect: 'Correct (1.0 pt)',
+        btnCheckOne: 'Check',
+        multiHint: '[Multiple choice — select all correct answers]',
+        expectedPrefix: 'Expected answer:',
+        expectedMultiPrefix: 'Expected answers:',
+        feedbackCorrect: 'Correct (1.0 pt)',
+        feedbackPartial: 'Partially correct (0.5 pt)',
+        feedbackIncorrect: 'Incorrect (0.0 pt)',
+        toastAllCheckedTitle: 'Full quiz graded!',
+        toastAllCheckedBody: 'Score:',
+        toastResetHint: 'Click <strong>Reset</strong> again to clear all answers.',
+        toastResetDone: 'All CPXA answers and scores have been reset.',
+        bilingualOnToast: 'Bilingual mode enabled: French + English.',
+        bilingualOffToast: 'Single-language mode enabled.'
+      },
+      es: {
+        langLabel: 'Idioma',
+        bilingual: 'Bilingüe',
+        bilingualEnActive: 'Bilingüe (FR/EN)',
+        tabQuiz: 'Quiz (38)',
+        tabMemo: 'Fichas y Chuleta',
+        openMemo: 'Nota rápida',
+        cliLine: '$ ./cpxa_tracker --examenes',
+        statusRunning: 'En curso',
+        statusChecked: 'Corregido',
+        statusSolid: 'Buen dominio',
+        heroTitle: 'Práctica completa sobre los 5 exámenes CPXA',
+        heroSubtitle: 'Fórmulas KaTeX, explicaciones detalladas y chuleta rápida accesible.',
+        btnCheckAll: 'Corregir todo el quiz',
+        btnReset: 'Reiniciar',
+        btnResetConfirm: 'Pulsa otra vez para confirmar',
+        lblScore: 'Puntuación',
+        lblAnswered: 'Respondidas',
+        lblCorrect: 'Aciertos (1.0)',
+        lblReview: 'Repasar / Restantes',
+        lblProgress: 'Progreso',
+        filterTheme: 'Tema:',
+        filterAllParts: 'Todos los temas (38)',
+        filterPart1: 'Parte 1: Bucles, Sumas y Árboles (Q1–Q14)',
+        filterPart2: 'Parte 2: Recurrencias y Master Theorem (Q15–Q22)',
+        filterPart3: 'Parte 3: Algoritmos y Heaps (Q23–Q32)',
+        filterPart4: 'Parte 4: Huevos y PD (Q33–Q38)',
+        filterStatus: 'Estado:',
+        filterStatusAll: 'Todas',
+        filterStatusUnanswered: 'Sin responder',
+        filterStatusReview: 'Falladas / parciales',
+        filterStatusCorrect: 'Correctas (1.0 pt)',
+        btnCheckOne: 'Corregir',
+        multiHint: '[Opción múltiple — selecciona todas las correctas]',
+        expectedPrefix: 'Respuesta esperada:',
+        expectedMultiPrefix: 'Respuestas esperadas:',
+        feedbackCorrect: 'Correcto (1.0 pt)',
+        feedbackPartial: 'Parcialmente correcto (0.5 pt)',
+        feedbackIncorrect: 'Revisar (0.0 pt)',
+        toastAllCheckedTitle: '¡Corrección completa!',
+        toastAllCheckedBody: 'Puntuación:',
+        toastResetHint: 'Pulsa <strong>Reiniciar</strong> otra vez para confirmar.',
+        toastResetDone: 'Se han reiniciado todas las respuestas.',
+        bilingualOnToast: 'Modo bilingüe activado.',
+        bilingualOffToast: 'Modo monolingüe activado.'
+      },
+      br: {
+        langLabel: 'Yezh',
+        bilingual: 'Divyezhek',
+        bilingualEnActive: 'Divyezhek (FR/EN)',
+        tabQuiz: 'Quiz (38)',
+        tabMemo: 'Fichennoù & Roll',
+        openMemo: 'Notenn prim',
+        cliLine: '$ ./cpxa_tracker --arnodennoù',
+        statusRunning: 'War-ober',
+        statusChecked: 'Reizhet',
+        statusSolid: 'Barregezh vat',
+        heroTitle: 'Pleustradenn glok war 5 arnodenn CPXA',
+        heroSubtitle: 'Formulenoù KaTeX, displegadennoù ha notenn prim.',
+        btnCheckAll: 'Reizhañ ar quiz a-bezh',
+        btnReset: 'Adderaouekaat',
+        btnResetConfirm: 'Klikañ adarre da gadarnaat',
+        lblScore: 'Merk reizhet',
+        lblAnswered: 'Respontet',
+        lblCorrect: 'Reizh penn-da-benn',
+        lblReview: 'Da adwelet / Chomet',
+        lblProgress: 'Araokadur',
+        filterTheme: 'Danvez :',
+        filterAllParts: 'An holl zodennoù (38)',
+        filterPart1: 'Lodenn 1 : Boukloù, Sammad ha Gwez (Q1–Q14)',
+        filterPart2: 'Lodenn 2 : Master Theorem (Q15–Q22)',
+        filterPart3: 'Lodenn 3 : Algoritmioù ha Tas (Q23–Q32)',
+        filterPart4: 'Lodenn 4 : Vioù ha PD (Q33–Q38)',
+        filterStatus: 'Stad :',
+        filterStatusAll: 'Holl',
+        filterStatusUnanswered: 'Dizrespont',
+        filterStatusReview: 'Fazi / damreizh',
+        filterStatusCorrect: 'Reizh (1.0 pt)',
+        btnCheckOne: 'Reizhañ',
+        multiHint: '[Dibab lies — diuz an holl respontoù reizh]',
+        expectedPrefix: 'Respont gortozet :',
+        expectedMultiPrefix: 'Respontoù gortozet :',
+        feedbackCorrect: 'Reizh (1.0 pt)',
+        feedbackPartial: 'Damreizh (0.5 pt)',
+        feedbackIncorrect: 'Da adwelet (0.0 pt)',
+        toastAllCheckedTitle: 'Reizhañ klok echu !',
+        toastAllCheckedBody: 'Merk :',
+        toastResetHint: 'Klikañ war <strong>Adderaouekaat</strong> adarre.',
+        toastResetDone: 'Diverket eo bet an holl respontoù.',
+        bilingualOnToast: 'Mod divyezhek gweredekaet.',
+        bilingualOffToast: 'Mod unyezhek gweredekaet.'
+      },
+      zh: {
+        langLabel: '语言',
+        bilingual: '双语模式',
+        bilingualEnActive: '双语 (FR/EN)',
+        tabQuiz: '测验 (38)',
+        tabMemo: '笔记与速查',
+        openMemo: '快速笔记',
+        cliLine: '$ ./cpxa_tracker --exams',
+        statusRunning: '进行中',
+        statusChecked: '已批改',
+        statusSolid: '掌握扎实',
+        heroTitle: 'CPXA 历年 5 套真题完整练习 (38 题)',
+        heroSubtitle: '支持 KaTeX 数学公式渲染、详细解析与随时可查的速查笔记。',
+        btnCheckAll: '批改全部题目',
+        btnReset: '重置',
+        btnResetConfirm: '再次点击以确认重置',
+        lblScore: '已批改得分',
+        lblAnswered: '已作答',
+        lblCorrect: '完全正确',
+        lblReview: '待复习 / 未完成',
+        lblProgress: '完成进度',
+        filterTheme: '主题：',
+        filterAllParts: '全部主题 (38)',
+        filterPart1: '第一部分：循环、求和与树 (Q1–Q14)',
+        filterPart2: '第二部分：递归与主定理 (Q15–Q22)',
+        filterPart3: '第三部分：算法、堆与回溯 (Q23–Q32)',
+        filterPart4: '第四部分：扔鸡蛋与动态规划 (Q33–Q38)',
+        filterStatus: '状态：',
+        filterStatusAll: '全部',
+        filterStatusUnanswered: '未作答',
+        filterStatusReview: '错题 / 部分正确',
+        filterStatusCorrect: '全对 (1.0 分)',
+        btnCheckOne: '批改',
+        multiHint: '[多选题 — 请选择所有正确答案]',
+        expectedPrefix: '参考答案：',
+        expectedMultiPrefix: '参考答案：',
+        feedbackCorrect: '正确 (1.0 分)',
+        feedbackPartial: '部分正确 (0.5 分)',
+        feedbackIncorrect: '需复习 (0.0 分)',
+        toastAllCheckedTitle: '全部题目已批改！',
+        toastAllCheckedBody: '得分：',
+        toastResetHint: '请再次点击<strong>重置</strong>以清空作答记录。',
+        toastResetDone: '已清空所有作答与得分。',
+        bilingualOnToast: '双语模式已开启。',
+        bilingualOffToast: '已切换为单语模式。'
+      },
+      la: {
+        langLabel: 'Lingua',
+        bilingual: 'Bilinguis',
+        bilingualEnActive: 'Bilinguis (FR/EN)',
+        tabQuiz: 'Quaestiones (38)',
+        tabMemo: 'Notae & Index',
+        openMemo: 'Notae breves',
+        cliLine: '$ ./cpxa_tracker --annales',
+        statusRunning: 'In cursu',
+        statusChecked: 'Correctum',
+        statusSolid: 'Bene tenitum',
+        heroTitle: 'Exercitatio plena de 5 examinibus CPXA',
+        heroSubtitle: 'Formulae KaTeX, explicationes et notae breves.',
+        btnCheckAll: 'Omnia corrigere',
+        btnReset: 'Iterum incipere',
+        btnResetConfirm: 'Iterum preme ad confirmandum',
+        lblScore: 'Puncta',
+        lblAnswered: 'Responsa',
+        lblCorrect: 'Plene recta',
+        lblReview: 'Recognoscenda',
+        lblProgress: 'Progressus',
+        filterTheme: 'Argumentum:',
+        filterAllParts: 'Omnia argumenta (38)',
+        filterPart1: 'Pars I: Circuitus, Summae & Arbores (Q1–Q14)',
+        filterPart2: 'Pars II: Recurrentiae & Master Theorem (Q15–Q22)',
+        filterPart3: 'Pars III: Algorithmi & Cumuli (Q23–Q32)',
+        filterPart4: 'Pars IV: Ova & Programmatio Dynamica (Q33–Q38)',
+        filterStatus: 'Status:',
+        filterStatusAll: 'Omnia',
+        filterStatusUnanswered: 'Non responsa',
+        filterStatusReview: 'Errata / partialia',
+        filterStatusCorrect: 'Recta (1.0 pt)',
+        btnCheckOne: 'Corrigere',
+        multiHint: '[Plures responsiones — omnia vera elige]',
+        expectedPrefix: 'Responsum exspectatum:',
+        expectedMultiPrefix: 'Responsa exspectata:',
+        feedbackCorrect: 'Rectum (1.0 pt)',
+        feedbackPartial: 'Ex parte rectum (0.5 pt)',
+        feedbackIncorrect: 'Recognoscendum (0.0 pt)',
+        toastAllCheckedTitle: 'Correctio completa!',
+        toastAllCheckedBody: 'Puncta:',
+        toastResetHint: 'Iterum preme <strong>Iterum incipere</strong>.',
+        toastResetDone: 'Omnia responsa deleta sunt.',
+        bilingualOnToast: 'Modus bilinguis activus.',
+        bilingualOffToast: 'Modus unilinguis activus.'
+      }
+    };
+
+    const PART_HEADERS = {
+      1: { fr: 'Partie 1 • Boucles, Sommes, Logarithmes & Arbres (Q1–Q14)', en: 'Part 1 • Loops, Sums, Logarithms & Trees (Q1–Q14)' },
+      2: { fr: 'Partie 2 • Récurrences & Théorème Général (Q15–Q22)', en: 'Part 2 • Recurrences & Master Theorem (Q15–Q22)' },
+      3: { fr: 'Partie 3 • Algorithmes, Structures de Données & Backtracking (Q23–Q32)', en: 'Part 3 • Algorithms, Data Structures & Backtracking (Q23–Q32)' },
+      4: { fr: "Partie 4 • Problème du Lâcher d'Œufs & Programmation Dynamique (Q33–Q38)", en: 'Part 4 • Egg Dropping & Dynamic Programming (Q33–Q38)' }
+    };
+
+    // =========================================================================
+    // INTÉGRALITÉ DES 38 QUESTIONS UNIQUES DES 5 ANNALES CPXA
+    // =========================================================================
+    const QUESTIONS = [
+      // ---------------- PARTIE 1 : Q1 - Q14 ----------------
+      {
+        id: 'Q1', examTag: '2027-01 • Q1', part: 1, type: 'number',
+        code: `for (int i = 3; i <= N; ++i)\n    for (int j = 3; j < i + 3; ++j)\n        puts("x");`,
+        prompt: 'Lorsque $N \\ge 3$, le nombre de fois que le code ci-dessus affiche `x` est de la forme $\\frac{(N+a)(N+b)}{2}$. Saisissez le produit $a \\times b$.',
+        promptEn: 'When $N \\ge 3$, the number of times the above code prints `x` is given by $\\frac{(N+a)(N+b)}{2}$. Input the product $a \\times b$.',
+        correct: '-6',
+        explanation: 'Pour chaque $i \\in \\{3, \\dots, N\\}$, la boucle interne s\'exécute $(i+3)-3 = i$ fois. Ainsi $\\sum_{i=3}^{N} i = \\frac{N(N+1)}{2} - (1+2) = \\frac{N^2 + N - 6}{2} = \\frac{(N+3)(N-2)}{2}$, donc $a \\times b = 3 \\times (-2) = -6$.',
+        explanationEn: 'For each $i \\in \\{3, \\dots, N\\}$, the inner loop runs $i$ times. $\\sum_{i=3}^N i = \\frac{N^2+N-6}{2} = \\frac{(N+3)(N-2)}{2}$, so $a \\times b = -6$.'
+      },
+      {
+        id: 'Q2', examTag: '2027-01 • Q2', part: 1, type: 'number',
+        code: `for (int i = 3; i < N; ++i)\n    for (int j = i + 2; j - 3 > 0; --j)\n        puts("x");`,
+        prompt: 'Lorsque $N > 4$, le nombre de fois que le code ci-dessus affiche `x` est de la forme $\\frac{(N+a)(N+b)}{2}$. Saisissez le produit $a \\times b$.',
+        promptEn: 'When $N > 4$, the number of times the above code prints `x` is given by $\\frac{(N+a)(N+b)}{2}$. Input the product $a \\times b$.',
+        correct: '0',
+        explanation: 'Pour $i \\in \\{3, \\dots, N-1\\}$, $j$ décroît de $i+2$ jusqu\'à $4$, soit $(i+2) - 4 + 1 = i - 1$ itérations. La somme vaut $\\sum_{i=3}^{N-1} (i-1) = \\sum_{k=2}^{N-2} k = \\frac{(N-2)(N-1)}{2} - 1 = \\frac{N^2 - 3N}{2} = \\frac{(N+0)(N-3)}{2}$, d\'où $a \\times b = 0 \\times (-3) = 0$.',
+        explanationEn: 'For $i = 3 \\dots N-1$, the inner loop runs $i-1$ times. The sum is $\\frac{N(N-3)}{2}$, giving $a \\times b = 0$.'
+      },
+      {
+        id: 'Q3', examTag: '2026-01 • Q1', part: 1, type: 'number',
+        code: `for (int i = 5; i < n; ++i)\n    for (int j = i + 2; j - 1 >= 0; --j)\n        puts("x");`,
+        prompt: 'Le nombre de fois que `x` est affiché en fonction de $n$ est donné par $\\begin{cases} 0 & \\text{si } n \\le a \\\\ \\frac{(n-a)(n-b)}{2} & \\text{si } n > a \\end{cases}$. Saisissez le produit $a \\times b$ (par ex. pour $\\frac{(n-3)(n+3)}{2}$, saisissez `-9`).',
+        promptEn: 'The number of times `x` is printed as a function of $n$ is $\\frac{(n-a)(n-b)}{2}$ for $n > a$ (and $0$ for $n \\le a$). Input the product $a \\times b$.',
+        correct: '-40',
+        explanation: 'Pour $i \\in \\{5, \\dots, n-1\\}$, $j$ va de $i+2$ à $1$, soit $i+2$ itérations. Pour $n > 5$, $\\sum_{i=5}^{n-1} (i+2) = \\sum_{k=7}^{n+1} k = \\frac{(n+1)(n+2)}{2} - 21 = \\frac{n^2 + 3n - 40}{2} = \\frac{(n-5)(n+8)}{2}$. Ici $a = 5$ et $b = -8$, donc $a \\times b = -40$.',
+        explanationEn: 'For $n > 5$, $\\sum_{i=5}^{n-1}(i+2) = \\frac{(n-5)(n+8)}{2}$, so $a=5, b=-8$ and $a \\times b = -40$.'
+      },
+      {
+        id: 'Q4', examTag: '2026-01 • Q2', part: 1, type: 'number',
+        code: `for (int i = 4; i <= n; i += 2)\n    for (int j = i; j > 0; --j)\n        puts("x");`,
+        prompt: 'Pour les grandes valeurs de $n$, le nombre de fois que `x` est affiché est donné par $(\\lfloor \\frac{n}{2} \\rfloor - a)(\\lfloor \\frac{n}{2} \\rfloor - b)$. Saisissez le produit $a \\times b$.',
+        promptEn: 'For large $n$, the print count is $(\\lfloor \\frac{n}{2} \\rfloor - a)(\\lfloor \\frac{n}{2} \\rfloor - b)$. Input the product $a \\times b$.',
+        correct: '-2',
+        explanation: 'En posant $m = \\lfloor n/2 \\rfloor$, $i = 2k$ parcourt $k = 2, \\dots, m$ avec $2k$ itérations internes. La somme vaut $\\sum_{k=2}^{m} 2k = m(m+1) - 2 = m^2 + m - 2 = (m - 1)(m + 2)$. Ainsi $a = 1, b = -2$ et $a \\times b = -2$.',
+        explanationEn: 'With $m = \\lfloor n/2 \\rfloor$, $\\sum_{k=2}^m 2k = (m-1)(m+2)$, so $a=1, b=-2$ and $a \\times b = -2$.'
+      },
+      {
+        id: 'Q5', examTag: '2026-01 • Q3', part: 1, type: 'single',
+        prompt: '$\\log_2(16 \\times 16) =$',
+        promptEn: '$\\log_2(16 \\times 16) =$',
+        options: [
+          { id: 'a', text: '$8$' },
+          { id: 'b', text: '$4$' },
+          { id: 'c', text: '$6$' },
+          { id: 'd', text: '$16$' },
+          { id: 'e', text: '$5$' }
+        ],
+        correct: ['a'],
+        explanation: '$16 \\times 16 = 2^4 \\times 2^4 = 2^8$, donc $\\log_2(16 \\times 16) = 8$.',
+        explanationEn: '$16 \\times 16 = 2^8$, so $\\log_2(16 \\times 16) = 8$.'
+      },
+      {
+        id: 'Q6', examTag: '2026-01 • Q4', part: 1, type: 'number',
+        prompt: 'Calculez $\\lfloor \\log_2(20) \\rfloor =$',
+        promptEn: 'Compute $\\lfloor \\log_2(20) \\rfloor =$',
+        correct: '4',
+        explanation: '$2^4 = 16 \\le 20 < 32 = 2^5$, donc $4 \\le \\log_2(20) < 5$, d\'où $\\lfloor \\log_2(20) \\rfloor = 4$.',
+        explanationEn: '$16 \\le 20 < 32$, so $\\lfloor \\log_2(20) \\rfloor = 4$.'
+      },
+      {
+        id: 'Q7', examTag: '2026-01 • Q5', part: 1, type: 'single',
+        prompt: '$\\sum_{k=0}^{n} 3^k =$',
+        promptEn: '$\\sum_{k=0}^{n} 3^k =$',
+        options: [
+          { id: 'a', text: '$(3^n - 1)/3$' },
+          { id: 'b', text: '$3^{n-1}$' },
+          { id: 'c', text: '$(3^{n+1} - 1)/3$' },
+          { id: 'd', text: '$(3^n - 1)/2$' },
+          { id: 'e', text: '$(3^{n+1} - 1)/2$' },
+          { id: 'f', text: '$3^n/2$' }
+        ],
+        correct: ['e'],
+        explanation: 'Somme géométrique de raison $r = 3$ : $\\sum_{k=0}^{n} 3^k = \\frac{3^{n+1} - 1}{3 - 1} = \\frac{3^{n+1} - 1}{2}$.',
+        explanationEn: 'Geometric sum with ratio $r = 3$: $\\frac{3^{n+1}-1}{2}$.'
+      },
+      {
+        id: 'Q8', examTag: '2026-01 • Q6', part: 1, type: 'single',
+        prompt: 'Parmi tous les nombres qui peuvent être représentés avec 8 bits, combien ont au plus 2 bits valant 1 ? (ex. $(00100010)_2$ et $(10000000)_2$)',
+        promptEn: 'Among all 8-bit binary numbers, how many have at most 2 bits equal to 1?',
+        options: [
+          { id: 'a', text: '65' },
+          { id: 'b', text: '28' },
+          { id: 'c', text: '37' },
+          { id: 'd', text: '56' },
+          { id: 'e', text: '64' }
+        ],
+        correct: ['c'],
+        explanation: '$\\binom{8}{0} + \\binom{8}{1} + \\binom{8}{2} = 1 + 8 + \\frac{8 \\times 7}{2} = 1 + 8 + 28 = 37$.',
+        explanationEn: '$\\binom{8}{0} + \\binom{8}{1} + \\binom{8}{2} = 1 + 8 + 28 = 37$.'
+      },
+      {
+        id: 'Q9', examTag: '2026-01 • Q7', part: 1, type: 'number',
+        prompt: 'La somme de tous les entiers entre 10 et 110 (tous deux inclus) est :',
+        promptEn: 'The sum of all integers between 10 and 110 (both inclusive) is:',
+        correct: '6060',
+        explanation: 'Il y a $110 - 10 + 1 = 101$ termes de moyenne $\\frac{10 + 110}{2} = 60$, donc $101 \\times 60 = 6060$.',
+        explanationEn: 'There are $101$ terms with average $60$: $101 \\times 60 = 6060$.'
+      },
+      {
+        id: 'Q10', examTag: '2026-01 • Q8', part: 1, type: 'single',
+        prompt: 'Sur un alphabet de $n$ lettres, combien de mots de taille $k$ peut-on construire ?',
+        promptEn: 'Over an alphabet of $n$ letters, how many words of length $k$ can be constructed?',
+        options: [
+          { id: 'a', text: '$\\binom{n}{k}$' },
+          { id: 'b', text: '$n^k$' },
+          { id: 'c', text: '$nk$' },
+          { id: 'd', text: '$\\binom{k}{n}$' },
+          { id: 'e', text: '$k^n$' }
+        ],
+        correct: ['b'],
+        explanation: 'Pour chacune des $k$ positions du mot, on dispose de $n$ choix indépendants, soit $n^k$ mots.',
+        explanationEn: 'Each of the $k$ positions has $n$ independent choices, giving $n^k$ words.'
+      },
+      {
+        id: 'Q11', examTag: '2026-01 • Q9', part: 1, type: 'single',
+        prompt: '$P(n) = \\sum_{k=0}^{n+3} k^2$ peut être vu comme un polynôme de variable $n$. Quel est son degré ?',
+        promptEn: '$P(n) = \\sum_{k=0}^{n+3} k^2$ can be viewed as a polynomial in $n$. What is its degree?',
+        options: [
+          { id: 'a', text: '0' },
+          { id: 'b', text: '4' },
+          { id: 'c', text: '3' },
+          { id: 'd', text: '1' },
+          { id: 'e', text: '2' }
+        ],
+        correct: ['c'],
+        explanation: '$\\sum_{k=0}^{m} k^2 = \\frac{m(m+1)(2m+1)}{6}$ est de degré 3 en $m = n+3$, donc de degré 3 en $n$.',
+        explanationEn: '$\\sum_{k=0}^{m} k^2$ is a degree-3 polynomial in $m = n+3$, hence degree 3 in $n$.'
+      },
+      {
+        id: 'Q12', examTag: '2026-01 • Q10', part: 1, type: 'single',
+        prompt: 'En supposant $n \\in \\mathbb{Z}$ et $x \\in \\mathbb{R}$, laquelle des propriétés suivantes est correcte ?',
+        promptEn: 'Assuming $n \\in \\mathbb{Z}$ and $x \\in \\mathbb{R}$, which property holds?',
+        options: [
+          { id: 'a', text: '$n \\le \\lceil x \\rceil \\iff n < x$' },
+          { id: 'b', text: '$n < \\lceil x \\rceil \\iff n \\le x$' },
+          { id: 'c', text: '$n \\le \\lceil x \\rceil \\iff n \\le x$' },
+          { id: 'd', text: '$n < \\lceil x \\rceil \\iff n < x$' }
+        ],
+        correct: ['d'],
+        explanation: 'Comme $n$ est entier et $\\lceil x \\rceil$ est le plus petit entier $\\ge x$, on a $n < \\lceil x \\rceil \\iff n < x$. (Contre-exemple pour c : $n=2, x=1.5$.)',
+        explanationEn: 'Since $n \\in \\mathbb{Z}$, $n < \\lceil x \\rceil \\iff n < x$.'
+      },
+      {
+        id: 'Q13', examTag: '2026-01 Q11 & 2027-01 Q3', part: 1, type: 'multi',
+        prompt: 'Considérons un arbre ternaire (nœuds internes d\'au plus 3 fils), de hauteur $h$ (un seul nœud $\\implies h = 0$) et de nombre total de nœuds $n$. Lesquelles des équations suivantes sont correctes ?',
+        promptEn: 'Consider a ternary tree (internal nodes have at most 3 children), height $h$ (single node has height 0), and $n$ total nodes. Which equations are correct?',
+        options: [
+          { id: 'a', text: '$n = \\frac{3^{h+1}-1}{2}$' },
+          { id: 'b', text: '$\\lceil \\log_3(3n-1) \\rceil - 1 \\le h$' },
+          { id: 'c', text: '$n < \\frac{3^h}{2}$' },
+          { id: 'd', text: '$n = \\frac{3^h-1}{2}$' },
+          { id: 'e', text: '$\\lfloor \\log_3(3n-1) \\rfloor - 1 \\le h$' },
+          { id: 'f', text: '$n < \\frac{3^{h+1}}{2}$' },
+          { id: 'g', text: '$\\lfloor \\log_3(2n+1) \\rfloor + 1 \\le h$' },
+          { id: 'h', text: '$n \\le \\frac{3^h-1}{2}$' },
+          { id: 'i', text: '$n \\le \\frac{3^{h+1}-1}{2}$' },
+          { id: 'j', text: '$\\lceil \\log_3(2n+1) \\rceil - 1 \\le h$' }
+        ],
+        correct: ['f', 'i', 'j'],
+        explanation: 'Un arbre ternaire complet de hauteur $h$ a $\\sum_{k=0}^h 3^k = \\frac{3^{h+1}-1}{2}$ nœuds. Un arbre ternaire quelconque vérifie donc $n \\le \\frac{3^{h+1}-1}{2}$, ce qui implique $n < \\frac{3^{h+1}}{2}$. En isolant $h$ : $2n + 1 \\le 3^{h+1} \\implies \\log_3(2n+1) - 1 \\le h$, et comme $h \\in \\mathbb{Z}$, $\\lceil \\log_3(2n+1) \\rceil - 1 \\le h$.',
+        explanationEn: 'A ternary tree of height $h$ has at most $\\frac{3^{h+1}-1}{2}$ nodes, which implies $n < \\frac{3^{h+1}}{2}$ and $\\lceil \\log_3(2n+1) \\rceil - 1 \\le h$.'
+      },
+      {
+        id: 'Q14', examTag: '2027-01 • Q4', part: 1, type: 'multi',
+        prompt: 'Choisissez toutes les propositions qui sont correctes pour tout $n \\ge 1$.',
+        promptEn: 'Choose all assertions that hold for all $n \\ge 1$.',
+        options: [
+          { id: 'a', text: '$\\lceil \\log_2(n) \\rceil = \\lfloor \\log_2(n+1) \\rfloor$' },
+          { id: 'b', text: '$\\lfloor \\log_2(n) \\rfloor = \\lceil \\log_2(n) \\rceil$' },
+          { id: 'c', text: '$\\lfloor \\log_2(3n) \\rfloor \\ge \\lfloor \\log_2(2n) \\rfloor + 1$' },
+          { id: 'd', text: '$\\log_2(n) \\le \\log_{10}(n)$' },
+          { id: 'e', text: '$\\lfloor \\log_2(n) \\rfloor \\le \\log_2(n) \\le \\lceil \\log_2(n) \\rceil$' },
+          { id: 'f', text: '$\\lceil \\log_2(n+1) \\rceil \\ge \\lfloor \\log_2(n) \\rfloor$' },
+          { id: 'g', text: '$\\lfloor \\log_2(n) \\rfloor \\le \\lfloor \\log_2(n+1) \\rfloor$' },
+          { id: 'h', text: '$\\lfloor \\log_2(\\lceil n \\rceil) \\rfloor + 1 = \\lceil \\log_2(\\lfloor n \\rfloor) \\rceil$' },
+          { id: 'i', text: '$\\log_2(n) \\cdot \\log_2(n+1) = \\log_2(n(n+1))$' },
+          { id: 'j', text: '$\\log_2(n) + 1 = \\log_2(2n)$' },
+          { id: 'k', text: '$\\lfloor \\log_3(n) \\rfloor \\le \\log_3(2n)$' },
+          { id: 'l', text: '$\\lfloor \\log_2(5n) \\rfloor \\ge \\lfloor \\log_2(2n) \\rfloor + 1$' },
+          { id: 'm', text: '$\\log_2(n) \\le \\log_2(n^2)$' },
+          { id: 'n', text: '$\\log_2(n) \\le \\log_3(2n)$' }
+        ],
+        correct: ['e', 'f', 'g', 'j', 'k', 'l', 'm'],
+        explanation: 'Les 7 inégalités vraies pour tout $n \\ge 1$ reposent sur la croissance de $\\log$, l\'encadrement $\\lfloor x \\rfloor \\le x \\le \\lceil x \\rceil$, l\'identité $\\log_2(2n) = \\log_2(n)+1$, le fait que $5n \\ge 4n = 2(2n)$ (d\'où $\\lfloor \\log_2(5n) \\rfloor \\ge \\lfloor \\log_2(2n) \\rfloor + 1$) et $n \\le n^2$ pour $n \\ge 1$.',
+        explanationEn: 'All 7 valid statements follow from monotonicity of $\\log$, $\\lfloor x \\rfloor \\le x \\le \\lceil x \\rceil$, $\\log_2(2n)=\\log_2(n)+1$, $5n \\ge 4n$, and $n \\le n^2$ for $n \\ge 1$.'
+      },
+
+      // ---------------- PARTIE 2 : Q15 - Q22 ----------------
+      {
+        id: 'Q15', examTag: '2027-02 • Q1', part: 2, type: 'multi',
+        prompt: 'Dans la liste d\'équations qui suivent, lesquelles ont pour solution $T(n) = \\Theta(n \\log n)$ ?',
+        promptEn: 'In the following list of recurrence equations, which ones have solution $T(n) = \\Theta(n \\log n)$?',
+        options: [
+          { id: 'a', text: '$T(n) = 3T(n/3) + \\Theta(\\sqrt{n})$' },
+          { id: 'b', text: '$T(n) = 2T(n/3) + \\Theta(\\sqrt{n})$' },
+          { id: 'c', text: '$T(n) = 2T(n/3) + \\Theta(n \\log n)$' },
+          { id: 'd', text: '$T(n) = 2T(n/2) + \\Theta(\\sqrt{n})$' },
+          { id: 'e', text: '$T(n) = 2T(n/2) + \\Theta(n)$' },
+          { id: 'f', text: '$T(n) = 3T(n/2) + \\Theta(n)$' },
+          { id: 'g', text: '$T(n) = 3T(n/2) + \\Theta(\\sqrt{n})$' },
+          { id: 'h', text: '$T(n) = 3T(n/3) + \\Theta(n \\log n)$' },
+          { id: 'i', text: '$T(n) = 2T(n/3) + \\Theta(n)$' },
+          { id: 'j', text: '$T(n) = 3T(n/3) + \\Theta(n)$' },
+          { id: 'k', text: '$T(n) = 3T(n/2) + \\Theta(n \\log n)$' },
+          { id: 'l', text: '$T(n) = 2T(n/2) + \\Theta(n \\log n)$' }
+        ],
+        correct: ['c', 'e', 'j'],
+        explanation: '$2T(n/2)+\\Theta(n)$ et $3T(n/3)+\\Theta(n)$ relèvent du cas 2 du théorème général ($n^{\\log_b a} = n$). $2T(n/3)+\\Theta(n \\log n)$ relève du cas 3 ($n^{\\log_3 2} \\approx n^{0.63} \\ll n \\log n$ et condition de régularité satisfaite avec $c = 2/3 < 1$).',
+        explanationEn: 'Cases 2 for $2T(n/2)+\\Theta(n)$ and $3T(n/3)+\\Theta(n)$; Case 3 for $2T(n/3)+\\Theta(n \\log n)$.'
+      },
+      {
+        id: 'Q16', examTag: '2027-02 • Q2', part: 2, type: 'single',
+        prompt: 'Soit $T(n) = \\begin{cases} 1 & \\text{si } n \\in \\{1,2,3\\} \\\\ T(\\lfloor n/2 \\rfloor) + T(\\lfloor n/4 \\rfloor) + n & \\text{si } n \\ge 4 \\end{cases}$. À quelle classe de complexité appartient $T(n)$ ?',
+        promptEn: 'What is the complexity class of $T(n)$ satisfying the above recurrence equation?',
+        options: [
+          { id: 'a', text: '$T(n) = \\Theta(n^3)$' },
+          { id: 'b', text: '$T(n) = \\Theta(1)$' },
+          { id: 'c', text: '$T(n) = \\Theta(\\log n)$' },
+          { id: 'd', text: '$T(n) = \\Theta(n \\log n)$' },
+          { id: 'e', text: '$T(n) = \\Theta(n^2)$' },
+          { id: 'f', text: '$T(n) = \\Theta(n)$' },
+          { id: 'g', text: '$T(n) = \\Theta(n^2 \\log n)$' },
+          { id: 'h', text: '$T(n) = \\Theta((\\log n)^2)$' }
+        ],
+        correct: ['f'],
+        explanation: 'Le théorème général ne s\'applique pas directement. Comme il y a $+n$, $T(n) = \\Omega(n)$. Par récurrence forte, avec $H_n : T(n) \\le cn$, pour $n \\ge 4$ on obtient $T(n) \\le \\frac{3}{4}cn + n = cn - (\\frac{c}{4} - 1)n \\le cn$ dès que $c \\ge 4$. Donc $T(n) = O(n)$ et $T(n) = \\Theta(n)$.',
+        explanationEn: 'By strong induction with $T(n) \\le 4n$, we get $T(n) = O(n)$; combined with $T(n) = \\Omega(n)$, $T(n) = \\Theta(n)$.'
+      },
+      {
+        id: 'Q17', examTag: '2026-02 • Q1', part: 2, type: 'multi',
+        prompt: 'Quelles sont les classes de complexité compatibles avec $T(n) = 3T(n/3) + \\Theta(1)$ ?',
+        promptEn: 'Which complexity classes are compatible with $T(n) = 3T(n/3) + \\Theta(1)$?',
+        options: [
+          { id: 'a', text: '$T(n) = O(\\log n)$' },
+          { id: 'b', text: '$T(n) = O(n)$' },
+          { id: 'c', text: '$T(n) = O(n \\log n)$' },
+          { id: 'd', text: '$T(n) = \\Theta(1)$' },
+          { id: 'e', text: '$T(n) = \\Theta(\\log n)$' },
+          { id: 'f', text: '$T(n) = \\Theta(n^2)$' },
+          { id: 'g', text: '$T(n) = \\Theta(n)$' },
+          { id: 'h', text: '$T(n) = O(n^2)$' },
+          { id: 'i', text: '$T(n) = \\Theta(n \\log n)$' }
+        ],
+        correct: ['b', 'c', 'g', 'h'],
+        explanation: '$a=3, b=3 \\implies n^{\\log_3 3} = n$. Cas 1 du théorème général ($\\Theta(1) = O(n^{1-\\epsilon})$) : $T(n) = \\Theta(n)$, qui est aussi inclus dans $O(n)$, $O(n \\log n)$ et $O(n^2)$.',
+        explanationEn: 'Master Theorem Case 1 gives $T(n) = \\Theta(n)$, which is also in $O(n), O(n\\log n), O(n^2)$.'
+      },
+      {
+        id: 'Q18', examTag: '2026-02 • Q2', part: 2, type: 'multi',
+        prompt: 'Quelles sont les classes de complexité compatibles avec $V(n) = V(n/2) + n + 2$ ?',
+        promptEn: 'Which complexity classes are compatible with $V(n) = V(n/2) + n + 2$?',
+        options: [
+          { id: 'a', text: '$V(n) = O(n \\log n)$' },
+          { id: 'b', text: '$V(n) = O(\\log n)$' },
+          { id: 'c', text: '$V(n) = \\Theta(1)$' },
+          { id: 'd', text: '$V(n) = \\Theta(n \\log n)$' },
+          { id: 'e', text: '$V(n) = \\Theta(n^2)$' },
+          { id: 'f', text: '$V(n) = \\Theta(\\log n)$' },
+          { id: 'g', text: '$V(n) = \\Theta(n)$' },
+          { id: 'h', text: '$V(n) = O(n^2)$' },
+          { id: 'i', text: '$V(n) = O(n)$' }
+        ],
+        correct: ['a', 'g', 'h', 'i'],
+        explanation: '$a=1, b=2 \\implies n^{\\log_2 1} = 1$. Cas 3 avec $f(n) = n + 2 = \\Omega(n^\\epsilon)$ et régularité $\\frac{n}{2}+2 \\le c(n+2)$ pour $1/2 < c < 1$. Donc $V(n) = \\Theta(n)$, inclus dans $O(n)$, $O(n \\log n)$ et $O(n^2)$.',
+        explanationEn: 'Master Theorem Case 3 gives $V(n) = \\Theta(n)$, also in $O(n), O(n\\log n), O(n^2)$.'
+      },
+      {
+        id: 'Q19', examTag: '2026-02 • Q3', part: 2, type: 'multi',
+        prompt: 'Quelles sont les classes de complexité compatibles avec $U(n) = 2U(n/3) + \\Theta(1)$ ? (Rappel : $\\log_3(2) \\approx 0.63$, $\\log_2(3) \\approx 1.58$.)',
+        promptEn: 'Which complexity classes are compatible with $U(n) = 2U(n/3) + \\Theta(1)$?',
+        options: [
+          { id: 'a', text: '$U(n) = \\Theta(n^{\\log_2(3)})$' },
+          { id: 'b', text: '$U(n) = \\Theta(n^{\\log_3(2)})$' },
+          { id: 'c', text: '$U(n) = O(n^{\\log_2(3)} \\log n)$' },
+          { id: 'd', text: '$U(n) = \\Theta(\\log n)$' },
+          { id: 'e', text: '$U(n) = O(\\log n)$' },
+          { id: 'f', text: '$U(n) = \\Theta(n \\log n)$' },
+          { id: 'g', text: '$U(n) = \\Theta(n^2)$' },
+          { id: 'h', text: '$U(n) = \\Theta(n^{\\log_3(2)} \\log n)$' },
+          { id: 'i', text: '$U(n) = \\Theta(1)$' },
+          { id: 'j', text: '$U(n) = \\Theta(n^{\\log_2(3)} \\log n)$' },
+          { id: 'k', text: '$U(n) = O(n^2)$' },
+          { id: 'l', text: '$U(n) = O(n \\log n)$' },
+          { id: 'm', text: '$U(n) = O(n^{\\log_3(2)})$' },
+          { id: 'n', text: '$U(n) = O(n^{\\log_2(3)})$' },
+          { id: 'o', text: '$U(n) = O(n^{\\log_3(2)} \\log n)$' }
+        ],
+        correct: ['b', 'c', 'k', 'l', 'm', 'n', 'o'],
+        explanation: '$a=2, b=3 \\implies n^{\\log_3(2)} \\approx n^{0.63}$. Cas 1 : $U(n) = \\Theta(n^{\\log_3(2)})$, qui appartient à tous les $O(\\cdot)$ supérieurs : $O(n^{\\log_3 2})$, $O(n^{\\log_3 2} \\log n)$, $O(n \\log n)$, $O(n^{\\log_2 3})$, $O(n^{\\log_2 3} \\log n)$ et $O(n^2)$.',
+        explanationEn: 'Case 1 gives $\\Theta(n^{\\log_3 2})$, which belongs to all larger $O(\\cdot)$ upper bounds listed.'
+      },
+      {
+        id: 'Q20', examTag: '2026-02 • Q4', part: 2, type: 'multi',
+        prompt: 'Quelles sont les classes de complexité compatibles avec $X(n) = 2X(n/2) + \\Theta(n \\log n)$ ?',
+        promptEn: 'Which complexity classes are compatible with $X(n) = 2X(n/2) + \\Theta(n \\log n)$?',
+        options: [
+          { id: 'a', text: '$X(n) = O(n (\\log n)(\\log n))$' },
+          { id: 'b', text: '$X(n) = O(n)$' },
+          { id: 'c', text: '$X(n) = \\Theta(n (\\log n)(\\log n))$' },
+          { id: 'd', text: '$X(n) = O(n \\log n)$' },
+          { id: 'e', text: '$X(n) = O(n^2)$' },
+          { id: 'f', text: '$X(n) = \\Theta(n \\log n)$' },
+          { id: 'g', text: '$X(n) = \\Theta(1)$' },
+          { id: 'h', text: '$X(n) = \\Theta(\\log n)$' },
+          { id: 'i', text: '$X(n) = \\Theta(n^2)$' },
+          { id: 'j', text: '$X(n) = \\Theta(n)$' }
+        ],
+        correct: ['a', 'c', 'e'],
+        explanation: 'Le théorème général standard ne s\'applique pas ici (écart logarithmique et non polynomial). La solution exacte (arbre de récurrence) est $X(n) = \\Theta(n \\log^2 n)$, également dans $O(n \\log^2 n)$ et $O(n^2)$.',
+        explanationEn: 'Standard Master Theorem does not apply; exact solution is $\\Theta(n \\log^2 n)$, also in $O(n\\log^2 n)$ and $O(n^2)$.'
+      },
+      {
+        id: 'Q21', examTag: '2026-02 • Q5', part: 2, type: 'multi',
+        prompt: 'Quelles sont les classes de complexité compatibles avec $W(n) = W(\\lfloor n/2 \\rfloor) + W(\\lceil n/2 \\rceil) + \\Theta(\\log n)$ ?',
+        promptEn: 'Which complexity classes are compatible with $W(n) = W(\\lfloor n/2 \\rfloor) + W(\\lceil n/2 \\rceil) + \\Theta(\\log n)$?',
+        options: [
+          { id: 'a', text: '$W(n) = \\Theta(n \\log n \\log n)$' },
+          { id: 'b', text: '$W(n) = O(n \\log n)$' },
+          { id: 'c', text: '$W(n) = \\Theta(1)$' },
+          { id: 'd', text: '$W(n) = \\Theta(\\log n)$' },
+          { id: 'e', text: '$W(n) = \\Theta(n^2)$' },
+          { id: 'f', text: '$W(n) = O(n^2)$' },
+          { id: 'g', text: '$W(n) = O(\\log n)$' },
+          { id: 'h', text: '$W(n) = \\Theta(n \\log n)$' },
+          { id: 'i', text: '$W(n) = O(n \\log n \\log n)$' },
+          { id: 'j', text: '$W(n) = \\Theta(n)$' },
+          { id: 'k', text: '$W(n) = O(n)$' }
+        ],
+        correct: ['b', 'f', 'i', 'j', 'k'],
+        explanation: 'Forme $2W(n/2 \\pm O(1)) + \\Theta(\\log n)$ avec $a=2, b=2 \\implies n^{\\log_2 2} = n$. Comme $\\log n = O(n^{1-\\epsilon})$ pour tout $0 < \\epsilon < 1$, le cas 1 donne $W(n) = \\Theta(n)$, inclus dans $O(n)$, $O(n \\log n)$, $O(n \\log^2 n)$ et $O(n^2)$.',
+        explanationEn: 'Master Theorem Case 1 gives $\\Theta(n)$, also included in $O(n), O(n\\log n), O(n\\log^2 n), O(n^2)$.'
+      },
+      {
+        id: 'Q22', examTag: '2026-03 • Q7', part: 2, type: 'number',
+        prompt: 'Soit un algorithme récursif satisfaisant $T(n) = 3T(n-1) + 2T(n-2) + \\Theta(1)$. Sa solution est de la forme $T(n) = \\Theta\\left(\\left(\\frac{a + \\sqrt{b}}{c}\\right)^n\\right)$. Donnez la valeur de $a + b + c$.',
+        promptEn: 'A recursive algorithm satisfies $T(n) = 3T(n-1) + 2T(n-2) + \\Theta(1)$ with solution $T(n) = \\Theta\\left(\\left(\\frac{a + \\sqrt{b}}{c}\\right)^n\\right)$. Give $a + b + c$.',
+        correct: '22',
+        explanation: 'L\'équation caractéristique est $r^2 - 3r - 2 = 0$, de discriminant $\\Delta = 9 + 8 = 17$. La racine dominante est $\\frac{3 + \\sqrt{17}}{2}$, d\'où $a = 3, b = 17, c = 2$ et $a + b + c = 22$.',
+        explanationEn: 'Characteristic equation $r^2 - 3r - 2 = 0$ has dominant root $\\frac{3 + \\sqrt{17}}{2}$, so $a+b+c = 3+17+2 = 22$.'
+      },
+
+      // ---------------- PARTIE 3 : Q23 - Q32 ----------------
+      {
+        id: 'Q23', examTag: '2027-01 • Q5', part: 3, type: 'multi',
+        code: `def bubble_sort(arr):\n    n = len(arr)\n    for m in range(n - 1, 0, -1):\n        for i in range(m):\n            if arr[i] > arr[i + 1]:\n                arr[i], arr[i + 1] = arr[i + 1], arr[i]`,
+        prompt: 'Notons $B(n)$ ("best") et $W(n)$ ("worst") le nombre minimum et maximum de fois que la dernière ligne (l\'échange) est exécutée sur un tableau de taille $n$. Choisissez toutes les réponses correctes.',
+        promptEn: 'Let $B(n)$ and $W(n)$ be the minimum and maximum execution counts of the swap line on an array of size $n$. Choose all correct answers.',
+        options: [
+          { id: 'a', text: '$B(n) = 0$' },
+          { id: 'b', text: '$B(n) = \\lceil \\frac{n}{2} \\rceil$' },
+          { id: 'c', text: '$B(n) = \\frac{(n-1)n}{2}$' },
+          { id: 'd', text: '$B(n) = \\frac{n(n+1)}{2}$' },
+          { id: 'e', text: '$B(n) = n - 1$' },
+          { id: 'f', text: '$B(n) = n$' },
+          { id: 'g', text: '$W(n) = 0$' },
+          { id: 'h', text: '$W(n) = \\lceil \\frac{n}{2} \\rceil$' },
+          { id: 'i', text: '$W(n) = \\frac{(n-1)n}{2}$' },
+          { id: 'j', text: '$W(n) = \\frac{n(n+1)}{2}$' },
+          { id: 'k', text: '$W(n) = n - 1$' },
+          { id: 'l', text: '$W(n) = n$' }
+        ],
+        correct: ['a', 'i'],
+        explanation: 'Si le tableau est déjà trié, aucun échange n\'a lieu : $B(n) = 0$. Si le tableau est trié en ordre décroissant, chaque comparaison provoque un échange : $\\sum_{m=1}^{n-1} m = \\frac{(n-1)n}{2} = W(n)$.',
+        explanationEn: 'Sorted input gives $0$ swaps ($B(n)=0$); reverse-sorted input swaps every time ($W(n)=\\frac{(n-1)n}{2}$).'
+      },
+      {
+        id: 'Q24', examTag: '2027-02 • Q3', part: 3, type: 'single',
+        code: `def hanoi(n, source, target, auxiliary):\n    if n == 1:\n        print("Move disk 1 from", source, "to", target)\n        return\n    hanoi(n - 1, source, auxiliary, target)\n    print("Move disk", n, "from", source, "to", target)\n    hanoi(n - 1, auxiliary, target, source)`,
+        prompt: 'Combien d\'appels à `print` sont effectués en fonction de $n > 0$ lorsqu\'on exécute `hanoi(n, \'A\', \'B\', \'C\')` ?',
+        promptEn: 'How many calls to `print` are made as a function of $n > 0$ when `hanoi(n, \'A\', \'B\', \'C\')` is run?',
+        options: [
+          { id: 'a', text: '$n \\lfloor \\log_2 n \\rfloor$' },
+          { id: 'b', text: '$2n + 1$' },
+          { id: 'c', text: '$2^n - 1$' },
+          { id: 'd', text: '$n - 1$' },
+          { id: 'e', text: '$(n+1)^2$' },
+          { id: 'f', text: '$(n-1)^2$' },
+          { id: 'g', text: '$2^{n+1}$' },
+          { id: 'h', text: '$n \\lceil \\log_2 n \\rceil$' },
+          { id: 'i', text: '$2^n$' },
+          { id: 'j', text: '$2n$' },
+          { id: 'k', text: '$n^2$' },
+          { id: 'l', text: '$2^{n-1}$' },
+          { id: 'm', text: '$n + 1$' },
+          { id: 'n', text: '$n$' }
+        ],
+        correct: ['c'],
+        explanation: '$P(1) = 1$ et $P(n) = 2P(n-1) + 1$, dont la solution exacte est $P(n) = 2^n - 1$.',
+        explanationEn: '$P(1)=1$ and $P(n)=2P(n-1)+1 \\implies P(n) = 2^n - 1$.'
+      },
+      {
+        id: 'Q25', examTag: '2027-02 • Q4', part: 3, type: 'multi',
+        code: `def is_safe(board, row, col, n):\n    for i in range(row):\n        if board[i][col] == 1: return False\n    for i, j in zip(range(row, -1, -1), range(col, -1, -1)):\n        if board[i][j] == 1: return False\n    for i, j in zip(range(row, -1, -1), range(col, n)):\n        if board[i][j] == 1: return False\n    return True`,
+        prompt: 'Dans l\'algorithme des $n$ reines, quelle est la complexité de la fonction `is_safe` en fonction de $n$ ? Cochez toutes les réponses correctes.',
+        promptEn: 'What is the complexity of function `is_safe` as a function of $n$? Select all correct answers.',
+        options: [
+          { id: 'a', text: '$O(n^2)$' },
+          { id: 'b', text: '$O(n)$' },
+          { id: 'c', text: '$\\Theta(n)$' },
+          { id: 'd', text: '$\\Theta(\\log n)$' },
+          { id: 'e', text: '$O(1)$' },
+          { id: 'f', text: '$\\Theta(1)$' },
+          { id: 'g', text: '$\\Theta(n^2)$' },
+          { id: 'h', text: '$O(\\log n)$' }
+        ],
+        correct: ['a', 'b', 'c'],
+        explanation: '`is_safe` parcourt au plus `row` ($\\le n$) cases sur la colonne et les deux diagonales supérieures, soit $\\Theta(n)$, qui est aussi $O(n)$ et $O(n^2)$.',
+        explanationEn: '`is_safe` scans at most $O(n)$ cells along the column and diagonals: $\\Theta(n)$, hence $O(n)$ and $O(n^2)$.'
+      },
+      {
+        id: 'Q26', examTag: '2027-02 • Q5', part: 3, type: 'multi',
+        prompt: 'Lors d\'un appel à `solve_n_queens(n)` (voir Mémo rapide), combien fait-on d\'appels à `solve_n_queens_util` en fonction de $n$ ? Cochez toutes les réponses correctes.',
+        promptEn: 'In one call to `solve_n_queens(n)`, how many calls to `solve_n_queens_util` are made as a function of $n$?',
+        options: [
+          { id: 'a', text: '$\\Theta(1)$' },
+          { id: 'b', text: '$\\Theta(n!)$' },
+          { id: 'c', text: '$\\Theta(\\log n)$' },
+          { id: 'd', text: '$O(n^n)$' },
+          { id: 'e', text: '$O(n^2)$' },
+          { id: 'f', text: '$O(n)$' },
+          { id: 'g', text: '$O(n!)$' },
+          { id: 'h', text: '$O(\\log n)$' },
+          { id: 'i', text: '$\\Theta(n^2)$' },
+          { id: 'j', text: '$\\Theta(n^n)$' },
+          { id: 'k', text: '$O(1)$' },
+          { id: 'l', text: '$\\Theta(n)$' }
+        ],
+        correct: ['d', 'g'],
+        explanation: 'Le backtracking s\'arrête dès qu\'une solution est trouvée et élague les colonnes/diagonales déjà occupées : au niveau $k$ il reste au plus $n-k$ colonnes libres, d\'où une borne supérieure $O(n!)$, qui est aussi incluse dans $O(n^n)$ (mais pas $\\Theta(n!)$).',
+        explanationEn: 'Backtracking prunes used columns and stops at the first solution: upper bounded by $O(n!)$ and therefore $O(n^n)$.'
+      },
+      {
+        id: 'Q27', examTag: '2027-02 • Q6', part: 3, type: 'multi',
+        prompt: 'On dispose d\'un tableau $A[1..n]$ non-trié de $n$ entiers (indices à partir de 1) et on exécute `QUICKSELECT` pour trouver la valeur de rang $k$. Quelles propositions sont justes concernant l\'état de $A$ après l\'exécution ?',
+        promptEn: 'After running `QUICKSELECT` on unsorted $A[1..n]$ to find rank $k$, which statements about the state of $A$ are true?',
+        options: [
+          { id: 'a', text: 'Si je veux chercher un autre rang, je peux le trouver en temps constant / I can find another rank in constant time' },
+          { id: 'b', text: '$A$ n\'est pas nécessairement trié / $A$ isn\'t necessarily sorted' },
+          { id: 'c', text: 'La position de la valeur de rang $k$ dépend des autres valeurs présentes dans le tableau' },
+          { id: 'd', text: '$A$ est forcément trié / $A$ is necessarily sorted' },
+          { id: 'e', text: 'La valeur de rang $k$ se trouve en $A[1]$' },
+          { id: 'f', text: 'La valeur de rang $k$ se trouve en $A[k]$' },
+          { id: 'g', text: 'Si je veux chercher un autre rang, je peux tirer parti de la nouvelle organisation de $A$ pour faire moins de travail' },
+          { id: 'h', text: 'Une moitié du tableau $A$ est triée / Half of $A$ is sorted' },
+          { id: 'i', text: 'La valeur de rang $k$ se trouve en $A[n]$' }
+        ],
+        correct: ['b', 'f', 'g'],
+        explanation: '`QUICKSELECT` place l\'élément de rang $k$ exactement en $A[k]$, avec tous les éléments $\\le A[k]$ à gauche et $\\ge A[k]$ à droite. Le tableau n\'est pas nécessairement trié, mais ce partitionnement partiel permet de restreindre une recherche ultérieure d\'un autre rang à un seul sous-tableau.',
+        explanationEn: 'QUICKSELECT places the rank-$k$ element at $A[k]$ with smaller elements left and larger elements right; $A$ is not fully sorted, but subsequent queries can search only one side.'
+      },
+      {
+        id: 'Q28', examTag: '2026-02 • Q6', part: 3, type: 'number',
+        prompt: 'Dans l\'algorithme de multiplication matricielle `Mult(A, B)` (voir Mémo rapide), soit $A(n)$ le nombre d\'appels à `add_matrices` pour deux matrices $n \\times n$ ($n$ puissance de 2) : $A(1) = 0,\\; A(n) = \\alpha A(n/\\beta) + \\gamma$. Saisissez le produit $\\alpha \\times \\beta \\times \\gamma$.',
+        promptEn: 'For `Mult(A, B)` (see Quick Notes), let $A(n)$ be the number of calls to `add_matrices`: $A(1)=0, A(n)=\\alpha A(n/\\beta)+\\gamma$. Enter $\\alpha \\times \\beta \\times \\gamma$.',
+        correct: '140',
+        explanation: '`Mult` fait 7 appels récursifs sur des matrices $n/2 \\times n/2$ ($\\alpha=7, \\beta=2$) et appelle `add_matrices` 10 fois par appel (6 fois pour construire $P_2, P_3, P_5 (\\times 2), P_6, P_7$ et 4 fois pour $C_{11} (\\times 2), C_{12}, C_{21}$), donc $\\gamma=10$ et $7 \\times 2 \\times 10 = 140$.',
+        explanationEn: '$A(n) = 7A(n/2) + 10$, so $\\alpha \\times \\beta \\times \\gamma = 7 \\times 2 \\times 10 = 140$.'
+      },
+      {
+        id: 'Q29', examTag: '2026-02 • Q7', part: 3, type: 'shorttext',
+        prompt: 'Quel est le véritable nom de l\'algorithme de multiplication matricielle implémenté dans `Mult(A, B)` ? (Un seul mot, majuscules non importantes.)',
+        promptEn: 'What is the real name of the matrix multiplication algorithm implemented in `Mult(A, B)`? (One word, case-insensitive.)',
+        correct: 'Strassen',
+        explanation: 'Il s\'agit de l\'algorithme de **Strassen** (1969), qui réduit le nombre de multiplications récursives de 8 à 7.',
+        explanationEn: 'It is **Strassen**\'s algorithm (1969), reducing recursive multiplications from 8 to 7.'
+      },
+      {
+        id: 'Q30', examTag: '2026-02 • Q8', part: 3, type: 'multi',
+        prompt: 'Notons $T(n)$ la complexité temporelle de `Mult` sur deux matrices $n \\times n$. Lesquelles des égalités suivantes sont vraies ?',
+        promptEn: 'Let $T(n)$ be the time complexity of `Mult` on two $n \\times n$ matrices. Which equalities are true?',
+        options: [
+          { id: 'a', text: '$T(n) = \\Theta(n \\log n)$' },
+          { id: 'b', text: '$T(n) = \\Theta(1)$' },
+          { id: 'c', text: '$T(n) = O(n^{\\log_2 7})$' },
+          { id: 'd', text: '$T(n) = O(n^3)$' },
+          { id: 'e', text: '$T(n) = O(n \\log n)$' },
+          { id: 'f', text: '$T(n) = O(n)$' },
+          { id: 'g', text: '$T(n) = O(n^2)$' },
+          { id: 'h', text: '$T(n) = \\Theta(\\log n)$' },
+          { id: 'i', text: '$T(n) = \\Theta(n^{\\log_2 7})$' },
+          { id: 'j', text: '$T(n) = O(n^{\\log_7 2})$' },
+          { id: 'k', text: '$T(n) = \\Theta(n^{\\log_7 2})$' },
+          { id: 'l', text: '$T(n) = \\Theta(n^3)$' },
+          { id: 'm', text: '$T(n) = O(\\log n)$' },
+          { id: 'n', text: '$T(n) = \\Theta(n^2)$' },
+          { id: 'o', text: '$T(n) = \\Theta(n)$' }
+        ],
+        correct: ['c', 'd', 'i'],
+        explanation: '$T(n) = 7T(n/2) + \\Theta(n^2)$. Comme $\\log_2 7 \\approx 2.807 > 2$, le cas 1 du théorème général donne $T(n) = \\Theta(n^{\\log_2 7})$, qui est donc aussi dans $O(n^{\\log_2 7})$ et $O(n^3)$.',
+        explanationEn: '$T(n) = 7T(n/2) + \\Theta(n^2) = \\Theta(n^{\\log_2 7})$, also in $O(n^{\\log_2 7})$ and $O(n^3)$.'
+      },
+      {
+        id: 'Q31', examTag: '2026-02 • Q9', part: 3, type: 'multi',
+        prompt: 'Dans l\'algorithme de maintenance de la médiane d\'un flux de $n$ nombres à l\'aide de deux tas (`maxHeap` et `minHeap` équilibrés à 1 élément près), notons $T(n)$ le nombre total d\'opérations pour traiter $n$ nombres. Lesquelles des égalités suivantes sont vraies ?',
+        promptEn: 'In the two-heap streaming median algorithm processing $n$ numbers, which equalities hold for $T(n)$?',
+        options: [
+          { id: 'a', text: '$T(n) = O(n^2)$' },
+          { id: 'b', text: '$T(n) = \\Omega(n^2)$' },
+          { id: 'c', text: '$T(n) = O(\\log n)$' },
+          { id: 'd', text: '$T(n) = \\Theta(1)$' },
+          { id: 'e', text: '$T(n) = \\Omega(n)$' },
+          { id: 'f', text: '$T(n) = \\Theta(n^2)$' },
+          { id: 'g', text: '$T(n) = \\Theta(n)$' },
+          { id: 'h', text: '$T(n) = O(n)$' },
+          { id: 'i', text: '$T(n) = \\Omega(n \\log n)$' },
+          { id: 'j', text: '$T(n) = \\Theta(\\log n)$' },
+          { id: 'k', text: '$T(n) = O(1)$' },
+          { id: 'l', text: '$T(n) = \\Theta(n \\log n)$' },
+          { id: 'm', text: '$T(n) = \\Omega(\\log n)$' },
+          { id: 'n', text: '$T(n) = O(n \\log n)$' }
+        ],
+        correct: ['a', 'e', 'i', 'l', 'm', 'n'],
+        explanation: 'Traiter le $m$-ième élément coûte au pire $\\Theta(\\log m)$, donc au total $\\sum_{m=1}^n \\Theta(\\log m) = \\Theta(n \\log n)$. Ainsi $T(n) = \\Theta(n \\log n)$, qui implique $O(n \\log n)$, $O(n^2)$, $\\Omega(n \\log n)$, $\\Omega(n)$ et $\\Omega(\\log n)$.',
+        explanationEn: 'Total cost is $\\sum_{m=1}^n \\Theta(\\log m) = \\Theta(n \\log n)$, implying $O(n\\log n), O(n^2), \\Omega(n\\log n), \\Omega(n), \\Omega(\\log n)$.'
+      },
+      {
+        id: 'Q32', examTag: '2026-02 • Q10', part: 3, type: 'number',
+        prompt: 'On considère le tas "max" correspondant au tableau `9 8 6 5 7 4 3 1 2`. Donnez l\'état de ce tas après les suppressions successives de ses trois plus grandes valeurs (saisissez les chiffres collés dans l\'ordre du tableau, ex. `123456`).',
+        promptEn: 'Given max-heap `[9, 8, 6, 5, 7, 4, 3, 1, 2]`, give its array state after 3 successive extract-max operations (digits concatenated).',
+        correct: '654123',
+        explanation: '1) Pop 9 → `[2,8,6,5,7,4,3,1]` → sift-down → `[8,7,6,5,2,4,3,1]`. 2) Pop 8 → `[1,7,6,5,2,4,3]` → sift-down → `[7,5,6,1,2,4,3]`. 3) Pop 7 → `[3,5,6,1,2,4]` → sift-down (3↔6 puis 3↔4) → `[6,5,4,1,2,3]`, soit `654123`.',
+        explanationEn: 'After 3 extract-max + sift-down steps, the heap array is `[6,5,4,1,2,3]`, i.e. `654123`.'
+      },
+
+      // ---------------- PARTIE 4 : Q33 - Q38 ----------------
+      {
+        id: 'Q33', examTag: '2026-03 • Q1', part: 4, type: 'multi',
+        prompt: '**Seulement 1 œuf ($N=1$)** : on teste séquentiellement les étages $1, 2, \\dots, H$. Quelles formulations caractérisent le nombre de lâchers dans le pire des cas ?',
+        promptEn: 'With $N=1$ egg (linear search $1 \\dots H$), which expressions characterize the worst-case number of drops?',
+        options: [
+          { id: 'a', text: '$O(\\log H)$' },
+          { id: 'b', text: '$\\Theta(\\log H)$' },
+          { id: 'c', text: '$1$' },
+          { id: 'd', text: '$0$' },
+          { id: 'e', text: '$O(\\sqrt{H})$' },
+          { id: 'f', text: '$\\Theta(H)$' },
+          { id: 'g', text: '$H$' },
+          { id: 'h', text: '$\\Theta(\\sqrt{H})$' },
+          { id: 'i', text: '$O(H)$' }
+        ],
+        correct: ['f', 'g', 'i'],
+        explanation: 'Dans le pire cas (l\'œuf ne casse qu\'au dernier étage ou jamais), on effectue exactement $H$ lâchers, ce qui appartient à $\\Theta(H)$ et $O(H)$.',
+        explanationEn: 'Worst case requires exactly $H$ drops, which is $\\Theta(H)$ and $O(H)$.'
+      },
+      {
+        id: 'Q34', examTag: '2026-03 • Q2', part: 4, type: 'multi',
+        prompt: '**Deux œufs, variante A** : on lâche le 1er œuf tous les $\\sqrt{H}$ étages, puis recherche linéaire avec le 2e œuf. Combien de lâchers dans le pire des cas ?',
+        promptEn: 'Two eggs, Variant A (step $\\sqrt{H}$ then linear search). Worst-case number of drops?',
+        options: [
+          { id: 'a', text: '$\\Theta(\\log H)$' },
+          { id: 'b', text: '$\\Theta(\\sqrt{H})$' },
+          { id: 'c', text: '$\\Theta(1)$' },
+          { id: 'd', text: '$O(\\sqrt{H})$' },
+          { id: 'e', text: '$\\Theta(H)$' },
+          { id: 'f', text: '$O(H)$' },
+          { id: 'g', text: 'aucune de ces réponses' },
+          { id: 'h', text: '$O(\\log H)$' }
+        ],
+        correct: ['b', 'd', 'f'],
+        explanation: 'Au pire $\\approx \\sqrt{H}$ sauts avec le 1er œuf + $\\sqrt{H}-1$ tests avec le 2e œuf $\\approx 2\\sqrt{H} = \\Theta(\\sqrt{H})$, donc aussi $O(\\sqrt{H})$ et $O(H)$.',
+        explanationEn: 'At most $\\approx 2\\sqrt{H}$ drops: $\\Theta(\\sqrt{H})$, hence $O(\\sqrt{H})$ and $O(H)$.'
+      },
+      {
+        id: 'Q35', examTag: '2026-03 • Q3', part: 4, type: 'number',
+        prompt: '**Deux œufs, variante B** : on choisit $h_1$ puis des pas décroissants de 1 ($h_1, h_1-1, \\dots, 1$) tels que $h_1 + (h_1-1) + \\dots + 1 \\ge H$. La valeur idéale est $h_1 = \\left\\lceil \\frac{a + \\sqrt{b + cH}}{d} \\right\\rceil$. Saisissez la somme $a + b + c + d$.',
+        promptEn: 'Two eggs, Variant B: ideal $h_1 = \\left\\lceil \\frac{a + \\sqrt{b + cH}}{d} \\right\\rceil$. Input $a + b + c + d$.',
+        correct: '10',
+        explanation: '$\\frac{h_1(h_1+1)}{2} = H \\iff h_1^2 + h_1 - 2H = 0$, dont la racine positive est $h_1 = \\frac{-1 + \\sqrt{1 + 8H}}{2}$. Donc $a=-1, b=1, c=8, d=2$ et $a+b+c+d = 10$.',
+        explanationEn: '$h_1 = \\frac{-1 + \\sqrt{1 + 8H}}{2}$, giving $a=-1, b=1, c=8, d=2$ and $a+b+c+d = 10$.'
+      },
+      {
+        id: 'Q36', examTag: '2026-03 • Q4', part: 4, type: 'multi',
+        prompt: 'Combien de lâchers d\'œufs la stratégie **variante B** demande-t-elle dans le pire des cas ?',
+        promptEn: 'How many egg drops does Variant B require in the worst case?',
+        options: [
+          { id: 'a', text: '$O(\\log H)$' },
+          { id: 'b', text: '$O(\\sqrt{H})$' },
+          { id: 'c', text: '$\\Theta(\\log H)$' },
+          { id: 'd', text: '$\\Theta(h_1)$' },
+          { id: 'e', text: '$\\Theta(\\sqrt{H})$' },
+          { id: 'f', text: '$\\sqrt{H}$' },
+          { id: 'g', text: '$1$' },
+          { id: 'h', text: '$\\Theta(H)$' },
+          { id: 'i', text: '$O(h_1)$' },
+          { id: 'j', text: '$h_1$' },
+          { id: 'k', text: '$O(H)$' }
+        ],
+        correct: ['b', 'd', 'e', 'i', 'j', 'k'],
+        explanation: 'Par construction, quel que soit l\'étage critique, le nombre maximal de lâchers vaut exactement $h_1$ (qui est $\\Theta(\\sqrt{H})$), d\'où $h_1$, $\\Theta(h_1)$, $O(h_1)$, $\\Theta(\\sqrt{H})$, $O(\\sqrt{H})$ et $O(H)$.',
+        explanationEn: 'By design, worst case is exactly $h_1 = \\Theta(\\sqrt{H})$, giving $h_1, \\Theta(h_1), O(h_1), \\Theta(\\sqrt{H}), O(\\sqrt{H}), O(H)$.'
+      },
+      {
+        id: 'Q37', examTag: '2026-03 • Q5', part: 4, type: 'number',
+        prompt: 'À l\'aide de la récurrence de programmation dynamique $W(n, h) = 1 + \\min_{1 \\le x \\le h} \\max(W(n-1, x-1), W(n, h-x))$ (voir Mémo rapide), quelle est la valeur de $W(3, 10)$ ?',
+        promptEn: 'Using the DP recurrence $W(n, h)$ (see Quick Notes), what is the value of $W(3, 10)$?',
+        correct: '4',
+        explanation: 'Avec 3 œufs et $d=3$ lâchers on teste au plus $\\binom{3}{1}+\\binom{3}{2}+\\binom{3}{3} = 7 < 10$ étages ; avec $d=4$ lâchers on teste jusqu\'à $\\binom{4}{1}+\\binom{4}{2}+\\binom{4}{3} = 14 \\ge 10$ étages. Donc $W(3, 10) = 4$.',
+        explanationEn: 'With 3 eggs, 3 drops cover at most 7 floors and 4 drops cover up to 14 floors, so $W(3, 10) = 4$.'
+      },
+      {
+        id: 'Q38', examTag: '2026-03 • Q6', part: 4, type: 'multi',
+        prompt: 'Quelle est la complexité de calculer $W(N, H)$ en remplissant le tableau de programmation dynamique itérativement ?',
+        promptEn: 'What is the time complexity of computing $W(N, H)$ by filling the DP table iteratively?',
+        options: [
+          { id: 'a', text: '$O(N \\times H)$' },
+          { id: 'b', text: '$O(N^2 \\times H)$' },
+          { id: 'c', text: '$\\Theta(N^2 \\times H^2)$' },
+          { id: 'd', text: '$\\Theta(N^2 \\times H)$' },
+          { id: 'e', text: '$O(N^2 \\times H^2)$' },
+          { id: 'f', text: '$\\Theta(N + H)$' },
+          { id: 'g', text: '$\\Theta(N \\times H)$' },
+          { id: 'h', text: '$O(N \\times H^2)$' },
+          { id: 'i', text: '$\\Theta(N \\times H^2)$' },
+          { id: 'j', text: '$O(N + H)$' }
+        ],
+        correct: ['e', 'h', 'i'],
+        explanation: 'Le tableau contient $N \\times H$ cases $(n, h)$, et le calcul de chaque case évalue $\\min_{1 \\le x \\le h}$ en temps $\\Theta(h)$. En sommant sur $h=1 \\dots H$ et $n=1 \\dots N$, on obtient $\\Theta(N \\times H^2)$, donc aussi $O(N \\times H^2)$ et $O(N^2 \\times H^2)$.',
+        explanationEn: '$N \\times H$ cells, each taking $\\Theta(h)$ time to compute $\\min_{1\\le x\\le h}$, yielding $\\Theta(N \\times H^2)$, also in $O(N \\times H^2)$ and $O(N^2 \\times H^2)$.'
+      }
+    ];
+
+    // =========================================================================
+    // ÉTAT DE L'APPLICATION & PERSISTANCE LOCALE
+    // =========================================================================
+    const STORAGE_KEY = 'cpxa_quiz_state_v1';
+
+    let state = {
+      answers: {},
+      checked: {},
+      filterPart: 'all',
+      filterStatus: 'all',
+      theme: 'dark',
+      lang: 'fr',
+      bilingual: true
+    };
+
+    let dpRevealed = false;
+    let resetConfirmPending = false;
+    let resetConfirmTimer = null;
+
+    function t(key) {
+      const pack = UI_I18N[state.lang] || UI_I18N.fr;
+      return pack[key] || UI_I18N.fr[key] || key;
+    }
+
+    function renderMath(rootEl) {
+      if (typeof renderMathInElement === 'function') {
+        try {
+          renderMathInElement(rootEl || document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (err) {
+          console.warn('KaTeX render warning:', err);
+        }
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            answers: parsed.answers || {},
+            checked: parsed.checked || {},
+            filterPart: parsed.filterPart || 'all',
+            filterStatus: parsed.filterStatus || 'all',
+            theme: parsed.theme || 'dark',
+            lang: UI_I18N[parsed.lang] ? parsed.lang : 'fr',
+            bilingual: typeof parsed.bilingual === 'boolean' ? parsed.bilingual : true
+          };
+        }
+      } catch (err) {
+        console.warn('Impossible de charger localStorage:', err);
+      }
+      applyTheme(state.theme);
+      syncLanguageControls();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn('Impossible de sauvegarder localStorage:', err);
+      }
+    }
+
+    function syncLanguageControls() {
+      const sel = document.getElementById('lang-select');
+      if (sel) sel.value = state.lang;
+
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+
+      setText('lang-label', t('langLabel'));
+      setText('tab-quiz', t('tabQuiz'));
+      setText('tab-memo', t('tabMemo'));
+      setText('btn-open-drawer', t('openMemo'));
+      setText('cli-line', t('cliLine'));
+      setText('hero-title', t('heroTitle'));
+      setText('hero-subtitle', t('heroSubtitle'));
+      setText('btn-check-all-top', t('btnCheckAll'));
+      setText('btn-check-all-bottom', t('btnCheckAll'));
+      if (!resetConfirmPending) setText('btn-reset-confirm', t('btnReset'));
+      setText('lbl-score', t('lblScore'));
+      setText('lbl-answered', t('lblAnswered'));
+      setText('lbl-correct', t('lblCorrect'));
+      setText('lbl-review', t('lblReview'));
+      setText('lbl-progress', t('lblProgress'));
+      setText('lbl-filter-theme', t('filterTheme'));
+      setText('lbl-filter-status', t('filterStatus'));
+
+      const btnBilingual = document.getElementById('btn-bilingual');
+      const bDot = document.getElementById('bilingual-dot');
+      const bLbl = document.getElementById('bilingual-label');
+      if (btnBilingual) {
+        btnBilingual.setAttribute('aria-pressed', state.bilingual ? 'true' : 'false');
+        if (state.bilingual) {
+          btnBilingual.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all border bg-blue-500/15 text-blue-700 dark:text-sky-300 border-blue-500/40 shadow-xs';
+          if (bDot) bDot.className = 'w-2 h-2 rounded-full bg-blue-500';
+        } else {
+          btnBilingual.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all border bg-blue-50 dark:bg-cpxacard text-slate-600 dark:text-slate-300 border-blue-200 dark:border-cpxaborder';
+          if (bDot) bDot.className = 'w-2 h-2 rounded-full bg-slate-400';
+        }
+      }
+      if (bLbl) bLbl.textContent = t('bilingual');
+
+      const partMap = {
+        all: t('filterAllParts'),
+        '1': t('filterPart1'),
+        '2': t('filterPart2'),
+        '3': t('filterPart3'),
+        '4': t('filterPart4')
+      };
+      document.querySelectorAll('.filter-part-btn').forEach(btn => {
+        const p = btn.getAttribute('data-part');
+        if (partMap[p]) btn.textContent = partMap[p];
+      });
+
+      const statusMap = {
+        all: t('filterStatusAll'),
+        unanswered: t('filterStatusUnanswered'),
+        review: t('filterStatusReview'),
+        correct: t('filterStatusCorrect')
+      };
+      document.querySelectorAll('.filter-status-btn').forEach(btn => {
+        const s = btn.getAttribute('data-status');
+        if (statusMap[s]) btn.textContent = statusMap[s];
+      });
+    }
+
+    function setLanguage(lang) {
+      if (!UI_I18N[lang]) return;
+      state.lang = lang;
+      saveState();
+      syncLanguageControls();
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function toggleBilingualMode() {
+      state.bilingual = !state.bilingual;
+      saveState();
+      syncLanguageControls();
+      renderQuestions();
+      showToast(state.bilingual ? t('bilingualOnToast') : t('bilingualOffToast'));
+    }
+
+    // =========================================================================
+    // THÈME, NAVIGATION, TIROIR MÉMO & TABLEAU DP
+    // =========================================================================
+    function applyTheme(theme) {
+      const root = document.documentElement;
+      const icon = document.getElementById('theme-icon');
+      if (theme === 'light') {
+        root.classList.remove('dark');
+        if (icon) icon.textContent = '☾';
+      } else {
+        root.classList.add('dark');
+        if (icon) icon.textContent = '☀';
+      }
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(state.theme);
+      saveState();
+    }
+
+    function switchView(view) {
+      const quizView = document.getElementById('view-quiz');
+      const memoView = document.getElementById('view-memo');
+      const tabQuiz = document.getElementById('tab-quiz');
+      const tabMemo = document.getElementById('tab-memo');
+      const drawerBtn = document.getElementById('btn-open-drawer');
+
+      if (view === 'memo') {
+        quizView.classList.add('hidden');
+        memoView.classList.remove('hidden');
+        tabMemo.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-blue-600/25 text-blue-900 dark:text-sky-300 shadow-sm dark:border dark:border-blue-400/40';
+        tabQuiz.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all';
+        if (drawerBtn) drawerBtn.classList.add('hidden');
+        renderMath(memoView);
+      } else {
+        memoView.classList.add('hidden');
+        quizView.classList.remove('hidden');
+        tabQuiz.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-blue-600/25 text-blue-900 dark:text-sky-300 shadow-sm dark:border dark:border-blue-400/40';
+        tabMemo.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all';
+        if (drawerBtn) {
+          drawerBtn.classList.remove('hidden');
+          drawerBtn.classList.add('sm:inline-flex');
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMemoDrawer(open) {
+      const backdrop = document.getElementById('memo-drawer-backdrop');
+      if (!backdrop) return;
+      if (open) {
+        backdrop.classList.remove('hidden');
+        renderMath(backdrop);
+      } else {
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === 'memo-drawer-backdrop') toggleMemoDrawer(false);
+    }
+
+    function toggleDpValues() {
+      dpRevealed = !dpRevealed;
+      document.querySelectorAll('.dp-cell').forEach(cell => {
+        cell.textContent = dpRevealed ? cell.getAttribute('data-val') : '?';
+      });
+      document.querySelectorAll('.btn-toggle-dp').forEach(btn => {
+        btn.textContent = dpRevealed ? 'Masquer valeurs DP' : 'Afficher valeurs DP (n=2, 3)';
+      });
+    }
+
+    let toastTimeout = null;
+    function showToast(htmlMessage) {
+      const banner = document.getElementById('toast-banner');
+      const content = document.getElementById('toast-content');
+      if (!banner || !content) return;
+      content.innerHTML = htmlMessage;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => banner.classList.add('hidden'), 4500);
+    }
+
+    function hideToast() {
+      const banner = document.getElementById('toast-banner');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    // =========================================================================
+    // ÉVALUATION DES QUESTIONS
+    // =========================================================================
+    function isQuestionAnswered(q) {
+      const ans = state.answers[q.id];
+      if (ans === undefined || ans === null) return false;
+      if (q.type === 'single' || q.type === 'number' || q.type === 'shorttext') {
+        return String(ans).trim().length > 0;
+      }
+      if (q.type === 'multi') {
+        return Array.isArray(ans) && ans.length > 0;
+      }
+      return false;
+    }
+
+    function evaluateQuestion(q) {
+      const ans = state.answers[q.id];
+
+      if (q.type === 'single') {
+        const ok = ans === q.correct[0];
+        return { score: ok ? 1 : 0, status: ok ? 'correct' : 'incorrect' };
+      }
+
+      if (q.type === 'multi') {
+        const selected = Array.isArray(ans) ? ans : [];
+        const expected = q.correct;
+        const rightSelected = selected.filter(x => expected.includes(x)).length;
+        const wrongSelected = selected.filter(x => !expected.includes(x)).length;
+        if (rightSelected === expected.length && wrongSelected === 0) {
+          return { score: 1, status: 'correct' };
+        }
+        if (rightSelected > 0 && wrongSelected === 0) {
+          return { score: 0.5, status: 'partial' };
+        }
+        return { score: 0, status: 'incorrect' };
+      }
+
+      if (q.type === 'number') {
+        const raw = String(ans || '').trim().replace(/\s+/g, '');
+        if (raw.length === 0) return { score: 0, status: 'incorrect' };
+        const ok = raw === String(q.correct) || (Number.isFinite(Number(raw)) && Number(raw) === Number(q.correct));
+        return { score: ok ? 1 : 0, status: ok ? 'correct' : 'incorrect' };
+      }
+
+      if (q.type === 'shorttext') {
+        const raw = String(ans || '').trim().toLowerCase();
+        const ok = raw === String(q.correct).trim().toLowerCase();
+        return { score: ok ? 1 : 0, status: ok ? 'correct' : 'incorrect' };
+      }
+
+      return { score: 0, status: 'incorrect' };
+    }
+
+    function checkSingleQuestion(qid) {
+      const q = QUESTIONS.find(item => item.id === qid);
+      if (!q) return;
+      state.checked[qid] = evaluateQuestion(q);
+      saveState();
+      renderQuestions();
+      updateDashboard();
+    }
+
+    function checkAllQuestions() {
+      QUESTIONS.forEach(q => {
+        state.checked[q.id] = evaluateQuestion(q);
+      });
+      saveState();
+      renderQuestions();
+      updateDashboard();
+
+      const totalScore = Object.values(state.checked).reduce((acc, c) => acc + c.score, 0);
+      const pct = Math.round((totalScore / QUESTIONS.length) * 100);
+      showToast(
+        `<strong>${escapeHtml(t('toastAllCheckedTitle'))}</strong><br>` +
+        `${escapeHtml(t('toastAllCheckedBody'))} <span class="font-mono text-sky-300 font-bold">${totalScore.toFixed(1)} / ${QUESTIONS.length}</span> (${pct}%).`
+      );
+    }
+
+    function handleResetClick() {
+      const btn = document.getElementById('btn-reset-confirm');
+      if (!resetConfirmPending) {
+        resetConfirmPending = true;
+        if (btn) {
+          btn.textContent = t('btnResetConfirm');
+          btn.classList.add('bg-rose-600', 'text-white', 'border-rose-600');
+        }
+        showToast(t('toastResetHint'));
+        clearTimeout(resetConfirmTimer);
+        resetConfirmTimer = setTimeout(() => {
+          resetConfirmPending = false;
+          if (btn) {
+            btn.textContent = t('btnReset');
+            btn.classList.remove('bg-rose-600', 'text-white', 'border-rose-600');
+          }
+        }, 4000);
+        return;
+      }
+
+      resetConfirmPending = false;
+      clearTimeout(resetConfirmTimer);
+      state.answers = {};
+      state.checked = {};
+      saveState();
+      if (btn) {
+        btn.textContent = t('btnReset');
+        btn.classList.remove('bg-rose-600', 'text-white', 'border-rose-600');
+      }
+      renderQuestions();
+      updateDashboard();
+      showToast(t('toastResetDone'));
+    }
+
+    // =========================================================================
+    // SAISIES UTILISATEUR & FILTRES
+    // =========================================================================
+    function onSingleSelect(qid, optId) {
+      state.answers[qid] = optId;
+      saveState();
+      updateDashboard();
+    }
+
+    function onMultiToggle(qid, optId) {
+      const current = Array.isArray(state.answers[qid]) ? [...state.answers[qid]] : [];
+      const idx = current.indexOf(optId);
+      if (idx >= 0) current.splice(idx, 1);
+      else current.push(optId);
+      state.answers[qid] = current;
+      saveState();
+      updateDashboard();
+    }
+
+    function onInputChange(qid, val) {
+      state.answers[qid] = val;
+      saveState();
+      updateDashboard();
+    }
+
+    function setFilterPart(part) {
+      state.filterPart = part;
+      saveState();
+      updateFilterButtons();
+      renderQuestions();
+    }
+
+    function setFilterStatus(status) {
+      state.filterStatus = status;
+      saveState();
+      updateFilterButtons();
+      renderQuestions();
+    }
+
+    function updateFilterButtons() {
+      document.querySelectorAll('.filter-part-btn').forEach(btn => {
+        const active = btn.getAttribute('data-part') === state.filterPart;
+        btn.className = active
+          ? 'filter-part-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-blue-600 text-white shadow-xs'
+          : 'filter-part-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-blue-50 dark:bg-cpxacard text-slate-700 dark:text-slate-300 hover:bg-blue-100 dark:hover:bg-blue-900/50 border border-blue-200 dark:border-cpxaborder';
+      });
+
+      document.querySelectorAll('.filter-status-btn').forEach(btn => {
+        const active = btn.getAttribute('data-status') === state.filterStatus;
+        btn.className = active
+          ? 'filter-status-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-sky-600 text-white shadow-xs'
+          : 'filter-status-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-blue-50 dark:bg-cpxacard text-slate-700 dark:text-slate-300 hover:bg-blue-100 dark:hover:bg-blue-900/50 border border-blue-200 dark:border-cpxaborder';
+      });
+    }
+
+    function updateDashboard() {
+      const totalQ = QUESTIONS.length;
+      const answeredCount = QUESTIONS.filter(q => isQuestionAnswered(q)).length;
+      const checkedEntries = Object.values(state.checked);
+      const checkedCount = checkedEntries.length;
+      const totalScore = checkedEntries.reduce((acc, c) => acc + c.score, 0);
+      const correctCount = checkedEntries.filter(c => c.status === 'correct').length;
+      const partialCount = checkedEntries.filter(c => c.status === 'partial').length;
+      const failedCount = checkedEntries.filter(c => c.status === 'incorrect').length;
+      const reviewCount = Math.max(0, totalQ - correctCount);
+      const pctScore = Math.round((totalScore / totalQ) * 100);
+      const pctProgress = Math.round((answeredCount / totalQ) * 100);
+
+      document.getElementById('stat-score').textContent = `${totalScore.toFixed(1)} / ${totalQ}`;
+      document.getElementById('stat-percent').textContent = `${pctScore}% (${checkedCount} corr.)`;
+      document.getElementById('stat-answered').textContent = `${answeredCount} / ${totalQ}`;
+      document.getElementById('stat-checked').textContent = `${checkedCount} / ${totalQ}`;
+      document.getElementById('stat-correct').textContent = `${correctCount}`;
+      document.getElementById('stat-partial').textContent = `${partialCount} part. • ${failedCount} err.`;
+      document.getElementById('stat-review').textContent = `${reviewCount}`;
+
+      document.getElementById('progress-label').textContent = `${pctProgress}% (${answeredCount}/${totalQ})`;
+      document.getElementById('progress-bar').style.width = `${pctProgress}%`;
+
+      const badge = document.getElementById('status-badge');
+      if (checkedCount === totalQ && pctScore >= 75) {
+        badge.textContent = t('statusSolid');
+        badge.className = 'text-xs px-2.5 py-0.5 rounded-full font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30';
+      } else if (checkedCount > 0) {
+        badge.textContent = t('statusChecked');
+        badge.className = 'text-xs px-2.5 py-0.5 rounded-full font-semibold bg-blue-500/15 text-blue-700 dark:text-sky-300 border border-blue-400/35';
+      } else {
+        badge.textContent = t('statusRunning');
+        badge.className = 'text-xs px-2.5 py-0.5 rounded-full font-medium bg-blue-50 dark:bg-cpxacard text-blue-800 dark:text-sky-300 border border-blue-200 dark:border-cpxaborder';
+      }
+    }
+
+    // =========================================================================
+    // RENDU DES QUESTIONS + KATEX
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatInlineText(str) {
+      // Transforme **gras** et `code` tout en laissant $LaTeX$ intact pour KaTeX
+      return escapeHtml(str)
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-blue-100/80 dark:bg-cpxacard text-blue-900 dark:text-sky-300 text-[0.9em]">$1</code>');
+    }
+
+    function formatTypeBadge(type) {
+      switch (type) {
+        case 'single': return 'Choix unique';
+        case 'multi': return 'Choix multiples';
+        case 'number': return 'Réponse numérique';
+        case 'shorttext': return 'Réponse courte';
+        default: return 'Question';
+      }
+    }
+
+    function renderQuestionBody(q) {
+      const ans = state.answers[q.id];
+      const chk = state.checked[q.id];
+
+      let codeHtml = '';
+      if (q.code) {
+        codeHtml = `<pre class="mt-3.5 p-3.5 rounded-xl bg-slate-950 text-sky-100 text-xs overflow-x-auto border border-blue-900/70"><code>${escapeHtml(q.code)}</code></pre>`;
+      }
+
+      if (q.type === 'single') {
+        return codeHtml + `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4">
+            ${q.options.map(opt => {
+              const isSelected = ans === opt.id;
+              const isCorrectOpt = q.correct.includes(opt.id);
+              let rowStyle = 'border-blue-200/80 dark:border-cpxaborder bg-sky-50/50 dark:bg-cpxacard/75 hover:border-blue-500/60';
+              if (chk) {
+                if (isCorrectOpt) rowStyle = 'border-emerald-500/70 bg-emerald-500/10 dark:bg-emerald-500/15';
+                else if (isSelected && !isCorrectOpt) rowStyle = 'border-rose-500/70 bg-rose-500/10 dark:bg-rose-500/15';
+              } else if (isSelected) {
+                rowStyle = 'border-blue-500 bg-blue-500/10 dark:bg-blue-500/20';
+              }
+              return `
+                <label class="flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition-all ${rowStyle}">
+                  <input type="radio" name="q-${q.id}" value="${opt.id}" ${isSelected ? 'checked' : ''} onchange="onSingleSelect('${q.id}', '${opt.id}')" class="mt-0.5 w-4 h-4 accent-blue-600 shrink-0" />
+                  <span class="text-xs sm:text-sm font-medium leading-relaxed flex-1">${opt.id}. ${formatInlineText(opt.text)}</span>
+                  ${chk && isCorrectOpt ? `<span class="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 shrink-0">✓</span>` : ''}
+                </label>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      if (q.type === 'multi') {
+        const selectedArr = Array.isArray(ans) ? ans : [];
+        return codeHtml + `
+          <p class="text-xs font-mono text-blue-700 dark:text-sky-300 mt-3">${escapeHtml(t('multiHint'))}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-2.5">
+            ${q.options.map(opt => {
+              const isSelected = selectedArr.includes(opt.id);
+              const isCorrectOpt = q.correct.includes(opt.id);
+              let rowStyle = 'border-blue-200/80 dark:border-cpxaborder bg-sky-50/50 dark:bg-cpxacard/75 hover:border-blue-500/60';
+              if (chk) {
+                if (isCorrectOpt) rowStyle = 'border-emerald-500/70 bg-emerald-500/10 dark:bg-emerald-500/15';
+                else if (isSelected && !isCorrectOpt) rowStyle = 'border-rose-500/70 bg-rose-500/10 dark:bg-rose-500/15';
+              } else if (isSelected) {
+                rowStyle = 'border-blue-500 bg-blue-500/10 dark:bg-blue-500/20';
+              }
+              return `
+                <label class="flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition-all ${rowStyle}">
+                  <input type="checkbox" value="${opt.id}" ${isSelected ? 'checked' : ''} onchange="onMultiToggle('${q.id}', '${opt.id}')" class="mt-0.5 w-4 h-4 rounded accent-blue-600 shrink-0" />
+                  <span class="text-xs sm:text-sm font-medium leading-relaxed flex-1">${opt.id}. ${formatInlineText(opt.text)}</span>
+                  ${chk && isCorrectOpt ? `<span class="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 shrink-0">✓</span>` : ''}
+                </label>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      if (q.type === 'number' || q.type === 'shorttext') {
+        const val = ans !== undefined ? String(ans) : '';
+        const borderCls = chk
+          ? (chk.status === 'correct' ? 'border-emerald-500' : 'border-rose-500')
+          : 'border-blue-300 dark:border-cpxaborder focus:border-blue-500';
+        return codeHtml + `
+          <div class="mt-4 flex flex-wrap items-center gap-3">
+            <input
+              type="text"
+              inputmode="${q.type === 'number' ? 'numeric' : 'text'}"
+              value="${escapeHtml(val)}"
+              placeholder="${q.type === 'number' ? 'Ex: -6, 0, 140...' : 'Votre réponse...'}"
+              oninput="onInputChange('${q.id}', this.value)"
+              onkeydown="if(event.key==='Enter') checkSingleQuestion('${q.id}')"
+              class="w-full sm:w-64 px-3.5 py-2.5 rounded-xl font-mono text-sm bg-sky-50/60 dark:bg-cpxabg border ${borderCls} focus:outline-none"
+            />
+          </div>
+        `;
+      }
+      return codeHtml;
+    }
+
+    function renderFeedbackBox(q) {
+      const chk = state.checked[q.id];
+      if (!chk) return '';
+
+      let bannerCls = 'border-rose-500/50 bg-rose-500/10 text-slate-800 dark:text-slate-200';
+      let labelText = t('feedbackIncorrect');
+      let labelCls = 'text-rose-700 dark:text-rose-300';
+
+      if (chk.status === 'correct') {
+        bannerCls = 'border-emerald-500/50 bg-emerald-500/10 text-slate-800 dark:text-slate-200';
+        labelText = t('feedbackCorrect');
+        labelCls = 'text-emerald-700 dark:text-emerald-300';
+      } else if (chk.status === 'partial') {
+        bannerCls = 'border-amber-500/50 bg-amber-500/10 text-slate-800 dark:text-slate-200';
+        labelText = t('feedbackPartial');
+        labelCls = 'text-amber-700 dark:text-amber-300';
+      }
+
+      let expectedHtml = '';
+      if (q.type === 'single') {
+        const ok = q.options.find(o => o.id === q.correct[0]);
+        expectedHtml = `<div class="text-xs font-mono mt-1.5">${escapeHtml(t('expectedPrefix'))} <strong>${ok ? ok.id + '. ' + formatInlineText(ok.text) : ''}</strong></div>`;
+      } else if (q.type === 'multi') {
+        const oks = q.options.filter(o => q.correct.includes(o.id)).map(o => `${o.id}. ${formatInlineText(o.text)}`).join(' &nbsp;|&nbsp; ');
+        expectedHtml = `<div class="text-xs font-mono mt-1.5 leading-relaxed">${escapeHtml(t('expectedMultiPrefix'))} <strong>${oks}</strong></div>`;
+      } else {
+        expectedHtml = `<div class="text-xs font-mono mt-1.5">${escapeHtml(t('expectedPrefix'))} <strong>${escapeHtml(q.correct)}</strong></div>`;
+      }
+
+      const showEnExpl = state.lang === 'en' || (state.bilingual && q.explanationEn);
+
+      return `
+        <div class="mt-4 p-4 rounded-xl border ${bannerCls} animate-feedback">
+          <div class="text-xs sm:text-sm font-bold font-mono ${labelCls}">${escapeHtml(labelText)}</div>
+          ${expectedHtml}
+          ${state.lang !== 'en' ? `<p class="text-xs sm:text-sm leading-relaxed mt-2.5">${formatInlineText(q.explanation)}</p>` : ''}
+          ${showEnExpl ? `<p class="text-xs leading-relaxed mt-1.5 text-slate-600 dark:text-slate-300 italic">${state.lang !== 'en' ? '[EN] ' : ''}${formatInlineText(q.explanationEn)}</p>` : ''}
+        </div>
+      `;
+    }
+
+    function matchesFilters(q) {
+      if (state.filterPart !== 'all' && String(q.part) !== String(state.filterPart)) return false;
+      const chk = state.checked[q.id];
+      const answered = isQuestionAnswered(q);
+      if (state.filterStatus === 'unanswered') return !answered && !chk;
+      if (state.filterStatus === 'review') return chk && (chk.status === 'incorrect' || chk.status === 'partial');
+      if (state.filterStatus === 'correct') return chk && chk.status === 'correct';
+      return true;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      if (!container) return;
+
+      const filtered = QUESTIONS.filter(matchesFilters);
+      const countEl = document.getElementById('visible-count');
+      if (countEl) countEl.textContent = `${filtered.length} / ${QUESTIONS.length}`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-2xl bg-white dark:bg-cpxasurface border border-blue-200 dark:border-cpxaborder p-8 text-center space-y-3">
+            <div class="text-sm font-bold">0 / ${QUESTIONS.length}</div>
+            <button type="button" onclick="setFilterPart('all'); setFilterStatus('all');" class="px-4 py-2 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white">
+              ${escapeHtml(t('filterAllParts'))}
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      let lastPart = null;
+      let html = '';
+
+      filtered.forEach(q => {
+        if (q.part !== lastPart) {
+          lastPart = q.part;
+          const ph = PART_HEADERS[q.part];
+          const headerTxt = state.lang === 'en' ? ph.en : ph.fr;
+          html += `
+            <div class="pt-2 pb-1">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-blue-100/80 dark:bg-cpxacard border border-blue-300/70 dark:border-cpxaborder">
+                <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                <h3 class="text-xs sm:text-sm font-bold tracking-wide uppercase font-mono text-blue-900 dark:text-sky-200">
+                  ${escapeHtml(headerTxt)}
+                </h3>
+              </div>
+            </div>
+          `;
+        }
+
+        const chk = state.checked[q.id];
+        let statusTag = '';
+        if (chk) {
+          if (chk.status === 'correct') statusTag = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">✓ 1.0 pt</span>`;
+          else if (chk.status === 'partial') statusTag = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">◐ 0.5 pt</span>`;
+          else statusTag = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/30">✕ 0.0 pt</span>`;
+        } else if (isQuestionAnswered(q)) {
+          statusTag = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-blue-500/15 text-blue-700 dark:text-sky-300 border border-blue-400/30">•</span>`;
+        }
+
+        const promptPrimary = state.lang === 'en' ? q.promptEn : q.prompt;
+        const promptSecondary = (state.bilingual && state.lang !== 'en' && q.promptEn && q.promptEn !== q.prompt)
+          ? `<div class="text-xs sm:text-sm leading-snug mt-1 text-slate-500 dark:text-slate-400 italic"><span class="not-italic font-mono text-[10px] uppercase opacity-75 mr-1">[EN]</span>${formatInlineText(q.promptEn)}</div>`
+          : '';
+
+        html += `
+          <article id="card-${q.id}" class="rounded-2xl bg-white dark:bg-cpxasurface border border-blue-200 dark:border-cpxaborder p-4 sm:p-6 shadow-xs transition-all">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-blue-200/70 dark:border-cpxaborder/80">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-1 rounded-lg font-mono text-xs font-bold bg-blue-950 text-sky-300 dark:bg-cpxacard border border-blue-700/70">
+                  ${q.id}
+                </span>
+                <span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-sky-300 border border-blue-200 dark:border-blue-800/70">
+                  ${escapeHtml(q.examTag)}
+                </span>
+                <span class="text-xs font-mono text-slate-500 dark:text-slate-400">
+                  ${formatTypeBadge(q.type)}
+                </span>
+              </div>
+              <div class="flex items-center gap-2">
+                ${statusTag}
+                <button
+                  type="button"
+                  onclick="checkSingleQuestion('${q.id}')"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 hover:bg-blue-600 dark:bg-cpxacard dark:hover:bg-blue-600 text-blue-900 dark:text-sky-200 hover:text-white border border-blue-200 dark:border-cpxaborder hover:border-blue-600 transition-colors"
+                >
+                  ${escapeHtml(t('btnCheckOne'))}
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <div class="text-sm sm:text-base font-semibold leading-snug text-slate-900 dark:text-slate-100">
+                ${formatInlineText(promptPrimary)}
+              </div>
+              ${promptSecondary}
+            </div>
+
+            ${renderQuestionBody(q)}
+            ${renderFeedbackBox(q)}
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+      renderMath(container);
+    }
+
+    // =========================================================================
+    // INITIALISATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateFilterButtons();
+      renderQuestions();
+      updateDashboard();
+      // S'assurer que KaTeX est rendu dès que le script defer est prêt
+      setTimeout(() => renderMath(document.body), 120);
+    });
+  </script>
+</body>
+</html>
