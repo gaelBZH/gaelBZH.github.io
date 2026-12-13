@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Préparation Évaluation du 14/12 : Objectifs SMART, Feedback & QCM Stress</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --secondary: #0f766e;
+            --accent: #d97706;
+            --danger: #dc2626;
+            --success: #16a34a;
+            --purple: #6d28d9;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.65;
+            padding-bottom: 4rem;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: white;
+            padding: 2.75rem 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .exam-tag {
+            display: inline-block;
+            background: #f59e0b;
+            color: #0f172a;
+            font-weight: 800;
+            font-size: 0.85rem;
+            padding: 0.3rem 0.9rem;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.75rem;
+        }
+
+        header h1 {
+            font-size: 2.15rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: #cbd5e1;
+            font-size: 1.05rem;
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        nav {
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+            padding: 0.75rem 1rem;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.45rem 0.95rem;
+            border-radius: 999px;
+            transition: all 0.2s ease;
+            background-color: #f1f5f9;
+        }
+
+        nav a:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1.25rem;
+        }
+
+        /* Program Banner */
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .prog-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.15rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+        }
+
+        .prog-card.in { border-left: 5px solid var(--success); }
+        .prog-card.out { border-left: 5px solid var(--text-muted); opacity: 0.85; }
+
+        .prog-status {
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 0.25rem;
+        }
+
+        .prog-card.in .prog-status { color: var(--success); }
+        .prog-card.out .prog-status { color: var(--text-muted); }
+
+        /* Section Styling */
+        section.module {
+            background: var(--bg-card);
+            border-radius: 14px;
+            padding: 2.25rem;
+            margin-bottom: 2.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .module-header {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 1rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .module-badge {
+            background: var(--primary);
+            color: white;
+            font-weight: 800;
+            padding: 0.35rem 0.85rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .module-badge.fb { background: var(--secondary); }
+        .module-badge.stress { background: var(--accent); }
+        .module-badge.qcm { background: var(--purple); }
+
+        h2 { font-size: 1.7rem; color: #0f172a; }
+        h3 { font-size: 1.28rem; color: var(--primary); margin: 1.75rem 0 0.85rem 0; }
+        section.fb-sec h3 { color: var(--secondary); }
+        section.stress-sec h3 { color: #b45309; }
+
+        p { margin-bottom: 1rem; }
+        ul, ol { margin-left: 1.5rem; margin-bottom: 1.25rem; }
+        li { margin-bottom: 0.45rem; }
+
+        /* Grids & Cards */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.25rem;
+            margin: 1.25rem 0;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.25rem;
+            margin: 1.25rem 0;
+        }
+
+        .grid-5 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 1rem;
+            margin: 1.25rem 0;
+        }
+
+        .card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem;
+        }
+
+        .card-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+            color: #0f172a;
+        }
+
+        /* Callouts */
+        .callout {
+            border-left: 4px solid var(--primary);
+            background: #eff6ff;
+            padding: 1.1rem 1.35rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.25rem 0;
+        }
+
+        .callout.teal { border-left-color: var(--secondary); background: #f0fdfa; }
+        .callout.amber { border-left-color: var(--accent); background: #fffbeb; }
+        .callout.danger { border-left-color: var(--danger); background: #fef2f2; }
+        .callout.success { border-left-color: var(--success); background: #f0fdf4; }
+
+        /* Acronym Boxes */
+        .letter-box {
+            background: white;
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--primary);
+            border-radius: 10px;
+            padding: 1.15rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+        }
+
+        .letter-box.cine { border-top-color: var(--accent); }
+        .letter-big { font-size: 2rem; font-weight: 900; color: var(--primary); line-height: 1; margin-bottom: 0.35rem; }
+        .letter-box.cine .letter-big { color: var(--accent); }
+        .letter-word { font-weight: 700; font-size: 1.05rem; margin-bottom: 0.4rem; color: #0f172a; }
+        .letter-q { font-size: 0.85rem; font-style: italic; color: var(--primary-light); margin-top: 0.5rem; font-weight: 600; }
+
+        /* Tables */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 1.25rem 0;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.94rem; }
+        th { background-color: #f1f5f9; color: #0f172a; font-weight: 700; padding: 0.85rem 1rem; border-bottom: 2px solid var(--border); }
+        td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+        tr:last-child td { border-bottom: none; }
+        tr:nth-child(even) td { background-color: #fafaf9; }
+
+        /* Interactive Simulator & Templates */
+        .template-box {
+            background: #f0fdfa;
+            border: 1px dashed var(--secondary);
+            border-radius: 10px;
+            padding: 1.25rem;
+            margin: 1rem 0;
+        }
+
+        .formula-pill {
+            display: inline-block;
+            background: #1e3a8a;
+            color: white;
+            font-family: monospace;
+            font-size: 0.9rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            margin: 0.15rem;
+        }
+
+        .formula-pill.teal { background: #0f766e; }
+
+        /* Quiz Styling */
+        .quiz-item {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem;
+            margin-bottom: 1.15rem;
+        }
+
+        .quiz-question { font-weight: 700; margin-bottom: 0.75rem; color: #0f172a; }
+        .quiz-options { display: flex; flex-direction: column; gap: 0.5rem; }
+
+        .quiz-btn {
+            text-align: left;
+            background: white;
+            border: 1px solid #cbd5e1;
+            padding: 0.65rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.94rem;
+            transition: all 0.15s ease;
+        }
+
+        .quiz-btn:hover { border-color: var(--primary); background: #eff6ff; }
+        .quiz-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
+        .quiz-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+        .quiz-feedback {
+            margin-top: 0.65rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: none;
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+        }
+
+        @media print {
+            nav { display: none; }
+            body { background: white; }
+            section.module { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="exam-tag">Spécial Évaluation du 14/12 — EPITA Soft Skills</div>
+    <h1>Guide de Révision Ciblé : Objectifs SMART, Feedback & QCM Stress</h1>
+    <p>Tout ce qu'il faut maîtriser pour l'examen de demain : formalisation d'objectifs SMART pas à pas, rédaction d'un feedback en contexte RETEX et cours complet sur le stress.</p>
+</header>
+
+<nav>
+    <a href="#programme">Programme du 14/12</a>
+    <a href="#smart">1. Formaliser un Objectif SMART</a>
+    <a href="#feedback">2. Donner un Feedback (Contexte RETEX)</a>
+    <a href="#stress">3. Cours Stress (Prépa QCM)</a>
+    <a href="#qcm">4. QCM Blanc d'Entraînement (12 questions)</a>
+</nav>
+
+<div class="container">
+
+    <!-- ===================================================================== -->
+    <!-- SYNTHÈSE DU PROGRAMME DE L'ÉVALUATION                                 -->
+    <!-- ===================================================================== -->
+    <div id="programme" class="program-grid">
+        <div class="prog-card in">
+            <div class="prog-status">✅ Au programme (Rédaction)</div>
+            <strong>1. Formalisation d'objectifs SMART</strong>
+            <p style="font-size:0.88rem; margin:0.35rem 0 0 0; color:var(--text-muted);">Transformer un objectif flou en objectif SMART + déclinaison en plan d'action (5 piliers).</p>
+        </div>
+        <div class="prog-card in">
+            <div class="prog-status">✅ Au programme (Rédaction)</div>
+            <strong>2. Capacité à donner un Feedback</strong>
+            <p style="font-size:0.88rem; margin:0.35rem 0 0 0; color:var(--text-muted);">Formuler un retour structuré et factuel (méthodes SBI, COIN, DESC, STAR, OSBD, AID) dans un contexte qui peut être un RETEX.</p>
+        </div>
+        <div class="prog-card in">
+            <div class="prog-status">✅ Au programme (QCM)</div>
+            <strong>3. Chapitre sur le Stress</strong>
+            <p style="font-size:0.88rem; margin:0.35rem 0 0 0; color:var(--text-muted);">Questions de QCM uniquement sur le cours théorique (Mythes, CINE, McEwen, Cortisol, 4 signaux, 3 stratégies). <em>Hors TD facultatif.</em></p>
+        </div>
+        <div class="prog-card out">
+            <div class="prog-status">⏸️ Non évalué demain</div>
+            <strong>Rédaction d'un RETEX complet</strong>
+            <p style="font-size:0.88rem; margin:0.35rem 0 0 0; color:var(--text-muted);">Le RETEX peut servir de décor/contexte à une mise en situation de feedback, mais vous n'aurez pas à construire un RETEX entier.</p>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 1 : FORMALISER UN OBJECTIF SMART                               -->
+    <!-- ===================================================================== -->
+    <section id="smart" class="module">
+        <div class="module-header">
+            <span class="module-badge">Sujet 1 — Rédaction</span>
+            <h2>Formaliser un Objectif SMART Pas à Pas</h2>
+        </div>
+
+        <p>En évaluation, l'erreur la plus fréquente consiste à rester trop vague ou à oublier un des 5 critères dans la phrase finale. Chaque critère agit comme un <strong>filtre</strong> pour transformer une simple envie en cible opérationnelle.</p>
+
+        <h3>Les 5 Filtres de l'acronyme SMART</h3>
+        <div class="grid-5">
+            <div class="letter-box">
+                <div class="letter-big">S</div>
+                <div class="letter-word">Spécifique</div>
+                <p style="font-size:0.88rem;">Clair, simple, sans ambiguïté. Définit exactement l'action concrète et le périmètre.</p>
+                <div class="letter-q">Qui ? Quoi ? Où ? Comment ?</div>
+            </div>
+            <div class="letter-box">
+                <div class="letter-big">M</div>
+                <div class="letter-word">Mesurable</div>
+                <p style="font-size:0.88rem;">Quantifié avec un indicateur chiffré objectif pour savoir sans doute possible s'il est atteint.</p>
+                <div class="letter-q">Combien ? Quel seuil ?</div>
+            </div>
+            <div class="letter-box">
+                <div class="letter-big">A</div>
+                <div class="letter-word">Atteignable</div>
+                <p style="font-size:0.88rem;">Ambitieux (un défi), mais faisable compte tenu des ressources disponibles (temps, compétences, équipe, budget).</p>
+                <div class="letter-q">Ai-je les moyens d'y arriver ?</div>
+            </div>
+            <div class="letter-box">
+                <div class="letter-big">R</div>
+                <div class="letter-word">Réaliste / Pertinent</div>
+                <p style="font-size:0.88rem;">Cohérent avec le contexte, les contraintes actuelles et l'objectif global/stratégique à long terme.</p>
+                <div class="letter-q">Est-ce utile et prioritaire ?</div>
+            </div>
+            <div class="letter-box">
+                <div class="letter-big">T</div>
+                <div class="letter-word">Temporel</div>
+                <p style="font-size:0.88rem;">Borné dans le temps par une date limite claire (deadline) et éventuellement des jalons intermédiaires.</p>
+                <div class="letter-q">Pour quelle date ? Quel rythme ?</div>
+            </div>
+        </div>
+
+        <div class="template-box">
+            <strong>🧩 Formule type pour rédiger un objectif SMART parfait en examen :</strong><br><br>
+            <span class="formula-pill">[T : Échéance / Jalon]</span> +
+            <span class="formula-pill">[S : Verbe d'action précis + périmètre + comment]</span> +
+            <span class="formula-pill">[M : Indicateur chiffré / seuil cible]</span> +
+            <span class="formula-pill">[R : Finalité / cohérence projet]</span>
+            <p style="margin-top:0.75rem; margin-bottom:0; font-size:0.92rem;">
+                <em>Exemple modèle :</em> « <strong>D'ici 10 semaines</strong> [T], <strong>réduire le temps moyen de réponse du serveur</strong> de l'application web [S] <strong>de 600 ms à moins de 300 ms</strong> [M] <strong>en optimisant la base de données et la configuration du CDN</strong> [S/A], afin de <strong>garantir une expérience fluide lors de la présentation finale</strong> [R]. »
+            </p>
+        </div>
+
+        <h3>Méthode Pas à Pas (Exemple du cours : Louis)</h3>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Étape</th>
+                        <th>Transformation progressive de l'objectif</th>
+                        <th>Pourquoi ça progresse ?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Départ (Flou)</strong></td>
+                        <td><em>« Je veux augmenter le trafic sur mon site grâce aux réseaux sociaux. »</em></td>
+                        <td>C'est une intention, pas un plan. Trop vague.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>+ Spécifique (S)</strong></td>
+                        <td>« Augmenter le trafic sur mon site en publiant des posts sur <strong>Pinterest</strong>. »</td>
+                        <td>Le canal et l'action sont identifiés (fini l'ambiguïté).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>+ Mesurable (M)</strong></td>
+                        <td>« ...en publiant <strong>au moins 5 posts par semaine</strong> sur Pinterest. »</td>
+                        <td>« Plusieurs » est subjectif ; « 5/semaine » est vérifiable.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>+ Atteignable (A)</strong></td>
+                        <td>« ...pour obtenir <strong>au moins 500 contacts</strong> (et non 10 000). »</td>
+                        <td>10 000 contacts seul sans budget = épuisement. 500 = défi réaliste.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>+ Réaliste (R)</strong></td>
+                        <td>« ...pour développer l'audience de mon blog (en vue d'en vivre). »</td>
+                        <td>Aligné avec la vision long terme du freelance.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>+ Temporel (T)</strong></td>
+                        <td><strong>« Pour le mois de novembre, je veux obtenir au moins 500 contacts pour mon blog en augmentant son trafic grâce à la publication de 5 posts par semaine sur Pinterest. »</strong></td>
+                        <td>Date de début et de fin fixes (mois de novembre) + cadence hebdomadaire.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Les 5 Piliers du Plan d'Action (Souvent demandés en TD / Exam)</h3>
+        <p>Si l'énoncé demande de décliner l'objectif en plan d'action, structure ta réponse autour de ces 5 rubriques :</p>
+        <div class="grid-5">
+            <div class="card">
+                <div class="card-title">1. Investissement personnel</div>
+                <p style="font-size:0.88rem;">Ce que je fais concrètement (ex: consacrer 5h/jour au code + 2h aux tests, répartir les tâches entre les 4 membres).</p>
+            </div>
+            <div class="card">
+                <div class="card-title">2. Critères de réussite</div>
+                <p style="font-size:0.88rem;">Preuves mesurables du succès (ex: 95 % des utilisateurs activent la 2FA sans aide ; latence &le; 300 ms en charge).</p>
+            </div>
+            <div class="card">
+                <div class="card-title">3. Les moyens</div>
+                <p style="font-size:0.88rem;">Outils, compétences, alliés (ex: Google Authenticator, outils de supervision/monitoring, réseau alumni, équipe).</p>
+            </div>
+            <div class="card">
+                <div class="card-title">4. Les difficultés</div>
+                <p style="font-size:0.88rem;">Risques et obstacles anticipés (ex: délais serrés, synchronisation front/back, reproduction des pics de trafic).</p>
+            </div>
+            <div class="card">
+                <div class="card-title">5. Les bénéfices</div>
+                <p style="font-size:0.88rem;">Gains obtenus (ex: sécurité renforcée, meilleure UX, montée en compétences techniques, valorisation CV).</p>
+            </div>
+        </div>
+
+        <div class="callout danger">
+            <strong>⚠️ Pièges classiques à éviter lors de l'évaluation SMART :</strong><br>
+            • Utiliser des adjectifs vagues sans chiffre : <em>« améliorer », « optimiser », « plus rapide », « beaucoup »</em>.<br>
+            • Confondre <strong>Atteignable</strong> (ai-je les moyens humains, techniques et temporels ?) et <strong>Réaliste/Pertinent</strong> (est-ce cohérent avec le contexte et les priorités du projet ?).<br>
+            • Oublier la date butoir (<strong>T</strong>) dans la phrase de synthèse finale.
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 2 : DONNER UN FEEDBACK (CONTEXTE RETEX)                        -->
+    <!-- ===================================================================== -->
+    <section id="feedback" class="module fb-sec">
+        <div class="module-header">
+            <span class="module-badge fb">Sujet 2 — Rédaction</span>
+            <h2>Donner un Feedback Constructif (en contexte RETEX ou projet)</h2>
+        </div>
+
+        <p><strong>Point clé de la consigne :</strong> Le sujet peut vous plonger dans un contexte de <strong>RETEX</strong> (fin de sprint, bug en prod, projet d'équipe qui dérape), mais votre mission est de <strong>rédiger un feedback</strong> adressé à un coéquipier, un binôme ou un collaborateur.</p>
+
+        <div class="callout teal">
+            <strong>Les 4 Règles d'Or pour avoir tous les points sur un Feedback :</strong><br>
+            1. <strong>Zero jugement sur la personne :</strong> On critique un comportement ou un fait, jamais l'identité (❌ <em>« Tu es négligent / tu t'en fiches »</em> &rarr; ✅ <em>« La pull request a été mergée sans lancer les tests unitaires »</em>).<br>
+            2. <strong>100 % factuel et observable :</strong> Décrire la scène comme une caméra la filmerait (date, lieu, action précise). Bannir les généralisations (<em>« toujours »</em>, <em>« jamais »</em>).<br>
+            3. <strong>Exprimer l'impact concret (en utilisant le « JE ») :</strong> Expliquer les conséquences réelles sur soi, l'équipe, le planning ou le client.<br>
+            4. <strong>Ouvrir vers une action / solution concrète :</strong> Proposer ou co-construire la suite pour progresser (ou encourager à continuer si c'est un feedback positif).
+        </div>
+
+        <h3>Quelle méthode choisir selon la situation d'examen ?</h3>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Méthode</th>
+                        <th>Structure détaillée</th>
+                        <th>Cas d'usage idéal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>COIN</strong><br><em>(Très polyvalente)</em></td>
+                        <td>
+                            <strong>C</strong>ontext : Quand et où cela s'est passé.<br>
+                            <strong>O</strong>bservation : Faits strictement objectifs.<br>
+                            <strong>I</strong>mpact : Conséquences sur vous, l'équipe, le projet.<br>
+                            <strong>N</strong>ext steps : Action corrective ou bonne pratique future.
+                        </td>
+                        <td>Idéal en contexte de <strong>RETEX / fin de sprint</strong> car il inclut explicitement les <em>Next steps</em>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>SBI</strong><br><em>(La plus classique)</em></td>
+                        <td>
+                            <strong>S</strong>ituation : Contexte temporel et spatial précis.<br>
+                            <strong>B</strong>ehavior : Comportement ou parole observable.<br>
+                            <strong>I</strong>mpact : Effet produit (en « je ») sur le travail/l'équipe.
+                        </td>
+                        <td>Feedback court, direct et factuel (positif ou correctif).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>DESC</strong><br><em>(Gestion de tension)</em></td>
+                        <td>
+                            <strong>D</strong>écrire : Les faits observables sans jugement.<br>
+                            <strong>E</strong>xprimer : Son ressenti professionnel en « je ».<br>
+                            <strong>S</strong>pécifier : Le besoin ou changement attendu.<br>
+                            <strong>C</strong>onséquences : Bénéfices mutuels si la solution est appliquée.
+                        </td>
+                        <td>Aborder un <strong>désaccord ou un comportement problématique</strong> avec assertivité.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>OSBD</strong><br><em>(Communication Non Violente)</em></td>
+                        <td>
+                            <strong>O</strong>bservation : Faits mesurables.<br>
+                            <strong>S</strong>entiment : Ressenti émotionnel.<br>
+                            <strong>B</strong>esoin : Ce qui est nécessaire pour avancer.<br>
+                            <strong>D</strong>emande : Concrète, réalisable et négociable.
+                        </td>
+                        <td>Désamorcer une tension relationnelle dans un groupe sans accuser.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>STAR</strong><br><em>(Valorisation)</em></td>
+                        <td>
+                            <strong>S</strong>ituation &bull; <strong>T</strong>âche (mission) &bull; <strong>A</strong>ction menée &bull; <strong>R</strong>ésultat obtenu (quantifiable) et leçons.
+                        </td>
+                        <td>Valoriser une contribution précise ou analyser une réussite lors d'un bilan.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>AID / AIC</strong><br><em>(À chaud)</em></td>
+                        <td>
+                            <strong>A</strong>ction (fait tangible) &bull; <strong>I</strong>mpact &bull; <strong>D</strong>esired outcome / <strong>C</strong>roissance (résultat attendu).
+                        </td>
+                        <td>Feedback rapide juste après une réunion ou une livraison.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Exemples rédigés prêts à l'emploi (Contexte RETEX IT)</h3>
+        <div class="grid-2">
+            <div class="template-box">
+                <strong>Exemple 1 : Feedback Correctif avec COIN (Incident / Retard)</strong>
+                <p style="font-size:0.9rem; margin-top:0.5rem;">
+                    • <strong>Context :</strong> « Lors du déploiement de vendredi soir avant la clôture du sprint... »<br>
+                    • <strong>Observation :</strong> « ...j'ai constaté que la modification du schéma de base de données a été poussée en production sans prévenir l'équipe back-end ni mettre à jour le ticket Jira. »<br>
+                    • <strong>Impact :</strong> « En conséquence, l'API a renvoyé des erreurs 500 pendant 40 minutes et j'ai dû interrompre mes tests pour diagnostiquer l'origine de la panne en urgence. »<br>
+                    • <strong>Next steps :</strong> « Pour les prochains sprints, je te propose qu'on valide systématiquement chaque migration DB ensemble via une checklist avant merge. Qu'en penses-tu ? »
+                </p>
+            </div>
+            <div class="template-box" style="background:#eff6ff; border-color:var(--primary);">
+                <strong>Exemple 2 : Feedback de Désaccord avec DESC (Travail en groupe)</strong>
+                <p style="font-size:0.9rem; margin-top:0.5rem;">
+                    • <strong>Décrire :</strong> « Depuis le début de la semaine, tu as accepté trois demandes d'ajout de fonctionnalités directement auprès du client sans passer par notre backlog commun. »<br>
+                    • <strong>Exprimer :</strong> « Je me sens mis sous pression parce que notre charge de travail augmente sans que le planning initial soit ajusté. »<br>
+                    • <strong>Spécifier :</strong> « J'ai besoin que toute nouvelle demande passe par une validation collective lors de notre daily meeting. »<br>
+                    • <strong>Conséquences :</strong> « Cela nous permettra de garder de la visibilité sur nos priorités et de livrer la version stable dans les temps. »
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 3 : COURS STRESS (PRÉPARATION QCM)                             -->
+    <!-- ===================================================================== -->
+    <section id="stress" class="module stress-sec">
+        <div class="module-header">
+            <span class="module-badge stress">Sujet 3 — Révision QCM</span>
+            <h2>Le Chapitre du Stress : Tous les Concepts Clés</h2>
+        </div>
+
+        <p><em>Rappel consigne :</em> Le QCM porte uniquement sur le <strong>chapitre théorique du stress</strong> (pas sur le TD facultatif). Voici tous les points précis susceptibles de tomber.</p>
+
+        <h3>1. Définition & Les 4 Mythes sur le stress</h3>
+        <ul>
+            <li><strong>Nature du stress :</strong> Fonction biologique adaptative fondamentale qui a permis à l'espèce humaine de survivre. On ne cherche pas à l'éliminer (impossible), mais à <strong>mieux vivre avec lui / le négocier</strong>.</li>
+            <li><strong>Biais de négativité :</strong> Héritage de l'<em>Homo Sapiens</em> (mieux vaut surréagir à une fausse alerte que d'être dévoré). Notre cerveau traite de la même manière une menace vitale et une menace moderne (examen, mauvaise nouvelle).</li>
+            <li><strong>Mythe 1 (« On doit gérer/éliminer le stress ») :</strong> Faux &rarr; on apprend à le négocier au quotidien.</li>
+            <li><strong>Mythe 2 (« Le stress est mauvais pour la santé ») :</strong> Faux &rarr; le <strong>stress aigu ponctuel</strong> est utile et peut sauver la vie ; seul le <strong>stress chronique</strong> non maîtrisé est nocif.</li>
+            <li><strong>Mythe 3 (« Moi, je ne stresse pas ») :</strong> Faux &rarr; réaction biologique universelle, personne n'y échappe.</li>
+            <li><strong>Mythe 4 (« Le stress, c'est pour les faibles ») :</strong> Faux &rarr; réponse normale de l'organisme face à un effort d'adaptation.</li>
+        </ul>
+
+        <h3>2. La Recette Universelle du Stress : L'acronyme C.I.N.É.</h3>
+        <div class="grid-2">
+            <div class="letter-box cine">
+                <div class="letter-big">C</div>
+                <div class="letter-word">Contrôle (faible)</div>
+                <p style="font-size:0.88rem;">Impression de ne pas avoir ou de perdre le contrôle (ex : 1ère source de stress chez les étudiants = organisation du temps).</p>
+            </div>
+            <div class="letter-box cine">
+                <div class="letter-big">I</div>
+                <div class="letter-word">Imprévisibilité</div>
+                <p style="font-size:0.88rem;">Situation inattendue ou impossible à prédire.</p>
+            </div>
+            <div class="letter-box cine">
+                <div class="letter-big">N</div>
+                <div class="letter-word">Nouveauté</div>
+                <p style="font-size:0.88rem;">Situation jamais expérimentée auparavant (ex : nouvelle technologie au travail).</p>
+            </div>
+            <div class="letter-box cine">
+                <div class="letter-big">É</div>
+                <div class="letter-word">Égo menacé</div>
+                <p style="font-size:0.88rem;">Compétences ou valeur personnelle remises en question (ex : examen, présentation orale, critique).</p>
+            </div>
+        </div>
+        <p style="font-size:0.92rem;"><strong>À noter :</strong> Le stress n'est pas uniquement individuel ; il est aussi <strong>contagieux au sein d'un groupe</strong>.</p>
+
+        <h3>3. Mécanique Biologique : Les 3 Saveurs (Dr Bruce S. McEwen) & Le Cortisol</h3>
+        <div class="grid-3">
+            <div class="callout success" style="margin:0;">
+                <strong>1. Stress Positif</strong><br>
+                Bref, faible intensité, perçu comme un défi. Bénéfique et essentiel au développement.
+            </div>
+            <div class="callout amber" style="margin:0;">
+                <strong>2. Stress Tolérable</strong><br>
+                Plus intense mais court. Le <strong>soutien social</strong> atténue ses effets et développe la résilience.
+            </div>
+            <div class="callout danger" style="margin:0;">
+                <strong>3. Stress Toxique</strong><br>
+                Fréquent, intense et prolongé sans soutien. Mène à la <strong>charge allostatique</strong> (usure du corps et du cerveau).
+            </div>
+        </div>
+
+        <div class="callout" style="margin-top:1.25rem;">
+            <strong>Les 3 effets du Cortisol (en phase de résistance) :</strong><br>
+            1. Augmente le <strong>métabolisme</strong>.<br>
+            2. Élève le <strong>taux de sucre dans le sang</strong> (pour fournir de l'énergie immédiate).<br>
+            3. Entraîne une <strong>désactivation partielle des défenses immunitaires</strong> (explique pourquoi on tombe plus facilement malade après un pic de stress).
+        </div>
+
+        <h3>4. Les 4 Catégories de Signaux du Stress</h3>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Physiques</th>
+                        <th>Cognitifs</th>
+                        <th>Émotionnels</th>
+                        <th>Comportementaux</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Transpiration abondante, maux de tête ou d'estomac, épaules tendues, mal de dos.</td>
+                        <td>Manque de concentration, prise de décision difficile, trous de mémoire.</td>
+                        <td>Irritabilité, impatience, se sentir dépassé, baisse de moral importante.</td>
+                        <td>Hausse de consommation d'alcool, isolement social, comportements de fuite.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>5. La Boîte à Outils : Les 3 Stratégies d'Action</h3>
+        <ul>
+            <li><strong>Stratégie 1 — Agir sur la Situation (Intellectuelle) :</strong>
+                <ul>
+                    <li><em>Déconstruire avec le CINE :</em> identifier quel ingrédient est actif pour reprendre du contrôle.</li>
+                    <li><em>Reconstruire et Planifier (Résilience) :</em> <strong>L'inverse du stress n'est pas la relaxation, mais la résilience</strong> (avoir un plan B, C, D). Préparer des alternatives diminue la production d'hormones de stress même sans les utiliser.</li>
+                </ul>
+            </li>
+            <li><strong>Stratégie 2 — Agir sur le Corps (Physiologique) :</strong>
+                <ul>
+                    <li><em>Respiration abdominale :</em> frein sur le système de stress (gonfler le ventre à l'inspiration par le nez, expirer lentement par la bouche).</li>
+                    <li><em>Cohérence cardiaque :</em> rythme <strong>5 secondes inspiration / 5 secondes expiration (6 respirations/minute)</strong>, ex. appli <em>RespiRelax+</em>.</li>
+                    <li><em>Méditation de pleine conscience :</em> centrer son attention sur le moment présent pour stopper les ruminations (3 bénéfices validés : réduction anxiété/stress, meilleure régulation émotionnelle, amplification de la concentration).</li>
+                    <li><em>Musique relaxante :</em> tempo lent et stable accélère la dissipation des hormones ; plus efficace si <strong>choisie</strong> (renforce le sentiment de Contrôle).</li>
+                    <li><em>Activité physique (marche, yoga, tai-chi) :</em> dépense l'énergie mobilisée par l'organisme.</li>
+                </ul>
+            </li>
+            <li><strong>Stratégie 3 — Agir sur les Pensées (Distorsions cognitives) + Prévention :</strong>
+                <ul>
+                    <li><em>Catastrophisme :</em> évaluer la probabilité réelle du pire scénario et chercher des scénarios plus nuancés.</li>
+                    <li><em>Principe du tout ou rien :</em> chercher les nuances (ce qui a fonctionné vs ce qui est à améliorer).</li>
+                    <li><em>Divination :</em> distinguer prédiction et réalité, chercher des preuves concrètes, tester l'hypothèse.</li>
+                    <li><em>Réflexe agenda :</em> <strong>planifier des activités agréables</strong> dans son agenda pour ne pas les sacrifier sous le stress.</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 4 : QCM BLANC COMPLET SUR LE STRESS                            -->
+    <!-- ===================================================================== -->
+    <section id="qcm" class="module">
+        <div class="module-header">
+            <span class="module-badge qcm">Entraînement QCM</span>
+            <h2>QCM Blanc : 12 Questions Type Examen (Chapitre Stress)</h2>
+        </div>
+        <p>Clique sur une réponse pour vérifier immédiatement tes connaissances sur les détails du cours.</p>
+
+        <div class="quiz-item">
+            <div class="quiz-question">1. Quelle est la première source de stress récurrente identifiée chez les étudiants (liée au « C » de CINE) ?</div>
+            <div class="quiz-options">
+                <button class="quiz-btn" onclick="checkQCM(this, false, 'f1')">La peur des examens oraux</button>
+                <button class="quiz-btn" onclick="checkQCM(this, true, 'f1')">L'organisation du temps (sentiment de manque de Contrôle)</button>
+                <button class="quiz-btn" onclick="checkQCM(this, false, 'f1')">Les travaux de groupe</button>
+            </div>
+            <div id="f1" class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-item">
+            <div class="quiz-question">2. Selon le Dr Bruce S. McEwen, comment appelle-t-on l'usure du corps et du cerveau provoquée par un stress toxique prolongé ?</div>
+            <div class="quiz-options">
+                <button class="quiz-btn" onclick="checkQCM(this, false, 'f2')">Le biais de négativité</button>
+                <button class="quiz-btn" onclick="checkQCM(this, true, 'f2')">La charge allostatique</button>
+                <button class="quiz-btn" onclick="checkQCM(this, false, 'f2')">La phase d'alarme chronique</button>
+            </div>
+            <div id="f2" class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-item">
+            <div class="quiz-question">3. Quels sont les trois effets principaux de la sécrétion de cortisol lors de la phase de résistance ?</div>
+            <div class="quiz-options">
+                <button class="quiz-btn" onclick="checkQCM(this, true, 'f3')">Augmentation du métabolisme, hausse du sucre dans le sang et désactivation partielle des défenses immunitaires</button>
+                <button class="quiz-btn" onclick="checkQCM(this, false, 'f3')">Baisse du sucre dans le sang, ralentissement cardiaque et stimulation immunitaire</button>
+                <button class="quiz-btn" onclick="checkQCM(this, false, 'f3')">Diminution du métabolisme, endormissement et hausse de la mémoire</button>
+            </div>
+            <div id="f3" class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-item">
+            <div class="quiz-question">4. Quel élément permet de transformer un « stress tolérable » en facteur de résilience selon le cours ?</div>
+            <div class="quiz-options">
+                <button class="quiz-btn" onclick="checkQCM(this, false, 'f4')">L'isolement complet pour se reposer</button>
+                <button class="quiz-btn" onclick="checkQCM(this, true, 'f4')">La présence de soutien social</button>
+                <button class="quiz-btn" onclick="checkQCM(this, false, 'f4')">La suppression totale de toute nouveauté</button>
+            </div>
+            <div id="f4" class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-item">
+            <div class="quiz-question">5. Selon l'approche intellectuelle (Stratégie 1), quel est l'inverse du stress ?</div>
+            <div class="quiz-options">
+                <button class="quiz-btn" onclick="checkQCM(this, false, 'f5')">La relaxation</button>
+                <button class="quiz-btn" onclick="checkQCM(this, true, 'f5')">La résilience (capacité à préparer un plan B, C, D...)</button>
+                <button class="quiz-btn" onclick="checkQCM(this, false, 'f5')">L'optimisme absolu</button>
+            </div>
+            <div id="f5" class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-item">
+            <div class="quiz-question">6. Quelle est la cadence exacte de la cohérence cardiaque recommandée dans le cours ?</div>
+            <div class="quiz-options">
+                <button class="quiz-btn" onclick="checkQCM(this, false, 'f6')">3 secondes à l'inspiration, 7 secondes à l'expiration (6 respirations/min)</button>
+                <button class="quiz-btn" onclick="checkQCM(this, true, 'f6')">5 secondes à l'inspiration, 5 secondes à l'expiration (6 respirations/min)</button>
+                <button class="quiz-btn" onclick="checkQCM(this, false, 'f6')">4 secondes à l'inspiration, 4 secondes d'apnée, 4 secondes à l'expiration</button>
+            </div>
+            <div id="f6" class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-item">
+            <div class="quiz-question">7. Parmi ces manifestations, laquelle appartient aux signaux COGNITIFS du stress ?</div>
+            <div class="quiz-options">
+                <button class="quiz-btn" onclick="checkQCM(this, false, 'f7')">Irritabilité et impatience</button>
+                <button class="quiz-btn" onclick="checkQCM(this, true, 'f7')">Trous de mémoire et prise de décision difficile</button>
+                <button class="quiz-btn" onclick="checkQCM(this, false, 'f7')">Comportements de fuite et isolement social</button>
+            </div>
+            <div id="f7" class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-item">
+            <div class="quiz-question">8. Pourquoi l'effet relaxant de la musique est-il plus puissant lorsqu'on choisit soi-même sa musique ?</div>
+            <div class="quiz-options">
+                <button class="quiz-btn" onclick="checkQCM(this, true, 'f8')">Parce que cela renforce le sentiment de Contrôle (un des 4 facteurs du CINE)</button>
+                <button class="quiz-btn" onclick="checkQCM(this, false, 'f8')">Parce que le volume sonore est automatiquement plus bas</button>
+                <button class="quiz-btn" onclick="checkQCM(this, false, 'f8')">Parce que cela bloque la sécrétion d'insuline</button>
+            </div>
+            <div id="f8" class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-item">
+            <div class="quiz-question">9. Quelle distorsion cognitive consiste à tenir une prédiction négative de l'avenir pour une vérité acquise sans preuve ?</div>
+            <div class="quiz-options">
+                <button class="quiz-btn" onclick="checkQCM(this, false, 'f9')">Le principe du tout ou rien</button>
+                <button class="quiz-btn" onclick="checkQCM(this, true, 'f9')">La divination</button>
+                <button class="quiz-btn" onclick="checkQCM(this, false, 'f9')">Le biais de négativité</button>
+            </div>
+            <div id="f9" class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-item">
+            <div class="quiz-question">10. Pourquoi notre cerveau réagit-il au stress même face à une simple mauvaise nouvelle lue dans les médias ?</div>
+            <div class="quiz-options">
+                <button class="quiz-btn" onclick="checkQCM(this, true, 'f10')">Parce qu'il ne fait pas de distinction fine entre une menace réelle/imminente et une menace imaginée ou distante</button>
+                <button class="quiz-btn" onclick="checkQCM(this, false, 'f10')">Uniquement chez les personnes souffrant de stress toxique</button>
+                <button class="quiz-btn" onclick="checkQCM(this, false, 'f10')">Parce que la lecture active la phase d'épuisement</button>
+            </div>
+            <div id="f10" class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-item">
+            <div class="quiz-question">11. Quels sont les 3 bénéfices scientifiquement validés de la méditation de pleine conscience cités dans le cours ?</div>
+            <div class="quiz-options">
+                <button class="quiz-btn" onclick="checkQCM(this, true, 'f11')">Réduction de l'anxiété/stress, meilleure régulation des émotions, amplification des capacités de concentration</button>
+                <button class="quiz-btn" onclick="checkQCM(this, false, 'f11')">Élimination définitive du cortisol, hausse de la masse musculaire, suppression du sommeil</button>
+                <button class="quiz-btn" onclick="checkQCM(this, false, 'f11')">Prédiction de l'avenir, hausse du rythme cardiaque, mémorisation instantanée</button>
+            </div>
+            <div id="f11" class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-item">
+            <div class="quiz-question">12. Pourquoi est-il recommandé d'inscrire des activités agréables directement dans son agenda ?</div>
+            <div class="quiz-options">
+                <button class="quiz-btn" onclick="checkQCM(this, true, 'f12')">Parce que sous l'effet du stress, on est focalisé sur le problème et on néglige de prendre soin de soi</button>
+                <button class="quiz-btn" onclick="checkQCM(this, false, 'f12')">Pour augmenter le facteur Imprévisibilité du CINE</button>
+                <button class="quiz-btn" onclick="checkQCM(this, false, 'f12')">Pour remplacer la planification des projets professionnels</button>
+            </div>
+            <div id="f12" class="quiz-feedback"></div>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    function checkQCM(btn, isCorrect, feedbackId) {
+        const parent = btn.parentElement;
+        const buttons = parent.querySelectorAll('.quiz-btn');
+        buttons.forEach(b => b.classList.remove('correct', 'wrong'));
+        const feedback = document.getElementById(feedbackId);
+        feedback.style.display = 'block';
+        if (isCorrect) {
+            btn.classList.add('correct');
+            feedback.style.backgroundColor = '#dcfce7';
+            feedback.style.color = '#14532d';
+            feedback.textContent = '✅ Bonne réponse !';
+        } else {
+            btn.classList.add('wrong');
+            feedback.style.backgroundColor = '#fee2e2';
+            feedback.style.color = '#7f1d1d';
+            feedback.textContent = '❌ Incorrect — relis le point correspondant dans le Module 3.';
+        }
+    }
+</script>
+
+</body>
+</html>
