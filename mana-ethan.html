@@ -7,10 +7,14 @@
 <meta name="claude:search" content="Notes de révision en français de MANA (EPITA ING1), thème 3 : changement de base, matrice de passage, valeurs et vecteurs propres, diagonalisation, puissances de matrices, matrices non diagonalisables, décomposition en valeurs singulières (SVD). Théorie, exercices à la main corrigés, antisèche numpy.linalg et l'évaluation sommative 2 (questions 2-1 et 2-2) corrigée avec simulateur interactif.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+(()=>{const t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t})();
+</script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#e9edf1);--soft:light-dark(#f2f4f6,#1a2027);--line:light-dark(#d9dee3,#2c343d);--slate:light-dark(#4a5866,#9fb0bf);--y:#ffd84a;--yink:#101418;--red:light-dark(#c4361c,#ff7b5c);--blue:light-dark(#1d5fd1,#7fb0ff);--green:light-dark(#18794e,#5fd39a)}
+:root{color-scheme:light;--bg:#ffffff;--ink:#101418;--soft:#f2f4f6;--line:#d9dee3;--slate:#4a5866;--y:#ffd84a;--yink:#101418;--red:#c4361c;--blue:#1d5fd1;--green:#18794e}
+html[data-theme="dark"]{color-scheme:dark;--bg:#101418;--ink:#e9edf1;--soft:#1a2027;--line:#2c343d;--slate:#9fb0bf;--red:#ff7b5c;--blue:#7fb0ff;--green:#5fd39a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;transition:background-color .2s,color .2s}
 pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88em}html{scroll-padding-top:72px;scroll-behavior:smooth}
 h1,h2,h3{line-height:1.08;margin:0 0 .5em}h2{font-size:clamp(28px,4vw,40px);font-weight:800;margin-top:.2em}h3{font-size:20px;margin-top:1.6em}
 .w{max-width:1240px;margin:0 auto;padding:0 20px}section{padding:56px 0;border-top:1px solid var(--line)}p,li{max-width:72ch}
@@ -29,8 +33,9 @@ details{background:var(--soft);border-radius:12px;padding:12px 18px;margin:14px 
 .hero{background:#101418;color:#f3f5f7;padding:40px 0 34px}.hero h1{font-size:clamp(34px,5.4vw,52px);font-weight:800;max-width:18ch}.hero p{color:#c9d2db;font-size:17px}
 .hg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:28px;align-items:center}
 .hero svg{width:100%;height:auto;background:#17202a;border-radius:16px}
-.nav{position:static;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}.nav .scroll{display:flex;gap:6px;padding:10px 20px;max-width:1240px;margin:0 auto}
+.nav{position:static;background:var(--bg);border-bottom:1px solid var(--line);z-index:5;transition:background-color .2s}.nav .bar{display:flex;align-items:center;gap:8px;padding:10px 20px;max-width:1240px;margin:0 auto}.nav .scroll{display:flex;gap:6px;flex:1}
 .nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:999px;background:var(--soft);white-space:nowrap}.nav a:hover{background:var(--y);color:var(--yink)}
+.theme-btn{flex:none;display:inline-flex;align-items:center;gap:6px;font:700 13.5px Manrope;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap}.theme-btn:hover{background:var(--y);color:var(--yink);border-color:var(--y)}
 @media(min-width:900px){.nav{position:sticky;top:0}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.chips span{background:#26313d;border-radius:999px;padding:6px 12px;font-size:14px}.chips b{color:var(--y)}
 .sim{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:22px;align-items:start}
@@ -63,9 +68,9 @@ input[type=range]{width:100%;min-height:32px}.mono{font-family:"JetBrains Mono",
 </svg>
 </div></header>
 
-<nav class="nav" aria-label="Sections"><div class="scroll">
+<nav class="nav" aria-label="Sections"><div class="bar"><div class="scroll">
 <a href="#mapa">Plan</a><a href="#matriz">Matrice = transformation</a><a href="#suites">Suites</a><a href="#base">Changement de base</a><a href="#propios">Valeurs propres</a><a href="#diag">Diagonaliser</a><a href="#nodiag">Non diagonalisable</a><a href="#svd">SVD</a><a href="#sim">Simulateur</a><a href="#vector">Vectoriser</a><a href="#ejercicios">Exercices</a><a href="#python">Python</a><a href="#examen">Examen corrigé</a><a href="#check">Checklist</a>
-</div></nav>
+</div><button type="button" class="theme-btn" id="theme-toggle" aria-label="Basculer le thème clair ou sombre"></button></div></nav>
 
 <main>
 <section id="mapa"><div class="w">
@@ -105,8 +110,8 @@ $$\begin{pmatrix}1&0&0\\1&1&0\\1&1&1\end{pmatrix}\begin{pmatrix}1\\2\\3\end{pmat
 <li>$\mathrm{diag}(1,1,-1)$ : inverse $z$ (symétrie par rapport au plan $xy$).</li>
 <li>La matrice $A$ de l'examen : $e_1\mapsto(1,1,1)$, $e_2\mapsto(0,1,1)$, $e_3\mapsto(0,0,1)$. L'axe $z$ ne bouge pas ; les deux autres s'« inclinent » vers $z$.</li>
 </ul>
-<h3>Composer : on lit de droite à gauche</h3>
-<p>« D'abord $B$, puis $A$ » s'écrit $A(Bx)=(AB)x$ : la première matrice qui agit est celle de <b>droite</b>. Le produit n'est pas commutatif : en général $AB\ne BA$. Dans le TP3, tourner puis étirer ne donne pas le même résultat qu'étirer puis tourner.</p>
+<h3>Componer : on lit de droite à gauche</h3>
+<p>« D'abord $B$, puis $A$ » s'écrit $A(Bx)=(AB)x$ : la première matrice qui agit est celle de <b>droite</b>. Le produit n'est pas commutatif : en general $AB\ne BA$. Dans le TP3, tourner puis étirer ne donne pas le même résultat qu'étirer puis tourner.</p>
 <h3>Isométries : matrices orthogonales</h3>
 <p>$Q$ est <b>orthogonale</b> si $Q^tQ=I$, c'est-à-dire $Q^{-1}=Q^t$. Ses colonnes sont des vecteurs de norme 1, perpendiculaires entre eux. Une telle matrice conserve les longueurs et les angles ($\|Qx\|=\|x\|$) : elle ne déforme rien. Son déterminant vaut $\pm1$ :</p>
 <ul><li>$\det Q=+1$ : c'est une <b>rotation</b> ;</li><li>$\det Q=-1$ : c'est une <b>réflexion</b> (ou rotation + réflexion).</li></ul>
@@ -124,7 +129,7 @@ $$\begin{cases}x_1^{[k]}=1\,x_1^{[k-1]}+0\,x_2^{[k-1]}+0\,x_3^{[k-1]}\\x_2^{[k]}
 $$x^{[k]}=Ax^{[k-1]}=A\big(Ax^{[k-2]}\big)=A^2x^{[k-2]}=\dots=A^k\,x^{[0]}.$$
 <p>Pour être rigoureux, on le démontre par récurrence : c'est vrai pour $k=0$ ($A^0=I$), et si $x^{[k-1]}=A^{k-1}x^{[0]}$, alors $x^{[k]}=Ax^{[k-1]}=A\,A^{k-1}x^{[0]}=A^kx^{[0]}$.</p>
 <h3>Récurrence d'ordre 2 : Fibonacci (TP4)</h3>
-<p>$x_{n+1}=x_n+x_{n-1}$ dépend de <b>deux</b> valeurs précédentes. L'astuce consiste à regrouper les deux dans un vecteur : $y_n=\begin{pmatrix}x_n\\x_{n+1}\end{pmatrix}$. Alors</p>
+<p>$x_{n+1}=x_n+x_{n-1}$ dépend de <b>dos</b> valeurs précédentes. L'astuce consiste à regrouper les deux dans un vecteur : $y_n=\begin{pmatrix}x_n\\x_{n+1}\end{pmatrix}$. Alors</p>
 $$y_{n+1}=\begin{pmatrix}x_{n+1}\\x_{n+2}\end{pmatrix}=\begin{pmatrix}0\cdot x_n+1\cdot x_{n+1}\\1\cdot x_n+1\cdot x_{n+1}\end{pmatrix}=\underbrace{\begin{pmatrix}0&1\\1&1\end{pmatrix}}_{A}y_n\quad\Rightarrow\quad y_n=A^ny_0.$$
 <p>Ainsi, calculer un terme éloigné de la suite se ramène au calcul de $A^n$. Les sections 5 et 6 expliquent comment le faire efficacement.</p>
 </div></section>
@@ -132,7 +137,7 @@ $$y_{n+1}=\begin{pmatrix}x_{n+1}\\x_{n+2}\end{pmatrix}=\begin{pmatrix}0\cdot x_n
 <section id="base"><div class="w">
 <h2>3. Changement de base et matrice de passage</h2>
 <p>Un même point a des coordonnées différentes selon les axes (la base) dans lesquels on l'observe. La <b>matrice de passage</b> traduit d'un système de coordonnées à l'autre.</p>
-<div class="key"><b>Définition (CM3).</b> La matrice de passage $P$ de la base $\mathcal{B}$ à la base $\mathcal{B}'$ a pour <b>colonnes les vecteurs de $\mathcal{B}'$ exprimés dans $\mathcal{B}$</b>. Si $x'$ sont les coordonnées d'un point dans $\mathcal{B}'$, ses coordonnées dans $\mathcal{B}$ sont $x=Px'$. Dans le sens inverse : $x'=P^{-1}x$.</div>
+<div class="key"><b>Définition (CM3).</b> La matrice de passage $P$ de la base $\mathcal{B}$ a la base $\mathcal{B}'$ a pour <b>colonnes les vecteurs de $\mathcal{B}'$ exprimés dans $\mathcal{B}$</b>. Si $x'$ sont les coordonnées d'un point dans $\mathcal{B}'$, ses coordonnées dans $\mathcal{B}$ sont $x=Px'$. Dans le sens inverse : $x'=P^{-1}x$.</div>
 <h3>Exemple</h3>
 <p>Nouvelle base $\mathcal{B}'=\{(1,1),(-1,1)\}$ (les axes tournés de 45° et étirés). On a alors $P=\begin{pmatrix}1&-1\\1&1\end{pmatrix}$. Quelles sont les coordonnées de $v=(3,1)$ dans $\mathcal{B}'$ ?</p>
 $$P^{-1}=\frac{1}{\det P}\begin{pmatrix}1&1\\-1&1\end{pmatrix}=\frac12\begin{pmatrix}1&1\\-1&1\end{pmatrix},\qquad v'=P^{-1}v=\frac12\begin{pmatrix}4\\-2\end{pmatrix}=\begin{pmatrix}2\\-1\end{pmatrix}.$$
@@ -147,7 +152,7 @@ $$A=P\,D\,P^{-1}:\quad \underbrace{P^{-1}}_{\text{passage dans la bonne base}}\ 
 <section id="propios"><div class="w">
 <h2>4. Valeurs et vecteurs propres</h2>
 <div class="key"><b>Définition.</b> $p\neq0$ est un <b>vecteur propre</b> de $A$ associé à la <b>valeur propre</b> $\lambda$ si $$Ap=\lambda p.$$ En clair : dans la direction de $p$, la matrice ne tourne pas, elle <b>étire seulement</b> d'un facteur $\lambda$ (si $\lambda\lt0$, elle inverse en plus le sens).</div>
-<p>Intuition du cours : les vecteurs propres sont les « axes » le long desquels $A$ applique uniquement une homothétie, et la valeur propre est le rapport de cette homothétie. Si $p$ est un vecteur propre, tout multiple $\alpha p$ l'est aussi. Ce qui compte est la <b>direction</b>, pas la longueur ni le signe. C'est pourquoi numpy peut renvoyer $p$ ou $-p$.</p>
+<p>Intuición del curso : les vecteurs propres sont les « axes » le long desquels $A$ applique uniquement une homothétie, et la valeur propre est le rapport de cette homothétie. Si $p$ est un vecteur propre, tout multiple $\alpha p$ l'est aussi. Ce qui compte est la <b>direction</b>, pas la longueur ni le signe. C'est pourquoi numpy peut renvoyer $p$ ou $-p$.</p>
 <h3>Comment les calculer à la main (2 étapes)</h3>
 <ol>
 <li><b>Valeurs propres :</b> $Ap=\lambda p\iff(A-\lambda I)p=0$. Pour qu'il existe un $p\ne0$, la matrice $A-\lambda I$ doit être non inversible : $$\det(A-\lambda I)=0\quad\text{(polynôme caractéristique)}.$$</li>
@@ -250,7 +255,7 @@ $$x^{[n]}=A^nx^{[0]}=\begin{pmatrix}x_1^{[0]}\\ n\,x_1^{[0]}+x_2^{[0]}\\ \frac{n
 $$M^tM=(USV^t)^t(USV^t)=VS^tU^tUSV^t=V\,(S^tS)\,V^t.$$
 <p>C'est une diagonalisation de la matrice symétrique $M^tM$. Par conséquent :</p>
 <ol><li>les valeurs propres de $M^tM$ sont $s_i^2$, et ses vecteurs propres sont les $v_i$ ;</li><li>$s_i=\sqrt{\lambda_i(M^tM)}$ ;</li><li>$u_i=\dfrac{Mv_i}{s_i}$.</li></ol>
-<p>Exemple complet dans l'<a href="#e8">exercice 8</a>.</p>
+<p>Exemple completo dans l'<a href="#e8">exercice 8</a>.</p>
 <h3>La SVD de la matrice de l'examen</h3>
 <pre><code>U, S, Vt = np.linalg.svd(A)
 S  = [2.2470  0.8019  0.5550]</code></pre>
@@ -300,7 +305,7 @@ S  = [2.2470  0.8019  0.5550]</code></pre>
 <h3>Limites de la vectorisation</h3>
 <ul>
 <li><b>Toutes les matrices ne sont pas diagonalisables</b> : l'astuce $PD^nP^{-1}$ n'est pas universelle, et <code>eig</code> renvoie une matrice $P$ inutilisable sans prévenir.</li>
-<li><b>Précision et dépassement (overflow)</b> : les coefficients croissent ($n^2/2$ ici, $\lambda^n$ en général). En <code>float64</code>, on perd en précision et au-delà de $\sim10^{308}$ on obtient <code>inf</code>. En entiers (<code>int64</code>), c'est pire : le dépassement <b>est silencieux</b> et produit des valeurs négatives absurdes (Fibonacci dès $n\approx92$).</li>
+<li><b>Précisión et dépassement (overflow)</b> : les coefficients croissent ($n^2/2$ ici, $\lambda^n$ en général). En <code>float64</code>, on perd en précision et au-delà de $\sim10^{308}$ on obtient <code>inf</code>. En entiers (<code>int64</code>), c'est pire : le dépassement <b>est silencieux</b> et produit des valeurs négatives absurdes (Fibonacci dès $n\approx92$).</li>
 <li><b>Mémoire</b> : tout vectoriser « d'un seul bloc », par exemple stocker $A^k$ pour tous les $k$ ou les $n$ étapes du nuage, consomme $n$ fois plus de mémoire.</li>
 <li><b>Mélange d'échelles</b> : avec $A^{20}$, les valeurs singulières vont de 212 à 0,005. Les petites coordonnées deviennent du bruit face aux grandes.</li>
 </ul>
@@ -311,7 +316,7 @@ S  = [2.2470  0.8019  0.5550]</code></pre>
 <section id="ejercicios"><div class="w">
 
 <div class="ex"><h3>Exercice 1 · Récurrence → matrice</h3>
-<p>$u_k=2u_{k-1}+v_{k-1}$ et $v_k=u_{k-1}+2v_{k-1}$. Écris le système sous la forme $w_k=Aw_{k-1}$, avec $w_k=(u_k,v_k)$, et exprime $w_k$ en fonction de $w_0$.</p>
+<p>$u_k=2u_{k-1}+v_{k-1}$ y $v_k=u_{k-1}+2v_{k-1}$. Écris le système sous la forme $w_k=Aw_{k-1}$, avec $w_k=(u_k,v_k)$, et exprime $w_k$ en fonction de $w_0$.</p>
 <details><summary>Corrigé</summary>
 $$w_k=\begin{pmatrix}2&1\\1&2\end{pmatrix}w_{k-1}\quad\Rightarrow\quad w_k=A^kw_0.$$
 <p>(À l'exercice 3, tu calculeras $A^k$ explicitement.)</p></details></div>
@@ -341,7 +346,7 @@ $$A^n=PD^nP^{-1}=\frac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}\begin{pmatrix}3^n&
 <div class="ex"><h3>Exercice 5 · Changement de base</h3>
 <p>Dans la base $\mathcal{B}'=\{(2,0),(1,1)\}$, quelles sont les coordonnées de $v=(4,2)$ ? Et quel point a pour coordonnées $(1,3)$ dans $\mathcal{B}'$ ?</p>
 <details><summary>Corrigé</summary>
-<p>$P=\begin{pmatrix}2&1\\0&1\end{pmatrix}$ et $P^{-1}=\frac12\begin{pmatrix}1&-1\\0&2\end{pmatrix}$.</p>
+<p>$P=\begin{pmatrix}2&1\\0&1\end{pmatrix}$ y $P^{-1}=\frac12\begin{pmatrix}1&-1\\0&2\end{pmatrix}$.</p>
 <p>$v'=P^{-1}v=\frac12(4-2,\,4)=(1,2)$. Vérification : $1\cdot(2,0)+2\cdot(1,1)=(4,2)$ ✓.</p>
 <p>Le point de coordonnées $(1,3)$ dans $\mathcal{B}'$ est $P(1,3)=(2+3,\,3)=(5,3)$.</p></details></div>
 
@@ -354,7 +359,7 @@ $$A^n=I+nN+\tfrac{n(n-1)}2N^2=\begin{pmatrix}1&0&0\\2n&1&0\\3n(n-1)&3n&1\end{pma
 <p>Pour $n=2$, la formule donne $a_{3,1}=6$. À la main : ligne 3 de $A$ par colonne 1 de $A$, $(0,3,1)\cdot(1,2,0)=6$ ✓.</p></details></div>
 
 <div class="ex"><h3>Exercice 7 · Démonstrations courtes</h3>
-<p>(a) Démontre $A^n=PD^nP^{-1}$ par récurrence. (b) Démontre que si $Q$ est orthogonale, $\|Qx\|=\|x\|$. (c) Démontre que $|\det M|=s_1s_2\cdots s_n$ pour $M$ carrée.</p>
+<p>(a) Démontre $A^n=PD^nP^{-1}$ par récurrence. (b) Démontre que si $Q$ est orthogonale, $\|Qx\|=\|x\|$. (c) Démontre que $|\det M|=s_1s_2\cdots s_n$ para $M$ carrée.</p>
 <details><summary>Corrigé</summary>
 <p>(a) Pour $n=1$, c'est la définition. Si $A^{n}=PD^{n}P^{-1}$, alors $A^{n+1}=A^nA=PD^nP^{-1}PDP^{-1}=PD^{n+1}P^{-1}$.</p>
 <p>(b) $\|Qx\|^2=(Qx)^t(Qx)=x^tQ^tQx=x^tx=\|x\|^2$.</p>
@@ -373,8 +378,8 @@ $$A^n=I+nN+\tfrac{n(n-1)}2N^2=\begin{pmatrix}1&0&0\\2n&1&0\\3n(n-1)&3n&1\end{pma
 <div class="ex"><h3>Exercice 9 · Interpréter sans calculer</h3>
 <p>Une matrice $3\times3$ a pour valeurs singulières $(10,\;1,\;0,1)$. (a) Qu'arrive-t-il à une sphère de rayon 1 ? (b) Et au volume ? (c) Après 20 applications, si $U=V$, quelle forme prend le nuage ?</p>
 <details><summary>Corrigé</summary>
-<p>(a) Elle devient un ellipsoïde de demi-axes 10, 1 et 0,1, orienté selon les $u_i$.</p>
-<p>(b) Il est multiplié par $10\cdot1\cdot0,1=1$, il est donc conservé.</p>
+<p>(a) Elle devient un ellipsoïde de demi-axes 10, 1 et 0,1, orientado según los $u_i$.</p>
+<p>(b) Il est multiplié por $10\cdot1\cdot0,1=1$, il est donc conservé.</p>
 <p>(c) Si $U=V$, la matrice est symétrique et ses puissances ont pour valeurs singulières $10^{20},1,10^{-20}$ : un segment quasi parfait le long de $u_1$. C'est le même phénomène qu'à la question 2-2 d.</p></details></div>
 
 <div class="ex"><h3>Exercice 10 · Question type 2-1 complète (sans regarder §6)</h3>
@@ -395,10 +400,10 @@ import matplotlib.pyplot as plt</code></pre>
 <tr><td><code>A = np.array([[1,0,0],[1,1,0],[1,1,1]])</code></td><td>matrice 3×3 ; liste de <b>lignes</b></td><td>avec des entiers, le dtype est int ; ajoute <code>dtype=float</code> si tu divises ou élèves à une grande puissance</td></tr>
 <tr><td><code>A.shape</code></td><td><code>(3, 3)</code> : (lignes, colonnes)</td><td>un vecteur 1D a pour shape <code>(3,)</code>, pas <code>(3,1)</code></td></tr>
 <tr><td><code>A.T</code></td><td>transposée</td><td></td></tr>
-<tr><td><code>A @ B</code></td><td><b>produit matriciel</b></td><td><code>A * B</code> multiplie <b>terme à terme</b>, ce n'est pas le produit matriciel</td></tr>
+<tr><td><code>A @ B</code></td><td><b>produit matriciel</b></td><td><code>A * B</code> multiplie <b>terme à terme</b>, ce n'est pas le produit matricial</td></tr>
 <tr><td><code>lin.matrix_power(A, n)</code></td><td>$A^n$ (puissance matricielle)</td><td><code>A**n</code> élève <b>chaque élément</b> à la puissance $n$, ce n'est pas $A^n$</td></tr>
 <tr><td><code>np.eye(3)</code></td><td>identité $I_3$</td><td></td></tr>
-<tr><td><code>np.diag([2,1,3])</code></td><td>vecteur → matrice diagonale</td><td><code>np.diag(M)</code> sur une matrice fait l'inverse : extrait la diagonale</td></tr>
+<tr><td><code>np.diag([2,1,3])</code></td><td>vecteur → matrice diagonal</td><td><code>np.diag(M)</code> sur une matrice fait l'inverse : extrait la diagonale</td></tr>
 <tr><td><code>A[:, 0]</code> / <code>A[0, :]</code></td><td>colonne 0 / ligne 0</td><td>les indices commencent à 0</td></tr>
 <tr><td><code>np.round(A, 3)</code></td><td>arrondit (utile pour voir les 1e-16 comme 0)</td><td></td></tr>
 <tr><td><code>np.allclose(A, B)</code></td><td>égaux à l'erreur numérique près ?</td><td>ne compare jamais des flottants avec <code>==</code></td></tr>
@@ -569,12 +574,18 @@ print(np.round(U20[:, 0], 3)) # [-0.005 -0.094 -0.996]  ≈ axe z</code></pre>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js" async></script>
 <script>
+{
+const tb=document.getElementById('theme-toggle');
+const sync=()=>{const dark=document.documentElement.dataset.theme==='dark';tb.textContent=dark?'☀️ Clair':'🌙 Sombre';tb.setAttribute('aria-pressed',dark)};
+sync();
+tb.addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;localStorage.setItem('theme',next);sync()});
+}
+
 for(const pre of document.querySelectorAll('pre')){const b=document.createElement('button');b.className='cp';b.type='button';b.textContent='Copier';b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(pre.querySelector('code').innerText);b.textContent='Copié'}catch(e){b.textContent='Échec'}setTimeout(()=>b.textContent='Copier',1500)});pre.appendChild(b)}
 
 {
 const cv=document.getElementById('cv'),g=cv.getContext('2d'),nn=document.getElementById('nn'),nv=document.getElementById('nv'),info=document.getElementById('info'),expl=document.getElementById('expl');
 const btns=[...document.querySelectorAll('.ctl button')];let stage=3;
-// nuage : disque de points, couleur = angle initial
 const pts=[];for(let r=0.15;r<=1.001;r+=0.12)for(let k=0,m=Math.round(40*r);k<m;k++){const a=2*Math.PI*k/m;pts.push([r*Math.cos(a),r*Math.sin(a),a])}
 const mul=(M,p)=>[M[0][0]*p[0]+M[0][1]*p[1],M[1][0]*p[0]+M[1][1]*p[1]];
 function svd2(M){const[a,b]=M[0],[c,d]=M[1];const p=a*a+c*c,q=a*b+c*d,r=b*b+d*d,tr=p+r,det=p*r-q*q;
